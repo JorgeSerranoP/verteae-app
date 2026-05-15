@@ -28,13 +28,52 @@ Posture & mobility wellness app built with Angular 21 (standalone, signals-first
 
 ## Design System
 
-The app uses the **"Quiet"** design system — calm, minimalist, mobile-first. See [DESIGN.md](./DESIGN.md) for the full token set.
+The app uses the **"Quiet"** design system — calm, minimalist, mobile-first. See [DESIGN.md](./DESIGN.md) for the full token specification.
 
-Key tokens to use as Tailwind classes:
+All tokens are defined in `src/styles.css` inside a Tailwind v4 `@theme {}` block and auto-generate Tailwind utility classes. **Never use raw hex values in templates.**
 
-- **Colors**: sage primary (`#6F8B73`), cream neutral (`#F8F5EE`), card (`#FCFAF3`), surface (`#F2EEE2`)
-- **Typography**: `Outfit` (headings/display), `Figtree` (body)
-- **Radius**: sm=8px, md=14px, lg=20px, xl=28px
-- **Spacing**: gutter/margin = 20px, base unit = 16px
+### Colors — use semantic Tailwind utilities
+
+| Token class       | Role                         |
+| ----------------- | ---------------------------- |
+| `bg-neutral`      | Page / app background        |
+| `bg-surface`      | Slightly tinted surface      |
+| `bg-card`         | Card / floating surface      |
+| `bg-primary`      | Sage accent (buttons, dots)  |
+| `text-primary`    | Sage text                    |
+| `text-on-surface` | Default body text (dark)     |
+| `text-muted-fg`   | Secondary / placeholder text |
+| `text-error`      | Error state only             |
+| `border-border`   | Dividers and input borders   |
+
+### Typography — font families
+
+- `font-display` → Outfit (headings, display text)
+- `font-body` → Figtree (body copy, labels, UI text)
+
+### Text sizes — use semantic scale, not arbitrary values
+
+`text-display`, `text-headline-lg`, `text-headline-md`, `text-title`, `text-body-lg`, `text-body-md`, `text-body-sm`, `text-label`, `text-label-caps`
+
+### Letter spacing
+
+- `tracking-caps` → `0.14em` (uppercase labels)
+- `tracking-label` → `0.01em` (general labels)
+- `tracking-display` → `-0.02em` (large display/headline text)
+
+### Border radius
+
+`rounded-sm` (8px), `rounded-md` (14px), `rounded-lg` (20px), `rounded-xl` (28px), `rounded-2xl` (36px), `rounded-full`
+
+### Shadows
+
+- `shadow-soft` → floating elements (bottom nav, modals, cards)
+
+### Rules
+
+- **No raw hex** in templates — always use a token class from the table above
+- **No arbitrary Tailwind** for colors (`bg-[#...]`, `text-[#...]`) — define a new `@theme` variable instead
+- Floating/overlaid elements use `shadow-soft`; avoid `shadow-*` from the Tailwind default scale
+- Spacing: gutter/margin = `px-5` (20px), base unit = 4 (16px)
 
 When generating UI, consult [DESIGN.md](./DESIGN.md) and apply the component specs (buttons, cards, inputs, bottom-nav, exercise-tiles) exactly.
