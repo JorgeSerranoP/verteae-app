@@ -1,0 +1,280 @@
+---
+version: alpha
+name: Quiet — Mobility & Posture
+description: A calm, minimalist mobile-first design system for a daily mobility, stretching and posture app. Sage & Cream palette, soft modern typography, generous whitespace, low-friction interactions.
+
+colors:
+  primary: '#6F8B73'
+  primary-foreground: '#F8F5EE'
+  secondary: '#D4DCCB'
+  secondary-foreground: '#3F4A41'
+  tertiary: '#B5C4AC'
+  neutral: '#F8F5EE'
+  surface: '#F2EEE2'
+  surface-soft: '#E6E8D6'
+  card: '#FCFAF3'
+  on-surface: '#383E36'
+  muted: '#E9E7DC'
+  muted-foreground: '#6E7A6B'
+  border: '#DEDDD0'
+  ring: '#7B987F'
+  error: '#C75A45'
+
+typography:
+  display:
+    fontFamily: Outfit
+    fontSize: 40px
+    fontWeight: 500
+    lineHeight: 1.1
+    letterSpacing: -0.02em
+  headline-lg:
+    fontFamily: Outfit
+    fontSize: 28px
+    fontWeight: 500
+    lineHeight: 1.2
+    letterSpacing: -0.02em
+  headline-md:
+    fontFamily: Outfit
+    fontSize: 22px
+    fontWeight: 500
+    lineHeight: 1.25
+    letterSpacing: -0.015em
+  title:
+    fontFamily: Outfit
+    fontSize: 18px
+    fontWeight: 500
+    lineHeight: 1.3
+    letterSpacing: -0.01em
+  body-lg:
+    fontFamily: Figtree
+    fontSize: 17px
+    fontWeight: 400
+    lineHeight: 1.55
+  body-md:
+    fontFamily: Figtree
+    fontSize: 15px
+    fontWeight: 400
+    lineHeight: 1.55
+  body-sm:
+    fontFamily: Figtree
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 1.5
+  label-md:
+    fontFamily: Figtree
+    fontSize: 13px
+    fontWeight: 500
+    lineHeight: 1.2
+    letterSpacing: 0.01em
+  label-caps:
+    fontFamily: Figtree
+    fontSize: 11px
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: 0.14em
+
+rounded:
+  sm: 8px
+  md: 14px
+  lg: 20px
+  xl: 28px
+  2xl: 36px
+  full: 9999px
+
+spacing:
+  base: 16px
+  xs: 4px
+  sm: 8px
+  md: 16px
+  lg: 24px
+  xl: 32px
+  2xl: 48px
+  3xl: 72px
+  gutter: 20px
+  margin: 20px
+
+components:
+  button-primary:
+    backgroundColor: '{colors.primary}'
+    textColor: '{colors.primary-foreground}'
+    rounded: '{rounded.full}'
+    padding: 16px
+    typography: '{typography.label-md}'
+  button-primary-hover:
+    backgroundColor: '#5F7A63'
+  button-secondary:
+    backgroundColor: '{colors.secondary}'
+    textColor: '{colors.secondary-foreground}'
+    rounded: '{rounded.full}'
+    padding: 16px
+  button-ghost:
+    backgroundColor: 'transparent'
+    textColor: '{colors.on-surface}'
+    rounded: '{rounded.full}'
+    padding: 12px
+  card:
+    backgroundColor: '{colors.card}'
+    textColor: '{colors.on-surface}'
+    rounded: '{rounded.xl}'
+    padding: 20px
+  card-soft:
+    backgroundColor: '{colors.surface}'
+    rounded: '{rounded.xl}'
+    padding: 20px
+  input:
+    backgroundColor: '{colors.surface}'
+    textColor: '{colors.on-surface}'
+    rounded: '{rounded.md}'
+    padding: 14px
+  checkbox:
+    backgroundColor: '{colors.card}'
+    rounded: '{rounded.sm}'
+    size: 22px
+  bottom-nav:
+    backgroundColor: '{colors.card}'
+    textColor: '{colors.muted-foreground}'
+    rounded: '{rounded.full}'
+    padding: 12px
+  exercise-tile:
+    backgroundColor: '{colors.card}'
+    rounded: '{rounded.lg}'
+    padding: 18px
+  progress-day-complete:
+    backgroundColor: '{colors.primary}'
+    rounded: '{rounded.full}'
+    size: 36px
+  progress-day-partial:
+    backgroundColor: '{colors.tertiary}'
+    rounded: '{rounded.full}'
+    size: 36px
+  progress-day-pending:
+    backgroundColor: '{colors.muted}'
+    rounded: '{rounded.full}'
+    size: 36px
+---
+
+# Quiet — Design System
+
+## Overview
+
+Quiet is a mobile-first wellness app for daily mobility, stretching and posture
+correction. The interface should feel **calm, minimalist, premium and
+unhurried** — closer to a meditation app than a fitness tracker. There is no
+gamification, no streaks-as-pressure, no loud colors. Every screen is built to
+make the daily routine feel **easy, pleasant and almost automatic**.
+
+Target audience: adults who spend long hours sitting and want a low-friction
+habit, not a workout. The emotional response we want: _relief, lightness,
+quiet focus_.
+
+Inspirations: modern wellness apps, iOS-style clarity, lots of whitespace,
+soft serif/sans pairings, breathing-rhythm animations.
+
+## Colors
+
+The palette is a **Sage & Cream** system rooted in warm off-white surfaces and
+a single muted sage accent. It is intentionally low-saturation so the UI never
+competes with the content or with the user's attention.
+
+- **Primary — Sage (#6F8B73):** the only color used for active CTAs, completed
+  states, and the breathing indicator. Used sparingly.
+- **Secondary — Soft Sage (#D4DCCB):** chips, secondary buttons, gentle fills.
+- **Tertiary — Mid Sage (#B5C4AC):** "partial" progress, subtle accents.
+- **Neutral / Background — Cream (#F8F5EE):** the base canvas.
+- **Surface (#F2EEE2) & Card (#FCFAF3):** tonal layers used instead of shadow.
+- **On-surface — Deep Sage Ink (#383E36):** primary text. Never pure black.
+- **Muted Foreground (#6E7A6B):** captions, metadata, inactive nav.
+- **Error (#C75A45):** reserved exclusively for destructive confirmation.
+
+A dark mode mirror exists with deep sage backgrounds and a softened, lighter
+sage primary so the accent never glows.
+
+## Typography
+
+Two-font system, both modern geometric sans — chosen for softness and clarity
+on small screens.
+
+- **Display & headlines — Outfit (500):** rounded geometric sans for titles,
+  greetings, section headers. Negative tracking (-0.02em) at large sizes for
+  an editorial, premium feel.
+- **Body & UI — Figtree (400 / 500):** highly readable humanist sans for body
+  copy, labels, exercise instructions.
+- **Caps labels — Figtree (600, 0.14em tracking):** used only for tiny
+  section eyebrows ("HOY", "PROGRESO").
+
+Never use serif. Never mix more than two weights per screen. Body copy never
+goes below 13px.
+
+## Layout
+
+Mobile-first, single safe-area column with a max content width of **480px**
+centered on larger viewports. The home screen follows a **hero + cards**
+pattern: a calm hero block with the breathing indicator and today's status,
+then stacked cards for the routine, progress and quick actions.
+
+- **Grid:** single column, 20px horizontal margin, 16px vertical rhythm.
+- **Spacing scale:** strict 4 / 8 / 16 / 24 / 32 / 48 / 72 px.
+- **Bottom nav:** fixed pill nav floating 16px above the safe area.
+- **Whitespace is a feature**, not a leftover — never fill empty space just
+  because it exists.
+
+## Elevation & Depth
+
+Depth is conveyed through **tonal layers, not shadows**. The hierarchy is:
+
+1. `background` (cream) — the canvas.
+2. `surface` (warmer cream) — grouped sections.
+3. `card` (near-white) — interactive surfaces.
+
+A single `--shadow-soft` token exists for the floating bottom nav and modals
+only — extremely diffuse, low-opacity, sage-tinted. Never use harsh black
+shadows. Never stack more than one elevation level visually.
+
+## Shapes
+
+The shape language is **soft and rounded**, echoing breath and circular
+motion. Every interactive surface has generous radius; nothing is sharp.
+
+- Pills (`full`) for buttons and the bottom nav.
+- `xl` (28px) for primary cards.
+- `lg` (20px) for exercise tiles.
+- `md` (14px) for inputs.
+- The breathing indicator and progress day-dots are perfect circles.
+
+Never mix sharp and rounded corners in the same view.
+
+## Components
+
+- **Buttons:** primary is a sage pill with cream text; secondary is a soft
+  sage pill; ghost is text-only with muted foreground. Minimum touch target
+  48×48. Subtle 150ms ease on press, no bounce.
+- **Cards:** flat, no border by default, 20px internal padding, `xl` radius.
+  Use `card-soft` (surface-tinted) to group items without raising elevation.
+- **Exercise tile:** card with leading circular icon, title (Outfit 18/500),
+  duration label (Figtree 13/500 muted), and trailing circular checkbox.
+  Completed tiles get a sage tint and a check; never a strikethrough.
+- **Breathing indicator:** a 160px sage circle running a 5s `breathe`
+  animation (scale 1 → 1.06, opacity 0.7 → 1). It is the visual anchor of
+  the home screen.
+- **Progress calendar:** circular day-dots — primary (complete), tertiary
+  (partial), muted (pending). No numbers shouting at the user.
+- **Bottom nav:** floating pill with 4 icon-only items; active item shows a
+  sage dot underneath the icon, never a filled background.
+- **Inputs & switches:** surface-tinted backgrounds, sage ring on focus,
+  no harsh borders.
+
+## Do's and Don'ts
+
+- **Do** keep primary sage for one action per screen — usually "Empezar".
+- **Do** use tonal layers (background → surface → card) for hierarchy.
+- **Do** animate slowly: 200–600ms eases, breathing-rhythm timing.
+- **Do** treat whitespace as content. Let screens breathe.
+- **Do** write copy in a calm, human tone ("Hoy es un buen día para moverte").
+
+- **Don't** add streak counters, badges, points, or competitive language.
+- **Don't** use red/orange except for destructive confirmation.
+- **Don't** use shadows for hierarchy — use tonal layers.
+- **Don't** mix rounded pills with sharp rectangles in the same view.
+- **Don't** exceed two font weights per screen.
+- **Don't** use pure black (#000) or pure white (#FFF) anywhere.
+- **Don't** stack more than 3 cards without a section break.
