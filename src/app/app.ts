@@ -2,11 +2,11 @@ import { Component, computed, inject } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs';
-import { BottomNav } from './shared/components/bottom-nav/bottom-nav';
+import { NavBar } from './shared/components/nav-bar/nav-bar';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, BottomNav],
+  imports: [RouterOutlet, NavBar],
   templateUrl: './app.html',
 })
 export class App {

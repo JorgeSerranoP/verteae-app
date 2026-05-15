@@ -22,9 +22,13 @@ Posture & mobility wellness app built with Angular 21 (standalone, signals-first
 ## Code Conventions
 
 - Prettier: `singleQuote`, `printWidth: 100`, `prettier-plugin-tailwindcss` (auto-sorts classes)
-- HTML template files use `.html` extension, styles use `.css` (component-level)
+- HTML template files use `.html` extension, **no component-level `.css` files** — use Tailwind utilities exclusively
 - Use `protected readonly` for component properties bound in templates
 - TypeScript `~5.9`, target `ES2022`
+- **No custom CSS classes** in component templates — express all styles as Tailwind utility classes
+- For interactive states driven by Angular (e.g. `routerLinkActive`), use Tailwind arbitrary variants:
+  - Self-state: `[&.class-name]:utility` (e.g. `[&.nav-active]:text-primary`)
+  - Child-of-active-ancestor: add `group` to parent + `group-[.class-name]:utility` on child
 
 ## Design System
 
