@@ -151,6 +151,19 @@ components:
     backgroundColor: '{colors.muted}'
     rounded: '{rounded.full}'
     size: 36px
+
+icons:
+  library: heroicons
+  package: heroicons
+  variant-default: outline
+  variant-active: solid
+  size-default: 24px
+  size-nav: 24px
+  color: currentColor
+  paths:
+    outline: heroicons/24/outline
+    solid: heroicons/24/solid
+    mini: heroicons/20/solid
 ---
 
 # Quiet — Design System
@@ -262,6 +275,24 @@ Never mix sharp and rounded corners in the same view.
   sage dot underneath the icon, never a filled background.
 - **Inputs & switches:** surface-tinted backgrounds, sage ring on focus,
   no harsh borders.
+
+## Icons
+
+Icons come from **Heroicons** (`heroicons` npm package, v2). Always use SVGs
+inline so Tailwind color utilities work via `currentColor`.
+
+- **Default variant — Outline (24px):** used in all UI surfaces, nav inactive
+  states, and content areas. Stroke-based, visually lighter.
+- **Active/filled variant — Solid (24px):** used only for the active bottom-nav
+  item and completed-state indicators. Heavier visual weight signals selection.
+- **Mini — Solid (20px):** reserved for dense UI where 24px is too large
+  (e.g., inline badges, chips).
+- **Color:** always `currentColor` — set color via Tailwind `text-*` on the
+  parent or the `<svg>` itself. Never hardcode fill/stroke colors in the SVG.
+- **Size:** render at exactly 24×24 (or 20×20 mini). Do not scale up — the
+  stroke weight is tuned for those sizes.
+- Import paths: `heroicons/24/outline/*.svg`, `heroicons/24/solid/*.svg`,
+  `heroicons/20/solid/*.svg`.
 
 ## Do's and Don'ts
 
