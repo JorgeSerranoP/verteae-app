@@ -1,4 +1,4 @@
-# Quiet — Agent Instructions
+# Align — Agent Instructions
 
 Posture & mobility wellness app built with Angular 21 (standalone, signals-first). Mobile-first, no NgModules.
 
@@ -54,7 +54,7 @@ features/
 
 ## Design System
 
-The app uses the **"Quiet"** design system — calm, minimalist, mobile-first. See [DESIGN.md](./DESIGN.md) for the full token specification.
+The app uses the **"Align"** design system — calm, minimalist, mobile-first. See [DESIGN.md](./DESIGN.md) for the full token specification.
 
 All tokens are defined in `src/styles.css` inside a Tailwind v4 `@theme {}` block and auto-generate Tailwind utility classes. **Never use raw hex values in templates.**
 

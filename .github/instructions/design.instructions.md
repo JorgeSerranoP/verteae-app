@@ -1,9 +1,9 @@
 ---
 applyTo: 'src/**/*.{html,css,ts}'
-description: 'Quiet design system rules — use when building UI components, styling, or creating Angular templates for this app'
+description: 'Align design system rules — use when building UI components, styling, or creating Angular templates for this app'
 ---
 
-# Quiet Design System — Coding Rules
+# Align Design System — Coding Rules
 
 Reference: [DESIGN.md](../../DESIGN.md) for the full token specification.
 
