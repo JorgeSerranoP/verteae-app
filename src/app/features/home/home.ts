@@ -9,4 +9,4 @@ import { HomeQuoteCard } from './components/quote-card/quote-card';
   imports: [HomeGreeting, HomeRoutineCard, HomeWeekCalendar, HomeQuoteCard],
   templateUrl: './home.html',
 })
-export class Home { }
+export class Home {}

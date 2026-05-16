@@ -1,8 +1,8 @@
-<div class="flex min-h-svh flex-col bg-neutral">
+<div class="bg-neutral flex min-h-svh flex-col">
   <main class="flex-1 overflow-y-auto" [class.pb-28]="showNav()">
     <router-outlet />
   </main>
   @if (showNav()) {
-  <app-nav-bar />
+    <app-nav-bar />
   }
 </div>
