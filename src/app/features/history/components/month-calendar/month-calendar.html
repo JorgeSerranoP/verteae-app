@@ -1,0 +1,40 @@
+<!-- TODO: connect day states to history service for real completion data -->
+<section class="bg-surface flex flex-col gap-4 rounded-xl p-5">
+    <p class="font-display text-title text-on-surface capitalize">{{ monthLabel() }}</p>
+
+    <!-- Day-of-week header -->
+    <div class="grid grid-cols-7 gap-1">
+        @for (label of weekLabels; track label) {
+        <div class="flex justify-center">
+            <span class="font-body text-label-caps tracking-caps text-muted-fg font-semibold uppercase">
+                {{ label }}
+            </span>
+        </div>
+        }
+
+        <!-- Day cells -->
+        @for (day of monthDays(); track $index) {
+        <div class="flex justify-center">
+            @if (day.state === 'empty') {
+            <div class="h-9 w-9"></div>
+            } @else if (day.state === 'complete') {
+            <div class="bg-primary flex h-9 w-9 items-center justify-center rounded-full">
+                <span class="font-body text-label text-primary-fg font-semibold">{{
+                    day.dateNum
+                    }}</span>
+            </div>
+            } @else if (day.state === 'today') {
+            <div class="border-border bg-card flex h-9 w-9 items-center justify-center rounded-full border">
+                <span class="font-body text-label text-on-surface font-semibold">{{
+                    day.dateNum
+                    }}</span>
+            </div>
+            } @else {
+            <div class="bg-muted flex h-9 w-9 items-center justify-center rounded-full">
+                <span class="font-body text-label text-muted-fg">{{ day.dateNum }}</span>
+            </div>
+            }
+        </div>
+        }
+    </div>
+</section>
