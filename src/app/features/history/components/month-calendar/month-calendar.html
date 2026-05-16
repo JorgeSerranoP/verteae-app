@@ -45,7 +45,7 @@
       </div>
       } @else if (day.state === 'today-complete') {
       <div
-        class="bg-primary ring-primary ring-offset-neutral flex h-9 w-9 items-center justify-center rounded-full ring-2 ring-offset-2">
+        class="bg-primary ring-primary ring-offset-neutral flex h-9 w-9 items-center justify-center rounded-full ring-1 ring-offset-2">
         <span class="font-body text-label text-primary-fg font-semibold">{{ day.dateNum }}</span>
       </div>
       } @else if (day.state === 'today') {
@@ -68,7 +68,7 @@
   <!-- Legend -->
   <div class="border-border flex justify-between flex-wrap gap-x-5 gap-y-2 border-t pt-4">
     <div class="flex items-center gap-2">
-      <div class="border-primary h-2.5 w-2.5 rounded-full border-2"></div>
+      <div class="border-primary h-2.5 w-2.5 rounded-full border"></div>
       <span class="font-body text-label-caps tracking-caps text-muted-fg  ">Hoy</span>
     </div>
     <div class="flex items-center gap-2">

@@ -4,7 +4,9 @@ import { getDaysInMonth, getMondayOf } from '../utils/calendar.utils';
 
 @Injectable({ providedIn: 'root' })
 export class ProgressService {
-  private readonly _completedDates = signal<ReadonlySet<string>>(new Set());
+  private readonly _completedDates = signal<ReadonlySet<string>>(
+    new Set(['2026-05-05', '2026-05-06', '2026-05-09', '2026-05-16']),
+  );
 
   readonly completedDates = this._completedDates.asReadonly();
 
