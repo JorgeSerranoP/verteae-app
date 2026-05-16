@@ -9,16 +9,28 @@ import { getDaysInMonth } from '../../../../shared/utils/calendar.utils';
 })
 export class HistoryMonthCalendar {
   private readonly progress = inject(ProgressService);
-  private readonly now = signal(new Date());
+  private readonly viewedMonth = signal(new Date());
 
   protected readonly weekLabels = WEEK_LABELS;
 
   protected readonly monthLabel = computed(() => {
-    return new Intl.DateTimeFormat('es-ES', { month: 'long', year: 'numeric' }).format(this.now());
+    const date = this.viewedMonth();
+    const month = new Intl.DateTimeFormat('es-ES', { month: 'long' }).format(date);
+    return `${month} ${date.getFullYear()}`;
   });
 
+  protected goToPrevMonth(): void {
+    const d = this.viewedMonth();
+    this.viewedMonth.set(new Date(d.getFullYear(), d.getMonth() - 1, 1));
+  }
+
+  protected goToNextMonth(): void {
+    const d = this.viewedMonth();
+    this.viewedMonth.set(new Date(d.getFullYear(), d.getMonth() + 1, 1));
+  }
+
   protected readonly monthDays = computed<CalendarDay[]>(() => {
-    const today = this.now();
+    const today = this.viewedMonth();
     const year = today.getFullYear();
     const month = today.getMonth();
 
