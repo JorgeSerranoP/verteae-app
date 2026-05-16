@@ -3,30 +3,33 @@
   <p class="font-display text-title text-on-surface">Esta semana</p>
   <div class="grid grid-cols-7 gap-1">
     @for (day of weekDays(); track day.dateNum) {
-      <div class="flex flex-col items-center gap-1.5">
-        <span class="font-body text-label-caps tracking-caps text-muted-fg font-semibold uppercase">
-          {{ day.label }}
-        </span>
-        @if (day.state === 'complete') {
-          <div class="bg-primary flex h-9 w-9 items-center justify-center rounded-full">
-            <span class="font-body text-label text-primary-fg font-semibold">{{
-              day.dateNum
-            }}</span>
-          </div>
-        } @else if (day.state === 'today') {
-          <div
-            class="border-border bg-card flex h-9 w-9 items-center justify-center rounded-full border"
-          >
-            <span class="font-body text-label text-on-surface font-semibold">{{
-              day.dateNum
-            }}</span>
-          </div>
-        } @else {
-          <div class="bg-muted flex h-9 w-9 items-center justify-center rounded-full">
-            <span class="font-body text-label text-muted-fg">{{ day.dateNum }}</span>
-          </div>
-        }
+    <div class="flex flex-col items-center gap-1.5">
+      <span class="font-body text-label-caps tracking-caps text-muted-fg font-semibold uppercase">
+        {{ day.label }}
+      </span>
+      @if (day.state === 'complete') {
+      <div class="bg-primary flex h-9 w-9 items-center justify-center rounded-full">
+        <span class="font-body text-label text-primary-fg font-semibold">{{ day.dateNum }}</span>
       </div>
+      } @else if (day.state === 'today-complete') {
+      <div
+        class="bg-primary ring-primary ring-offset-neutral flex h-9 w-9 items-center justify-center rounded-full ring-2 ring-offset-2">
+        <span class="font-body text-label text-primary-fg font-semibold">{{ day.dateNum }}</span>
+      </div>
+      } @else if (day.state === 'today') {
+      <div class="border-primary flex h-9 w-9 items-center justify-center rounded-full border-2">
+        <span class="font-body text-label text-primary font-semibold">{{ day.dateNum }}</span>
+      </div>
+      } @else if (day.state === 'pending') {
+      <div class="flex h-9 w-9 items-center justify-center">
+        <span class="font-body text-label text-on-surface">{{ day.dateNum }}</span>
+      </div>
+      } @else {
+      <div class="flex h-9 w-9 items-center justify-center">
+        <span class="font-body text-label text-muted-fg/50">{{ day.dateNum }}</span>
+      </div>
+      }
+    </div>
     }
   </div>
 </section>
