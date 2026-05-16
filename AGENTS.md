@@ -19,6 +19,28 @@ Posture & mobility wellness app built with Angular 21 (standalone, signals-first
 - **Routing** declared in `src/app/app.routes.ts`, provided via `provideRouter` in `src/app/app.config.ts`
 - **Tailwind CSS v4** for all styling (imported via `@import 'tailwindcss'` in `src/styles.css`)
 
+## Component Structure
+
+Each feature page is decomposed into focused child components, colocated under a `components/` subfolder:
+
+```
+features/
+  <feature>/
+    <feature>.ts       ← page shell: imports & declares child components only
+    <feature>.html     ← layout wrapper + child component selectors
+    components/
+      <section>/
+        <section>.ts
+        <section>.html
+```
+
+- The page component (`<feature>.ts`) contains **no logic** — only imports and declares its children
+- Each child component owns its own signals, computed values, and template
+- Shared/reusable components live in `src/app/shared/components/`
+- Feature-specific child components live in `src/app/features/<feature>/components/`
+- Name child components with the feature prefix: e.g. `HomeGreeting`, `HomeRoutineCard`
+- Selector convention: `app-<feature>-<section>`, e.g. `app-home-greeting`
+
 ## Code Conventions
 
 - Prettier: `singleQuote`, `printWidth: 100`, `prettier-plugin-tailwindcss` (auto-sorts classes)
