@@ -21,6 +21,11 @@
       <div class="bg-primary flex h-9 w-9 items-center justify-center rounded-full">
         <span class="font-body text-label text-primary-fg font-semibold">{{ day.dateNum }}</span>
       </div>
+      } @else if (day.state === 'today-complete') {
+      <div
+        class="bg-primary ring-primary ring-offset-neutral flex h-9 w-9 items-center justify-center rounded-full ring-2 ring-offset-2">
+        <span class="font-body text-label text-primary-fg font-semibold">{{ day.dateNum }}</span>
+      </div>
       } @else if (day.state === 'today') {
       <div class="border-primary flex h-9 w-9 items-center justify-center rounded-full border-2">
         <span class="font-body text-label text-primary font-semibold">{{ day.dateNum }}</span>
@@ -41,16 +46,16 @@
   <!-- Legend -->
   <div class="border-border flex flex-wrap gap-x-5 gap-y-2 border-t pt-4">
     <div class="flex items-center gap-2">
-      <div class="bg-primary h-2.5 w-2.5 rounded-full"></div>
-      <span class="font-body text-label-caps tracking-caps text-muted-fg ">Completado</span>
-    </div>
-    <div class="flex items-center gap-2">
       <div class="border-primary h-2.5 w-2.5 rounded-full border-2"></div>
       <span class="font-body text-label-caps tracking-caps text-muted-fg  ">Hoy</span>
     </div>
     <div class="flex items-center gap-2">
+      <div class="bg-primary h-2.5 w-2.5 rounded-full"></div>
+      <span class="font-body text-label-caps tracking-caps text-muted-fg ">Completado</span>
+    </div>
+    <div class="flex items-center gap-2">
       <div class="bg-on-surface h-2.5 w-2.5 rounded-full opacity-20"></div>
-      <span class="font-body text-label-caps tracking-caps text-muted-fg ">Sin completar</span>
+      <span class="font-body text-label-caps tracking-caps text-muted-fg ">Pendiente</span>
     </div>
   </div>
 </section>

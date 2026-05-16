@@ -39,7 +39,7 @@ export class ProgressService {
   getDayState(date: Date): Exclude<DayState, 'empty'> {
     const todayKey = this.toKey(new Date());
     const dateKey = this.toKey(date);
-    if (dateKey === todayKey) return 'today';
+    if (dateKey === todayKey) return this.isDayComplete(date) ? 'today-complete' : 'today';
     if (dateKey < todayKey) return this.isDayComplete(date) ? 'complete' : 'pending';
     return 'future';
   }
