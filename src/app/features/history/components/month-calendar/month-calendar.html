@@ -1,8 +1,8 @@
 <!-- TODO: connect day states to history service for real completion data -->
 <section class="flex flex-col gap-4 rounded-xl p-5">
-  <div class="flex items-center justify-between">
+  <div class="flex items-center justify-between pb-2">
     <button (click)="goToPrevMonth()"
-      class="text-muted-fg hover:text-on-surface flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-colors"
+      class="text-muted-fg hover:text-on-surface flex h-5 w-5 cursor-pointer items-center justify-center rounded-full transition-colors"
       aria-label="Mes anterior">
       <!-- heroicons/mini: chevron-left -->
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5">
@@ -13,7 +13,7 @@
     </button>
     <p class="font-display text-title text-on-surface capitalize">{{ monthLabel() }}</p>
     <button (click)="goToNextMonth()"
-      class="text-muted-fg hover:text-on-surface flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-colors"
+      class="text-muted-fg hover:text-on-surface flex h-5 w-5 cursor-pointer items-center justify-center rounded-full transition-colors"
       aria-label="Mes siguiente">
       <!-- heroicons/mini: chevron-right -->
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5">
