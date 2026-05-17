@@ -7,23 +7,23 @@ const DAY_LABELS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'] as const;
 const DURATIONS = [10, 15, 20, 30] as const;
 
 interface DifficultyOption {
-    value: Difficulty;
-    label: string;
+  value: Difficulty;
+  label: string;
 }
 
 @Component({
-    selector: 'app-settings-routine',
-    imports: [Toggle, SettingsReminderTime],
-    templateUrl: './routine.html',
+  selector: 'app-settings-routine',
+  imports: [Toggle, SettingsReminderTime],
+  templateUrl: './routine.html',
 })
 export class SettingsRoutine {
-    protected readonly settings = inject(SettingsService);
+  protected readonly settings = inject(SettingsService);
 
-    protected readonly dayLabels = DAY_LABELS;
-    protected readonly durations = DURATIONS;
-    protected readonly difficultyOptions: DifficultyOption[] = [
-        { value: 'easy', label: 'Suave' },
-        { value: 'medium', label: 'Moderado' },
-        { value: 'hard', label: 'Intenso' },
-    ];
+  protected readonly dayLabels = DAY_LABELS;
+  protected readonly durations = DURATIONS;
+  protected readonly difficultyOptions: DifficultyOption[] = [
+    { value: 'easy', label: 'Suave' },
+    { value: 'medium', label: 'Moderado' },
+    { value: 'hard', label: 'Intenso' },
+  ];
 }

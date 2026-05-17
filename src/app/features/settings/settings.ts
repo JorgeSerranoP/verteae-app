@@ -9,7 +9,15 @@ import { SettingsData } from './components/data/data';
 
 @Component({
   selector: 'app-settings',
-  imports: [PageHeader, SettingsProfile, SettingsRoutine, SettingsAppearance, SettingsHelp, SettingsAbout, SettingsData],
+  imports: [
+    PageHeader,
+    SettingsProfile,
+    SettingsRoutine,
+    SettingsAppearance,
+    SettingsHelp,
+    SettingsAbout,
+    SettingsData,
+  ],
   templateUrl: './settings.html',
 })
-export class Settings { }
+export class Settings {}

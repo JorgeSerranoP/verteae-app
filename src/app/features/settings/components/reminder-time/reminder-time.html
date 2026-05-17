@@ -1,48 +1,86 @@
 <div class="flex items-center gap-1">
+  <!-- Hours -->
+  <div class="flex flex-col items-center">
+    <button
+      type="button"
+      (click)="incrementHour()"
+      class="text-muted-fg hover:text-primary active:text-primary cursor-pointer p-0.5 transition-colors duration-150"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="h-3.5 w-3.5"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+      </svg>
+    </button>
+    <span
+      class="font-body text-body-md text-on-surface w-8 text-center font-semibold tabular-nums select-none"
+    >
+      {{ pad(hours()) }}
+    </span>
+    <button
+      type="button"
+      (click)="decrementHour()"
+      class="text-muted-fg hover:text-primary active:text-primary cursor-pointer p-0.5 transition-colors duration-150"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="h-3.5 w-3.5"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+      </svg>
+    </button>
+  </div>
 
-    <!-- Hours -->
-    <div class="flex flex-col items-center">
-        <button type="button" (click)="incrementHour()"
-            class="cursor-pointer p-0.5 text-muted-fg transition-colors duration-150 hover:text-primary active:text-primary">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                stroke="currentColor" class="h-3.5 w-3.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
-            </svg>
-        </button>
-        <span class="font-body text-body-md w-8 select-none text-center font-semibold tabular-nums text-on-surface">
-            {{ pad(hours()) }}
-        </span>
-        <button type="button" (click)="decrementHour()"
-            class="cursor-pointer p-0.5 text-muted-fg transition-colors duration-150 hover:text-primary active:text-primary">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                stroke="currentColor" class="h-3.5 w-3.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
-            </svg>
-        </button>
-    </div>
+  <!-- Separator -->
+  <span class="font-body text-body-md text-muted-fg select-none">:</span>
 
-    <!-- Separator -->
-    <span class="font-body text-body-md select-none text-muted-fg">:</span>
-
-    <!-- Minutes -->
-    <div class="flex flex-col items-center">
-        <button type="button" (click)="incrementMinute()"
-            class="cursor-pointer p-0.5 text-muted-fg transition-colors duration-150 hover:text-primary active:text-primary">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                stroke="currentColor" class="h-3.5 w-3.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
-            </svg>
-        </button>
-        <span class="font-body text-body-md w-8 select-none text-center font-semibold tabular-nums text-on-surface">
-            {{ pad(minutes()) }}
-        </span>
-        <button type="button" (click)="decrementMinute()"
-            class="cursor-pointer p-0.5 text-muted-fg transition-colors duration-150 hover:text-primary active:text-primary">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                stroke="currentColor" class="h-3.5 w-3.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
-            </svg>
-        </button>
-    </div>
-
+  <!-- Minutes -->
+  <div class="flex flex-col items-center">
+    <button
+      type="button"
+      (click)="incrementMinute()"
+      class="text-muted-fg hover:text-primary active:text-primary cursor-pointer p-0.5 transition-colors duration-150"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="h-3.5 w-3.5"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+      </svg>
+    </button>
+    <span
+      class="font-body text-body-md text-on-surface w-8 text-center font-semibold tabular-nums select-none"
+    >
+      {{ pad(minutes()) }}
+    </span>
+    <button
+      type="button"
+      (click)="decrementMinute()"
+      class="text-muted-fg hover:text-primary active:text-primary cursor-pointer p-0.5 transition-colors duration-150"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="h-3.5 w-3.5"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+      </svg>
+    </button>
+  </div>
 </div>

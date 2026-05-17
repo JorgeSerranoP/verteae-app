@@ -1,7 +1,8 @@
 <section class="flex flex-col gap-2">
-  <p class="font-body text-label-caps tracking-caps text-muted-fg px-1 font-semibold uppercase">Apariencia</p>
+  <p class="font-body text-label-caps tracking-caps text-muted-fg px-1 font-semibold uppercase">
+    Apariencia
+  </p>
   <div class="bg-card rounded-md px-5">
-
     <!-- Modo oscuro -->
     <div class="flex items-center justify-between py-4">
       <p class="font-body text-body-md text-on-surface">Modo oscuro</p>
@@ -9,10 +10,12 @@
     </div>
 
     <!-- Reducir animaciones -->
-    <div class="border-t border-border flex items-center justify-between py-4">
+    <div class="border-border flex items-center justify-between border-t py-4">
       <p class="font-body text-body-md text-on-surface">Reducir animaciones</p>
-      <app-toggle [checked]="settings.reduceAnimations()" (toggled)="settings.setReduceAnimations($event)" />
+      <app-toggle
+        [checked]="settings.reduceAnimations()"
+        (toggled)="settings.setReduceAnimations($event)"
+      />
     </div>
-
   </div>
 </section>
