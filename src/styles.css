@@ -17,6 +17,8 @@
   --color-border: #deddd0;
   --color-ring: #7b987f;
   --color-error: #c75a45;
+  --color-primary-hover: #4a6150;
+  --color-muted-hover: #ccc9ba;
 
   /* ── Fonts ───────────────────────────────────────────── */
   --font-display: 'Outfit', sans-serif;
@@ -121,5 +123,7 @@
   --color-border: #3a3f39;
   --color-ring: #7fa383;
   --color-error: #e07060;
+  --color-primary-hover: #97ba9b;
+  --color-muted-hover: #3d4540;
   --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.35);
 }
