@@ -1,4 +1,5 @@
 import { Component, computed, output, signal } from '@angular/core';
+import { AppButton } from '../../../../shared/components/button/button';
 import { OnboardingOptionCard } from '../option-card/option-card';
 
 interface TimeOfDayOption {
@@ -10,7 +11,7 @@ interface TimeOfDayOption {
 
 @Component({
   selector: 'app-onboarding-step-time-of-day',
-  imports: [OnboardingOptionCard],
+  imports: [OnboardingOptionCard, AppButton],
   templateUrl: './step-time-of-day.html',
 })
 export class OnboardingStepTimeOfDay {

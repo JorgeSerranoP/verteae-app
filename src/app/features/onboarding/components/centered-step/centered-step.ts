@@ -1,7 +1,9 @@
 import { Component, input, output } from '@angular/core';
+import { AppButton } from '../../../../shared/components/button/button';
 
 @Component({
   selector: 'app-onboarding-centered-step',
+  imports: [AppButton],
   templateUrl: './centered-step.html',
 })
 export class OnboardingCenteredStep {

@@ -1,5 +1,6 @@
 import { Component, computed, input, output, signal } from '@angular/core';
 import { Goal } from '../../../../shared/services/user.service';
+import { AppButton } from '../../../../shared/components/button/button';
 import { OnboardingOptionCard } from '../option-card/option-card';
 
 interface GoalOption {
@@ -11,7 +12,7 @@ interface GoalOption {
 
 @Component({
   selector: 'app-onboarding-step-goal',
-  imports: [OnboardingOptionCard],
+  imports: [OnboardingOptionCard, AppButton],
   templateUrl: './step-goal.html',
 })
 export class OnboardingStepGoal {

@@ -16,11 +16,5 @@
   </div>
 
   <!-- CTA -->
-  <button
-    type="button"
-    (click)="ctaAction.emit()"
-    class="bg-primary text-primary-fg font-body text-body-md mt-8 w-full cursor-pointer rounded-xl py-4 font-semibold transition-opacity duration-150 active:opacity-80"
-  >
-    {{ ctaLabel() }}
-  </button>
+  <app-button class="mt-8" [label]="ctaLabel()" (clicked)="ctaAction.emit()" />
 </div>

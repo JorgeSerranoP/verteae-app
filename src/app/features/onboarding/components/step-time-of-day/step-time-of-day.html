@@ -74,18 +74,5 @@
   </div>
 
   <!-- CTA -->
-  <button
-    type="button"
-    (click)="confirm()"
-    [disabled]="!canContinue()"
-    class="font-body text-body-md mt-8 w-full rounded-xl py-4 font-semibold transition-all duration-150"
-    [class.bg-primary]="canContinue()"
-    [class.text-primary-fg]="canContinue()"
-    [class.bg-muted]="!canContinue()"
-    [class.text-muted-fg]="!canContinue()"
-    [class.cursor-pointer]="canContinue()"
-    [class.cursor-not-allowed]="!canContinue()"
-  >
-    Continuar
-  </button>
+  <app-button class="mt-8" label="Continuar" [disabled]="!canContinue()" (clicked)="confirm()" />
 </div>
