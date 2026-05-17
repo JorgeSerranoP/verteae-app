@@ -58,4 +58,3 @@ export class ProgressService {
     return `${y}-${m}-${d}`;
   }
 }
-

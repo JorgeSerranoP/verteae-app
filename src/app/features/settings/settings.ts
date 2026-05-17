@@ -6,4 +6,4 @@ import { PageHeader } from '../../shared/components/page-header/page-header';
   imports: [PageHeader],
   templateUrl: './settings.html',
 })
-export class Settings { }
+export class Settings {}

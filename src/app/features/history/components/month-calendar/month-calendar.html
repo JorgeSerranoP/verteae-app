@@ -1,25 +1,43 @@
 <!-- TODO: connect day states to history service for real completion data -->
 <section class="flex flex-col gap-4 rounded-xl p-5">
   <div class="flex items-center justify-between pb-2">
-    <button (click)="goToPrevMonth()"
+    <button
+      (click)="goToPrevMonth()"
       class="text-muted-fg hover:text-on-surface flex h-5 w-5 cursor-pointer items-center justify-center rounded-full transition-colors"
-      aria-label="Mes anterior">
+      aria-label="Mes anterior"
+    >
       <!-- heroicons/mini: chevron-left -->
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5">
-        <path fill-rule="evenodd"
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+        class="h-5 w-5"
+      >
+        <path
+          fill-rule="evenodd"
           d="M11.78 5.22a.75.75 0 0 1 0 1.06L8.06 10l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0Z"
-          clip-rule="evenodd" />
+          clip-rule="evenodd"
+        />
       </svg>
     </button>
     <p class="font-display text-title text-on-surface capitalize">{{ monthLabel() }}</p>
-    <button (click)="goToNextMonth()"
+    <button
+      (click)="goToNextMonth()"
       class="text-muted-fg hover:text-on-surface flex h-5 w-5 cursor-pointer items-center justify-center rounded-full transition-colors"
-      aria-label="Mes siguiente">
+      aria-label="Mes siguiente"
+    >
       <!-- heroicons/mini: chevron-right -->
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5">
-        <path fill-rule="evenodd"
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+        class="h-5 w-5"
+      >
+        <path
+          fill-rule="evenodd"
           d="M8.22 5.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 1 1-1.06-1.06L11.94 10 8.22 6.28a.75.75 0 0 1 0-1.06Z"
-          clip-rule="evenodd" />
+          clip-rule="evenodd"
+        />
       </svg>
     </button>
   </div>
@@ -27,57 +45,64 @@
   <!-- Day-of-week header -->
   <div class="grid grid-cols-7 gap-1">
     @for (label of weekLabels; track label) {
-    <div class="flex justify-center">
-      <span class="font-body text-label-caps tracking-caps text-muted-fg font-semibold uppercase">
-        {{ label }}
-      </span>
-    </div>
+      <div class="flex justify-center">
+        <span class="font-body text-label-caps tracking-caps text-muted-fg font-semibold uppercase">
+          {{ label }}
+        </span>
+      </div>
     }
 
     <!-- Day cells -->
     @for (day of monthDays(); track $index) {
-    <div class="flex justify-center">
-      @if (day.state === 'empty') {
-      <div class="h-9 w-9"></div>
-      } @else if (day.state === 'complete') {
-      <div class="bg-primary flex h-9 w-9 items-center justify-center rounded-full">
-        <span class="font-body text-label text-primary-fg font-semibold">{{ day.dateNum }}</span>
+      <div class="flex justify-center">
+        @if (day.state === 'empty') {
+          <div class="h-9 w-9"></div>
+        } @else if (day.state === 'complete') {
+          <div class="bg-primary flex h-9 w-9 items-center justify-center rounded-full">
+            <span class="font-body text-label text-primary-fg font-semibold">{{
+              day.dateNum
+            }}</span>
+          </div>
+        } @else if (day.state === 'today-complete') {
+          <div
+            class="bg-primary ring-primary ring-offset-neutral flex h-9 w-9 items-center justify-center rounded-full ring-1 ring-offset-2"
+          >
+            <span class="font-body text-label text-primary-fg font-semibold">{{
+              day.dateNum
+            }}</span>
+          </div>
+        } @else if (day.state === 'today') {
+          <div
+            class="border-primary flex h-9 w-9 items-center justify-center rounded-full border-2"
+          >
+            <span class="font-body text-label text-primary font-semibold">{{ day.dateNum }}</span>
+          </div>
+        } @else if (day.state === 'pending') {
+          <div class="flex h-9 w-9 items-center justify-center">
+            <span class="font-body text-label text-on-surface">{{ day.dateNum }}</span>
+          </div>
+        } @else {
+          <div class="flex h-9 w-9 items-center justify-center">
+            <span class="font-body text-label text-muted-fg/50">{{ day.dateNum }}</span>
+          </div>
+        }
       </div>
-      } @else if (day.state === 'today-complete') {
-      <div
-        class="bg-primary ring-primary ring-offset-neutral flex h-9 w-9 items-center justify-center rounded-full ring-1 ring-offset-2">
-        <span class="font-body text-label text-primary-fg font-semibold">{{ day.dateNum }}</span>
-      </div>
-      } @else if (day.state === 'today') {
-      <div class="border-primary flex h-9 w-9 items-center justify-center rounded-full border-2">
-        <span class="font-body text-label text-primary font-semibold">{{ day.dateNum }}</span>
-      </div>
-      } @else if (day.state === 'pending') {
-      <div class="flex h-9 w-9 items-center justify-center">
-        <span class="font-body text-label text-on-surface">{{ day.dateNum }}</span>
-      </div>
-      } @else {
-      <div class="flex h-9 w-9 items-center justify-center">
-        <span class="font-body text-label text-muted-fg/50">{{ day.dateNum }}</span>
-      </div>
-      }
-    </div>
     }
   </div>
 
   <!-- Legend -->
-  <div class="border-border flex justify-between flex-wrap gap-x-5 gap-y-2 border-t pt-4">
+  <div class="border-border flex flex-wrap justify-between gap-x-5 gap-y-2 border-t pt-4">
     <div class="flex items-center gap-2">
       <div class="border-primary h-2.5 w-2.5 rounded-full border"></div>
-      <span class="font-body text-label-caps tracking-caps text-muted-fg  ">Hoy</span>
+      <span class="font-body text-label-caps tracking-caps text-muted-fg">Hoy</span>
     </div>
     <div class="flex items-center gap-2">
       <div class="bg-primary h-2.5 w-2.5 rounded-full"></div>
-      <span class="font-body text-label-caps tracking-caps text-muted-fg ">Completado</span>
+      <span class="font-body text-label-caps tracking-caps text-muted-fg">Completado</span>
     </div>
     <div class="flex items-center gap-2">
       <div class="bg-on-surface h-2.5 w-2.5 rounded-full opacity-20"></div>
-      <span class="font-body text-label-caps tracking-caps text-muted-fg ">Pendiente</span>
+      <span class="font-body text-label-caps tracking-caps text-muted-fg">Pendiente</span>
     </div>
   </div>
 </section>

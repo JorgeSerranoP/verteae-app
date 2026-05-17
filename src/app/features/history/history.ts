@@ -4,8 +4,8 @@ import { HistoryStats } from './components/stats/stats';
 import { HistoryMonthCalendar } from './components/month-calendar/month-calendar';
 
 @Component({
-    selector: 'app-history',
-    imports: [PageHeader, HistoryStats, HistoryMonthCalendar],
-    templateUrl: './history.html',
+  selector: 'app-history',
+  imports: [PageHeader, HistoryStats, HistoryMonthCalendar],
+  templateUrl: './history.html',
 })
-export class History { }
+export class History {}
