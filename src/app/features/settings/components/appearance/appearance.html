@@ -4,11 +4,8 @@
 
     <!-- Modo oscuro -->
     <div class="flex items-center justify-between py-4">
-      <div class="flex flex-col gap-0.5">
-        <p class="font-body text-body-md text-on-surface">Modo oscuro</p>
-        <p class="font-body text-body-sm text-muted-fg">Próximamente</p>
-      </div>
-      <app-toggle [checked]="settings.darkMode()" [disabled]="true" (toggled)="settings.setDarkMode($event)" />
+      <p class="font-body text-body-md text-on-surface">Modo oscuro</p>
+      <app-toggle [checked]="settings.darkMode()" (toggled)="settings.setDarkMode($event)" />
     </div>
 
     <!-- Reducir animaciones -->

@@ -58,3 +58,23 @@
   /* ── Shadows ─────────────────────────────────────────── */
   --shadow-soft: 0 4px 24px rgba(56, 62, 54, 0.1);
 }
+
+/* ── Dark mode ───────────────────────────────────────────── */
+.dark {
+  --color-primary: #7fa383;
+  --color-primary-fg: #f8f5ee;
+  --color-secondary: #2e3830;
+  --color-secondary-fg: #c4d4c0;
+  --color-tertiary: #3d4f3e;
+  --color-neutral: #1a1f1a;
+  --color-surface: #222720;
+  --color-surface-soft: #2a2f28;
+  --color-card: #2a2f29;
+  --color-on-surface: #e8e4d8;
+  --color-muted: #2f342e;
+  --color-muted-fg: #8a9887;
+  --color-border: #3a3f39;
+  --color-ring: #7fa383;
+  --color-error: #e07060;
+  --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
