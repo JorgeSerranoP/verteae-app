@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { SettingsReminderTime } from '../reminder-time/reminder-time';
 import { Toggle } from '../../../../shared/components/toggle/toggle';
 import { Difficulty, SettingsService } from '../../../../shared/services/settings.service';
 
@@ -12,7 +13,7 @@ interface DifficultyOption {
 
 @Component({
     selector: 'app-settings-routine',
-    imports: [Toggle],
+    imports: [Toggle, SettingsReminderTime],
     templateUrl: './routine.html',
 })
 export class SettingsRoutine {
@@ -25,8 +26,4 @@ export class SettingsRoutine {
         { value: 'medium', label: 'Moderado' },
         { value: 'hard', label: 'Intenso' },
     ];
-
-    protected onReminderTimeChange(event: Event): void {
-        this.settings.setReminderTime((event.target as HTMLInputElement).value);
-    }
 }
