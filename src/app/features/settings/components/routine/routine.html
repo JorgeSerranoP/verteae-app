@@ -81,7 +81,7 @@
       @if (settings.remindersEnabled()) {
         <div class="border-border flex items-center justify-between border-t py-4">
           <p class="font-body text-body-md text-on-surface">Hora del recordatorio</p>
-          <app-settings-reminder-time
+          <app-time-picker
             [time]="settings.reminderTime()"
             (timeChange)="settings.setReminderTime($event)"
           />

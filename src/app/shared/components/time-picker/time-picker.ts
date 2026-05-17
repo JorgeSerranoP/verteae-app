@@ -1,10 +1,10 @@
 import { Component, computed, input, output } from '@angular/core';
 
 @Component({
-  selector: 'app-settings-reminder-time',
-  templateUrl: './reminder-time.html',
+  selector: 'app-time-picker',
+  templateUrl: './time-picker.html',
 })
-export class SettingsReminderTime {
+export class TimePicker {
   readonly time = input.required<string>();
   readonly timeChange = output<string>();
 
