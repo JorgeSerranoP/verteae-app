@@ -13,7 +13,7 @@
             <button
               type="button"
               (click)="settings.toggleDay($index)"
-              class="font-body text-label flex h-9 w-9 cursor-pointer items-center justify-center rounded-full font-semibold transition-all duration-150"
+              class="font-body text-label flex h-9 w-9 cursor-pointer items-center justify-center rounded-full font-semibold transition-all duration-150 active:opacity-60"
               [class.bg-primary]="settings.activeDays()[$index]"
               [class.text-primary-fg]="settings.activeDays()[$index]"
               [class.bg-muted]="!settings.activeDays()[$index]"
@@ -35,7 +35,7 @@
             <button
               type="button"
               (click)="settings.setDuration(min)"
-              class="font-body text-label flex-1 cursor-pointer rounded-md py-2 font-semibold transition-all duration-150"
+              class="font-body text-label flex-1 cursor-pointer rounded-md py-2 font-semibold transition-all duration-150 active:opacity-60"
               [class.bg-primary]="settings.duration() === min"
               [class.text-primary-fg]="settings.duration() === min"
               [class.bg-muted]="settings.duration() !== min"
@@ -57,7 +57,7 @@
             <button
               type="button"
               (click)="settings.setDifficulty(option.value)"
-              class="font-body text-label flex-1 cursor-pointer rounded-md py-2 font-semibold transition-all duration-150"
+              class="font-body text-label flex-1 cursor-pointer rounded-md py-2 font-semibold transition-all duration-150 active:opacity-60"
               [class.bg-primary]="settings.difficulty() === option.value"
               [class.text-primary-fg]="settings.difficulty() === option.value"
               [class.bg-muted]="settings.difficulty() !== option.value"
