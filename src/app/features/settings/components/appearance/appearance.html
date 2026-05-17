@@ -5,7 +5,7 @@
     <!-- Modo oscuro -->
     <div class="flex items-center justify-between py-4">
       <p class="font-body text-body-md text-on-surface">Modo oscuro</p>
-      <app-toggle [checked]="settings.darkMode()" (toggled)="settings.setDarkMode($event)" />
+      <app-toggle [checked]="settings.darkMode()" (toggled)="applyDarkMode($event)" />
     </div>
 
     <!-- Reducir animaciones -->
