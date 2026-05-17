@@ -1,0 +1,9 @@
+<button type="button" role="switch" [attr.aria-checked]="checked()" [attr.aria-disabled]="disabled() || null"
+    (click)="handleClick()"
+    class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+    [class.bg-primary]="checked()" [class.bg-muted]="!checked()" [class.opacity-40]="disabled()"
+    [class.cursor-not-allowed]="disabled()">
+    <span
+        class="pointer-events-none inline-block h-5 w-5 rounded-full bg-white shadow-soft transition-transform duration-200"
+        [class.translate-x-6]="checked()" [class.translate-x-1]="!checked()"></span>
+</button>

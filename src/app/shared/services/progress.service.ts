@@ -51,6 +51,10 @@ export class ProgressService {
     this._completedDates.update((prev) => new Set([...prev, key]));
   }
 
+  resetProgress(): void {
+    this._completedDates.set(new Set());
+  }
+
   private toKey(date: Date): string {
     const y = date.getFullYear();
     const m = String(date.getMonth() + 1).padStart(2, '0');

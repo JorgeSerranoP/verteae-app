@@ -1,0 +1,11 @@
+<section class="flex flex-col gap-2">
+    <p class="font-body text-label-caps tracking-caps text-muted-fg px-1 font-semibold uppercase">Perfil</p>
+    <div class="bg-card rounded-md px-5">
+        <div class="flex items-center justify-between py-4">
+            <label for="settings-name" class="font-body text-body-md text-on-surface">Nombre</label>
+            <input id="settings-name" type="text" [value]="user.name()" (change)="onNameChange($event)"
+                placeholder="Tu nombre"
+                class="font-body text-body-md text-on-surface bg-transparent text-right placeholder:text-muted-fg focus:outline-none" />
+        </div>
+    </div>
+</section>

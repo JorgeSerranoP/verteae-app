@@ -1,9 +1,15 @@
 import { Component } from '@angular/core';
 import { PageHeader } from '../../shared/components/page-header/page-header';
+import { SettingsProfile } from './components/profile/profile';
+import { SettingsRoutine } from './components/routine/routine';
+import { SettingsAppearance } from './components/appearance/appearance';
+import { SettingsHelp } from './components/help/help';
+import { SettingsAbout } from './components/about/about';
+import { SettingsData } from './components/data/data';
 
 @Component({
   selector: 'app-settings',
-  imports: [PageHeader],
+  imports: [PageHeader, SettingsProfile, SettingsRoutine, SettingsAppearance, SettingsHelp, SettingsAbout, SettingsData],
   templateUrl: './settings.html',
 })
-export class Settings {}
+export class Settings { }

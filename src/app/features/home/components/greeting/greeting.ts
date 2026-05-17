@@ -1,4 +1,5 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { UserService } from '../../../../shared/services/user.service';
 
 @Component({
   selector: 'app-home-greeting',
@@ -6,6 +7,7 @@ import { Component, computed, signal } from '@angular/core';
 })
 export class HomeGreeting {
   private readonly now = signal(new Date());
+  private readonly user = inject(UserService);
 
   protected readonly greeting = computed(() => {
     const hour = this.now().getHours();
@@ -14,8 +16,7 @@ export class HomeGreeting {
     return 'Buenas noches';
   });
 
-  // TODO: pull from user profile
-  protected readonly userName = 'Carlos';
+  protected readonly userName = this.user.name;
 
   protected readonly dateLabel = computed(() => {
     return new Intl.DateTimeFormat('es-ES', {
