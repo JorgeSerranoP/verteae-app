@@ -1,0 +1,26 @@
+<div class="flex flex-1 flex-col items-center justify-between px-5 pt-20 pb-12">
+  <!-- Icon + Text -->
+  <div class="flex flex-1 flex-col items-center justify-center gap-8">
+    <div
+      class="flex h-28 w-28 items-center justify-center rounded-full"
+      [class.bg-surface]="iconVariant() === 'surface'"
+      [class.bg-primary]="iconVariant() === 'primary'"
+    >
+      <ng-content select="[icon]" />
+    </div>
+
+    <div class="flex flex-col items-center gap-3 text-center">
+      <h1 class="font-display text-display text-on-surface tracking-display">{{ headline() }}</h1>
+      <p class="font-body text-body-lg text-muted-fg max-w-xs">{{ subtitle() }}</p>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <button
+    type="button"
+    (click)="ctaAction.emit()"
+    class="bg-primary text-primary-fg font-body text-body-md mt-8 w-full cursor-pointer rounded-xl py-4 font-semibold transition-opacity duration-150 active:opacity-80"
+  >
+    {{ ctaLabel() }}
+  </button>
+</div>

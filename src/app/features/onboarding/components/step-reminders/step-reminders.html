@@ -1,0 +1,37 @@
+<div class="flex flex-1 flex-col justify-between px-5 pt-10 pb-12">
+  <div class="flex flex-col gap-8">
+    <!-- Heading -->
+    <div class="flex flex-col gap-2">
+      <h2 class="font-display text-headline-lg text-on-surface tracking-display">
+        ¿Activamos recordatorios?
+      </h2>
+      <p class="font-body text-body-md text-muted-fg">
+        Te avisaremos a la hora elegida para que no se te olvide.
+      </p>
+    </div>
+
+    <!-- Toggle card -->
+    <div class="bg-card rounded-md px-5">
+      <div class="flex items-center justify-between py-4">
+        <p class="font-body text-body-md text-on-surface">Activar recordatorios</p>
+        <app-toggle [checked]="remindersEnabled()" (toggled)="enabledChange.emit($event)" />
+      </div>
+
+      @if (remindersEnabled()) {
+        <div class="border-border flex items-center justify-between border-t py-4">
+          <p class="font-body text-body-md text-on-surface">Hora del recordatorio</p>
+          <app-time-picker [time]="reminderTime()" (timeChange)="timeChange.emit($event)" />
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <button
+    type="button"
+    (click)="next.emit()"
+    class="bg-primary text-primary-fg font-body text-body-md mt-8 w-full cursor-pointer rounded-xl py-4 font-semibold transition-opacity duration-150 active:opacity-80"
+  >
+    Continuar
+  </button>
+</div>

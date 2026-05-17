@@ -1,7 +1,70 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { Goal, UserService } from '../../shared/services/user.service';
+import { SettingsService } from '../../shared/services/settings.service';
+import { OnboardingStepIntro } from './components/step-intro/step-intro';
+import { OnboardingStepGoal } from './components/step-goal/step-goal';
+import { OnboardingStepTimeOfDay } from './components/step-time-of-day/step-time-of-day';
+import { OnboardingStepReminders } from './components/step-reminders/step-reminders';
+import { OnboardingStepReady } from './components/step-ready/step-ready';
 
 @Component({
   selector: 'app-onboarding',
+  imports: [
+    OnboardingStepIntro,
+    OnboardingStepGoal,
+    OnboardingStepTimeOfDay,
+    OnboardingStepReminders,
+    OnboardingStepReady,
+  ],
   templateUrl: './onboarding.html',
 })
-export class Onboarding {}
+export class Onboarding {
+  private readonly router = inject(Router);
+  private readonly userService = inject(UserService);
+  private readonly settings = inject(SettingsService);
+
+  protected readonly currentStep = signal<number>(0);
+
+  // Collected data — committed to services only on confirm()
+  protected readonly selectedGoal = signal<Goal | null>(null);
+  protected readonly reminderTime = signal<string>('08:00');
+  protected readonly remindersEnabled = signal<boolean>(true);
+
+  protected advance(): void {
+    this.currentStep.update((s) => s + 1);
+  }
+
+  protected back(): void {
+    this.currentStep.update((s) => Math.max(0, s - 1));
+  }
+
+  protected onGoalSelected(goal: Goal): void {
+    this.selectedGoal.set(goal);
+    this.advance();
+  }
+
+  protected onTimeOfDaySelected(time: string): void {
+    this.reminderTime.set(time);
+    this.advance();
+  }
+
+  protected onRemindersEnabledChange(enabled: boolean): void {
+    this.remindersEnabled.set(enabled);
+  }
+
+  protected onReminderTimeChange(time: string): void {
+    this.reminderTime.set(time);
+  }
+
+  protected confirm(): void {
+    const goal = this.selectedGoal();
+    if (goal) {
+      this.userService.setGoal(goal);
+    }
+    this.settings.setRemindersEnabled(this.remindersEnabled());
+    this.settings.setReminderTime(this.reminderTime());
+    this.userService.completeOnboarding();
+    this.router.navigateByUrl('/home');
+  }
+}
