@@ -10,7 +10,7 @@
         <button
           type="button"
           (click)="requestReset()"
-          class="font-body text-label bg-error/10 text-error active:bg-error/20 cursor-pointer rounded-md px-3 py-1.5 font-semibold transition-colors"
+          class="font-body text-label bg-error/10 text-error hover:bg-error/20 active:bg-error/30 cursor-pointer rounded-md px-3 py-1.5 font-semibold transition-all duration-150"
         >
           Restablecer
         </button>
@@ -26,14 +26,14 @@
             <button
               type="button"
               (click)="cancel()"
-              class="font-body text-body-sm bg-muted text-on-surface flex-1 cursor-pointer rounded-md px-4 py-2.5 font-semibold"
+              class="font-body text-body-sm bg-muted text-on-surface hover:bg-muted-hover flex-1 cursor-pointer rounded-md px-4 py-2.5 font-semibold transition-all duration-150 active:opacity-60"
             >
               Cancelar
             </button>
             <button
               type="button"
               (click)="confirmReset()"
-              class="font-body text-body-sm bg-error flex-1 cursor-pointer rounded-md px-4 py-2.5 font-semibold text-white"
+              class="font-body text-body-sm bg-error hover:bg-error-hover flex-1 cursor-pointer rounded-md px-4 py-2.5 font-semibold text-white transition-all duration-150 active:opacity-60"
             >
               Sí, eliminar
             </button>
@@ -49,7 +49,7 @@
         <button
           type="button"
           (click)="requestDelete()"
-          class="font-body text-label bg-error/10 text-error active:bg-error/20 cursor-pointer rounded-md px-3 py-1.5 font-semibold transition-colors"
+          class="font-body text-label bg-error/10 text-error hover:bg-error/20 active:bg-error/30 cursor-pointer rounded-md px-3 py-1.5 font-semibold transition-all duration-150"
         >
           Eliminar
         </button>
@@ -65,14 +65,14 @@
             <button
               type="button"
               (click)="cancel()"
-              class="font-body text-body-sm bg-muted text-on-surface flex-1 cursor-pointer rounded-md px-4 py-2.5 font-semibold"
+              class="font-body text-body-sm bg-muted text-on-surface hover:bg-muted-hover flex-1 cursor-pointer rounded-md px-4 py-2.5 font-semibold transition-all duration-150 active:opacity-60"
             >
               Cancelar
             </button>
             <button
               type="button"
               (click)="confirmDelete()"
-              class="font-body text-body-sm bg-error flex-1 cursor-pointer rounded-md px-4 py-2.5 font-semibold text-white"
+              class="font-body text-body-sm bg-error hover:bg-error-hover flex-1 cursor-pointer rounded-md px-4 py-2.5 font-semibold text-white transition-all duration-150 active:opacity-60"
             >
               Sí, eliminar todo
             </button>
