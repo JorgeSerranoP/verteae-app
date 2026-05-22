@@ -1,10 +1,12 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ProgressService } from '../../../../shared/services/progress.service';
 import { SettingsService } from '../../../../shared/services/settings.service';
 import { UserService } from '../../../../shared/services/user.service';
+import { SettingsDangerRow } from './danger-row/danger-row';
 
 @Component({
   selector: 'app-settings-data',
+  imports: [SettingsDangerRow],
   templateUrl: './data.html',
 })
 export class SettingsData {
@@ -12,33 +14,13 @@ export class SettingsData {
   private readonly settings = inject(SettingsService);
   private readonly user = inject(UserService);
 
-  protected readonly confirmingReset = signal(false);
-  protected readonly confirmingDelete = signal(false);
-
-  protected requestReset(): void {
-    this.confirmingReset.set(true);
-    this.confirmingDelete.set(false);
-  }
-
   protected confirmReset(): void {
     this.progress.resetProgress();
-    this.confirmingReset.set(false);
-  }
-
-  protected requestDelete(): void {
-    this.confirmingDelete.set(true);
-    this.confirmingReset.set(false);
   }
 
   protected confirmDelete(): void {
     this.progress.resetProgress();
     this.settings.resetAll();
     this.user.setName('');
-    this.confirmingDelete.set(false);
-  }
-
-  protected cancel(): void {
-    this.confirmingReset.set(false);
-    this.confirmingDelete.set(false);
   }
 }

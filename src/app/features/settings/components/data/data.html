@@ -3,82 +3,19 @@
     Datos
   </p>
   <div class="flex flex-col gap-3">
-    <!-- Restablecer progreso -->
-    <div class="bg-card rounded-md px-5">
-      <div class="flex items-center justify-between py-4">
-        <p class="font-body text-body-md text-error">Restablecer progreso</p>
-        <button
-          type="button"
-          (click)="requestReset()"
-          class="font-body text-label bg-error/10 text-error hover:bg-error/20 active:bg-error/30 cursor-pointer rounded-md px-3 py-1.5 font-semibold transition-all duration-150"
-        >
-          Restablecer
-        </button>
-      </div>
-
-      @if (confirmingReset()) {
-        <div class="border-border flex flex-col gap-3 border-t py-4">
-          <p class="font-body text-body-sm text-muted-fg">
-            ¿Seguro que quieres eliminar todo tu historial de progreso? Esta acción no se puede
-            deshacer.
-          </p>
-          <div class="flex gap-2">
-            <button
-              type="button"
-              (click)="cancel()"
-              class="font-body text-body-sm bg-muted text-on-surface hover:bg-muted-hover flex-1 cursor-pointer rounded-md px-4 py-2.5 font-semibold transition-all duration-150 active:opacity-60"
-            >
-              Cancelar
-            </button>
-            <button
-              type="button"
-              (click)="confirmReset()"
-              class="font-body text-body-sm bg-error hover:bg-error-hover flex-1 cursor-pointer rounded-md px-4 py-2.5 font-semibold text-white transition-all duration-150 active:opacity-60"
-            >
-              Sí, eliminar
-            </button>
-          </div>
-        </div>
-      }
-    </div>
-
-    <!-- Eliminar todos los datos -->
-    <div class="bg-card rounded-md px-5">
-      <div class="flex items-center justify-between py-4">
-        <p class="font-body text-body-md text-error">Eliminar todos los datos</p>
-        <button
-          type="button"
-          (click)="requestDelete()"
-          class="font-body text-label bg-error/10 text-error hover:bg-error/20 active:bg-error/30 cursor-pointer rounded-md px-3 py-1.5 font-semibold transition-all duration-150"
-        >
-          Eliminar
-        </button>
-      </div>
-
-      @if (confirmingDelete()) {
-        <div class="border-border flex flex-col gap-3 border-t py-4">
-          <p class="font-body text-body-sm text-muted-fg">
-            ¿Seguro que quieres eliminar tu perfil, ajustes y todo tu historial? Esta acción no se
-            puede deshacer.
-          </p>
-          <div class="flex gap-2">
-            <button
-              type="button"
-              (click)="cancel()"
-              class="font-body text-body-sm bg-muted text-on-surface hover:bg-muted-hover flex-1 cursor-pointer rounded-md px-4 py-2.5 font-semibold transition-all duration-150 active:opacity-60"
-            >
-              Cancelar
-            </button>
-            <button
-              type="button"
-              (click)="confirmDelete()"
-              class="font-body text-body-sm bg-error hover:bg-error-hover flex-1 cursor-pointer rounded-md px-4 py-2.5 font-semibold text-white transition-all duration-150 active:opacity-60"
-            >
-              Sí, eliminar todo
-            </button>
-          </div>
-        </div>
-      }
-    </div>
+    <app-settings-danger-row
+      label="Restablecer progreso"
+      triggerLabel="Restablecer"
+      confirmationText="¿Seguro que quieres eliminar todo tu historial de progreso? Esta acción no se puede deshacer."
+      confirmLabel="Sí, eliminar"
+      (confirmed)="confirmReset()"
+    />
+    <app-settings-danger-row
+      label="Eliminar todos los datos"
+      triggerLabel="Eliminar"
+      confirmationText="¿Seguro que quieres eliminar tu perfil, ajustes y todo tu historial? Esta acción no se puede deshacer."
+      confirmLabel="Sí, eliminar todo"
+      (confirmed)="confirmDelete()"
+    />
   </div>
 </section>

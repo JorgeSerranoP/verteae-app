@@ -1,0 +1,34 @@
+<div class="bg-card rounded-md px-5">
+  <div class="flex items-center justify-between py-4">
+    <p class="font-body text-body-md text-error">{{ label() }}</p>
+    <button
+      type="button"
+      (click)="request()"
+      class="font-body text-label bg-error/10 text-error hover:bg-error/20 active:bg-error/30 cursor-pointer rounded-md px-3 py-1.5 font-semibold transition-all duration-150"
+    >
+      {{ triggerLabel() }}
+    </button>
+  </div>
+
+  @if (confirming()) {
+    <div class="border-border flex flex-col gap-3 border-t py-4">
+      <p class="font-body text-body-sm text-muted-fg">{{ confirmationText() }}</p>
+      <div class="flex gap-2">
+        <button
+          type="button"
+          (click)="cancel()"
+          class="font-body text-body-sm bg-muted text-on-surface hover:bg-muted-hover flex-1 cursor-pointer rounded-md px-4 py-2.5 font-semibold transition-all duration-150 active:opacity-60"
+        >
+          Cancelar
+        </button>
+        <button
+          type="button"
+          (click)="confirm()"
+          class="font-body text-body-sm bg-error hover:bg-error-hover flex-1 cursor-pointer rounded-md px-4 py-2.5 font-semibold text-white transition-all duration-150 active:opacity-60"
+        >
+          {{ confirmLabel() }}
+        </button>
+      </div>
+    </div>
+  }
+</div>
