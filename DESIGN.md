@@ -135,6 +135,11 @@ components:
     textColor: '{colors.muted-foreground}'
     rounded: '{rounded.full}'
     padding: 12px
+  bottom-nav-active:
+    backgroundColor: '{colors.primary}'
+    textColor: '{colors.primary-foreground}'
+    rounded: '{rounded.full}'
+    padding: 16px
   exercise-tile:
     backgroundColor: '{colors.card}'
     rounded: '{rounded.lg}'
@@ -271,8 +276,10 @@ Never mix sharp and rounded corners in the same view.
   the home screen.
 - **Progress calendar:** circular day-dots — primary (complete), tertiary
   (partial), muted (pending). No numbers shouting at the user.
-- **Bottom nav:** floating pill with 4 icon-only items; active item shows a
-  sage dot underneath the icon, never a filled background.
+- **Bottom nav:** floating bar with 4 icon-only items; active item shows a
+  filled sage circle (`bg-primary`, `text-primary-fg`, `rounded-full`, `p-4`)
+  behind the icon. Inactive icons use `text-muted-fg`. All icons use the
+  Outline variant regardless of state.
 - **Inputs & switches:** surface-tinted backgrounds, sage ring on focus,
   no harsh borders.
 
