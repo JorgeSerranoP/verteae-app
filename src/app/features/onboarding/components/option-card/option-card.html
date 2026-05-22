@@ -1,14 +1,14 @@
 <button
   type="button"
   (click)="select.emit()"
-  class="group flex w-full cursor-pointer items-center gap-4 rounded-lg px-4 py-4 text-left transition-all duration-150 active:opacity-60"
+  class="group border-border flex w-full cursor-pointer items-center gap-4 rounded-lg border px-4 py-4 text-left transition-all duration-150 active:opacity-60"
   [class.selected]="selected()"
   [class.bg-primary]="selected()"
   [class.bg-card]="!selected()"
-  [class.border]="!selected()"
-  [class.border-border]="!selected()"
+  [class.border-primary]="selected()"
   [class.hover:bg-primary-hover]="selected()"
   [class.hover:bg-muted-hover]="!selected()"
+  [class.hover:border-primary-hover]="selected()"
 >
   <!-- Icon container -->
   <div
