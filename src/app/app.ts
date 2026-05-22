@@ -28,5 +28,11 @@ export class App {
     effect(() => {
       document.documentElement.classList.toggle('dark', this.settings.darkMode());
     });
+    effect(() => {
+      document.documentElement.classList.toggle(
+        'reduce-animations',
+        this.settings.reduceAnimations(),
+      );
+    });
   }
 }
