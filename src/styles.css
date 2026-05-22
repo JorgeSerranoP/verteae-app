@@ -82,6 +82,22 @@
     0.9915 68.74%,
     1 100%
   );
+  /* S-curve sweep covers 2070px total (from -70 to 2000). Larger screens use
+   * a bigger fraction of that path under ease-in-out, so they need less total
+   * time to produce the same ~0.7s of visible sweep. */
+  --vt-duration: 2.4s; /* mobile: ~25% of path used */
+}
+
+@media (min-width: 768px) {
+  :root {
+    --vt-duration: 2s; /* tablet: ~49% of path used */
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --vt-duration: 1.6s; /* laptop/desktop: ~65% of path used */
+  }
 }
 
 ::view-transition-group(root) {
@@ -89,11 +105,12 @@
 }
 
 ::view-transition-new(root) {
-  /* S-curve spine: rectangle + sinusoidal right edge (upper bulge right, lower dip left) */
-  mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" preserveAspectRatio="none"><path d="M0,0 L8,0 Q10,2.5 8,5 Q6,7.5 8,10 L0,10 Z" fill="white"/></svg>')
-    left center / 0 100% no-repeat;
-  animation: vt-spine 2s;
-  animation-fill-mode: both;
+  /*
+   * S-curve wipe using cubic bezier path() — true smooth curves, zero faceting.
+   * Two C commands form a full S: upper half bulges right, lower half left.
+   * Only the x-center shifts between keyframes; the shape is identical throughout.
+   */
+  animation: vt-spine var(--vt-duration) ease-in-out both;
 }
 
 ::view-transition-old(root) {
@@ -102,8 +119,21 @@
 }
 
 @keyframes vt-spine {
+  /*
+   * FROM: S-curve center at x=-70px (rightmost bulge at -10px, off-screen left).
+   * TO:   S-curve center at x=2000px (leftmost dip at 1940px, past any laptop/FHD edge).
+   * Control points offset ±80px → actual bezier amplitude ≈ ±60px.
+   * S completes at y=900px; path extends to y=9999 to cover any screen height.
+   */
+  from {
+    clip-path: path(
+      'M -70 0 C 10 150, 10 300, -70 450 C -150 600, -150 750, -70 900 L 0 9999 L 0 0 Z'
+    );
+  }
   to {
-    mask-size: 200vmax 100%;
+    clip-path: path(
+      'M 2000 0 C 2080 150, 2080 300, 2000 450 C 1920 600, 1920 750, 2000 900 L 0 9999 L 0 0 Z'
+    );
   }
 }
 
