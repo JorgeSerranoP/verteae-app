@@ -39,11 +39,5 @@
   </div>
 
   <!-- CTA -->
-  <button
-    type="button"
-    (click)="finish.emit()"
-    class="bg-primary text-primary-fg font-body text-body-md w-full rounded-xl py-4 font-semibold active:opacity-70"
-  >
-    Volver al inicio
-  </button>
+  <app-button label="Volver al inicio" (clicked)="finish.emit()" />
 </div>
