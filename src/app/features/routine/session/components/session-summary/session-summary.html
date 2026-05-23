@@ -23,10 +23,11 @@
   </div>
 
   <!-- Stats -->
-  <div class="flex w-full gap-3">
+  <div class="grid w-full grid-cols-2 gap-3">
     <app-stat-card class="flex-1" label="Tiempo" [value]="formattedTime()" />
     <app-stat-card class="flex-1" label="Ejercicios" [value]="exercisesCount().toString()" />
     <app-stat-card class="flex-1" label="Esta semana" [value]="weekCount().toString()" />
+    <app-stat-card class="flex-1" label="Este mes" [value]="monthCount().toString()" />
   </div>
 
   <!-- CTA -->

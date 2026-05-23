@@ -11,6 +11,7 @@ export class SessionSummary {
   readonly totalSeconds = input.required<number>();
   readonly exercisesCount = input.required<number>();
   readonly weekCount = input.required<number>();
+  readonly monthCount = input.required<number>();
 
   readonly finish = output<void>();
 

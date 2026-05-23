@@ -17,6 +17,7 @@ export class RoutineSession {
 
   protected readonly routine = this.routineService.routine;
   protected readonly weekCount = this.progress.completedThisWeek;
+  protected readonly monthCount = this.progress.completedThisMonth;
 
   protected readonly showSummary = signal(false);
   protected readonly totalSeconds = signal(0);
