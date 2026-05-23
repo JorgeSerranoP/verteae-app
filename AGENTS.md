@@ -17,6 +17,7 @@ Posture & mobility wellness app built with Angular 21 (standalone, signals-first
 - **Standalone components only** — never use NgModules
 - **Angular Signals** for state (`signal`, `computed`, `effect` from `@angular/core`)
 - **Routing** declared in `src/app/app.routes.ts` — all routes use lazy `loadComponent`; provided via `provideRouter` in `src/app/app.config.ts`
+- Routes (except `/onboarding`) are protected by a `requiresOnboarding` guard that reads `UserService.onboardingCompleted()` and redirects to `/onboarding` when false. `/onboarding` has a `redirectIfOnboarded` guard that redirects to `/home` if already done.
 - **Tailwind CSS v4** for all styling (imported via `@import 'tailwindcss'` in `src/styles.css`)
 
 ## Root Layout
@@ -26,6 +27,7 @@ Posture & mobility wellness app built with Angular 21 (standalone, signals-first
 - `<router-outlet />` inside `<main class="flex-1 overflow-y-auto" [class.pb-28]="showNav()">`
 - `<app-nav-bar />` rendered conditionally (hidden on `/onboarding`)
 - Nav visibility is controlled by `showNav()` signal in `app.ts` using `toSignal` from `@angular/core/rxjs-interop`
+- Two `effect()` calls in `app.ts` sync CSS classes to `<html>`: `dark` (from `settings.darkMode()`) and `reduce-animations` (from `settings.reduceAnimations()`)
 
 ## Component Structure
 
@@ -51,10 +53,13 @@ features/
 
 ### Shared components available
 
-| Selector          | Inputs                         | Use for                       |
-| ----------------- | ------------------------------ | ----------------------------- |
-| `app-page-header` | `title` (required), `subtitle` | Page top section with title   |
-| `app-nav-bar`     | —                              | Bottom tab navigation (fixed) |
+| Selector          | Inputs / Outputs                                            | Use for                       |
+| ----------------- | ----------------------------------------------------------- | ----------------------------- |
+| `app-page-header` | `title` (required), `subtitle`                              | Page top section with title   |
+| `app-nav-bar`     | —                                                           | Bottom tab navigation (fixed) |
+| `app-button`      | `label` (required), `disabled`; host `class="block w-full"` | Primary full-width CTA        |
+| `app-toggle`      | `checked` (required), `disabled`; emits `toggled`           | On/off toggle switch          |
+| `app-time-picker` | `time` (required, `"HH:MM"`); emits `timeChange`            | Hour/minute drum selector     |
 
 ## Services Pattern
 
@@ -71,6 +76,15 @@ export class MyService {
 ```
 
 Inject services in components with `inject(MyService)` (not constructor injection).
+
+### Available services
+
+| Service           | Key signals                                                                                                | Key methods                                                                                                                                              |
+| ----------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `UserService`     | `name`, `goal`, `onboardingCompleted`                                                                      | `setName()`, `setGoal()`, `completeOnboarding()`                                                                                                         |
+| `SettingsService` | `activeDays`, `duration`, `difficulty`, `remindersEnabled`, `reminderTime`, `darkMode`, `reduceAnimations` | `toggleDay(i)`, `setDuration()`, `setDifficulty()`, `setRemindersEnabled()`, `setReminderTime()`, `setDarkMode()`, `setReduceAnimations()`, `resetAll()` |
+| `ThemeService`    | —                                                                                                          | `apply(boolean)` — toggles dark mode with view transition                                                                                                |
+| `ProgressService` | `completedDates`, `completedThisWeek`, `completedThisMonth`                                                | `markToday()`, `resetProgress()`, `isDayComplete(date)`, `getDayState(date)`                                                                             |
 
 ## Code Conventions
 
@@ -94,19 +108,31 @@ The app uses the **"Align"** design system — calm, minimalist, mobile-first. S
 
 All tokens are defined in `src/styles.css` inside a Tailwind v4 `@theme {}` block and auto-generate Tailwind utility classes. **Never use raw hex values in templates.**
 
+### Dark mode
+
+- Dark mode is activated by the `dark` CSS class on `<html>` (toggled by `ThemeService.apply()`)
+- All design tokens are overridden under `.dark { ... }` in `styles.css` — **never use `dark:` Tailwind utilities**; the palette adapts automatically
+- `ThemeService.apply()` uses `document.startViewTransition()` for an animated S-curve sweep, skipped when `reduceAnimations` is on
+- `reduce-animations` class on `<html>` collapses all transitions/animations to `1ms`
+
 ### Colors — use semantic Tailwind utilities
 
-| Token class       | Role                         |
-| ----------------- | ---------------------------- |
-| `bg-neutral`      | Page / app background        |
-| `bg-surface`      | Slightly tinted surface      |
-| `bg-card`         | Card / floating surface      |
-| `bg-primary`      | Sage accent (buttons, dots)  |
-| `text-primary`    | Sage text                    |
-| `text-on-surface` | Default body text (dark)     |
-| `text-muted-fg`   | Secondary / placeholder text |
-| `text-error`      | Error state only             |
-| `border-border`   | Dividers and input borders   |
+| Token class        | Role                           |
+| ------------------ | ------------------------------ |
+| `bg-neutral`       | Page / app background          |
+| `bg-surface`       | Slightly tinted surface        |
+| `bg-surface-soft`  | Subtle in-between surface      |
+| `bg-card`          | Card / floating surface        |
+| `bg-muted`         | Muted / disabled area          |
+| `bg-primary`       | Sage accent (buttons, dots)    |
+| `bg-primary-hover` | Hover state for primary        |
+| `bg-muted-hover`   | Hover state for muted elements |
+| `text-primary`     | Sage text                      |
+| `text-on-surface`  | Default body text (dark)       |
+| `text-muted-fg`    | Secondary / placeholder text   |
+| `text-error`       | Error state only               |
+| `text-error-hover` | Error hover state              |
+| `border-border`    | Dividers and input borders     |
 
 ### Typography — font families
 

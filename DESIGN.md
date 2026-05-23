@@ -19,6 +19,9 @@ colors:
   border: '#DEDDD0'
   ring: '#7B987F'
   error: '#C75A45'
+  error-hover: '#A54035'
+  primary-hover: '#4A6150'
+  muted-hover: '#CCC9BA'
 
 typography:
   display:
@@ -60,7 +63,7 @@ typography:
     fontSize: 13px
     fontWeight: 400
     lineHeight: 1.5
-  label-md:
+  label:
     fontFamily: Figtree
     fontSize: 13px
     fontWeight: 500
@@ -97,11 +100,11 @@ components:
   button-primary:
     backgroundColor: '{colors.primary}'
     textColor: '{colors.primary-foreground}'
-    rounded: '{rounded.full}'
+    rounded: '{rounded.xl}'
     padding: 16px
-    typography: '{typography.label-md}'
+    typography: '{typography.label}'
   button-primary-hover:
-    backgroundColor: '#5F7A63'
+    backgroundColor: '#4A6150'
   button-secondary:
     backgroundColor: '{colors.secondary}'
     textColor: '{colors.secondary-foreground}'
@@ -157,6 +160,27 @@ components:
     rounded: '{rounded.full}'
     size: 36px
 
+colors-dark:
+  primary: '#7FA383'
+  primary-fg: '#F8F5EE'
+  secondary: '#2E3830'
+  secondary-fg: '#C4D4C0'
+  tertiary: '#3D4F3E'
+  neutral: '#1A1F1A'
+  surface: '#222720'
+  surface-soft: '#2A2F28'
+  card: '#2A2F29'
+  on-surface: '#E8E4D8'
+  muted: '#2F342E'
+  muted-fg: '#8A9887'
+  border: '#3A3F39'
+  ring: '#7FA383'
+  error: '#E07060'
+  error-hover: '#E8806F'
+  primary-hover: '#97BA9B'
+  muted-hover: '#3D4540'
+  shadow-soft: '0 4px 24px rgba(0,0,0,0.35)'
+
 icons:
   library: heroicons
   package: heroicons
@@ -194,8 +218,8 @@ The palette is a **Sage & Cream** system rooted in warm off-white surfaces and
 a single muted sage accent. It is intentionally low-saturation so the UI never
 competes with the content or with the user's attention.
 
-- **Primary — Sage (#6F8B73):** the only color used for active CTAs, completed
-  states, and the breathing indicator. Used sparingly.
+- **Primary — Sage (#6F8B73):** the only color used for active CTAs and completed
+  states. Used sparingly.
 - **Secondary — Soft Sage (#D4DCCB):** chips, secondary buttons, gentle fills.
 - **Tertiary — Mid Sage (#B5C4AC):** "partial" progress, subtle accents.
 - **Neutral / Background — Cream (#F8F5EE):** the base canvas.
@@ -203,9 +227,9 @@ competes with the content or with the user's attention.
 - **On-surface — Deep Sage Ink (#383E36):** primary text. Never pure black.
 - **Muted Foreground (#6E7A6B):** captions, metadata, inactive nav.
 - **Error (#C75A45):** reserved exclusively for destructive confirmation.
+- **Hover states:** `primary-hover (#4A6150)`, `muted-hover (#CCC9BA)`, `error-hover (#A54035)` — used only on interactive elements, never as base fills.
 
-A dark mode mirror exists with deep sage backgrounds and a softened, lighter
-sage primary so the accent never glows.
+A dark mode mirror exists — see [Dark Mode](#dark-mode) below.
 
 ## Typography
 
@@ -227,8 +251,8 @@ goes below 13px.
 
 Mobile-first, single safe-area column with a max content width of **480px**
 centered on larger viewports. The home screen follows a **hero + cards**
-pattern: a calm hero block with the breathing indicator and today's status,
-then stacked cards for the routine, progress and quick actions.
+pattern: a calm hero block with today's status, then stacked cards for the
+routine, progress and quick actions.
 
 - **Grid:** single column, 20px horizontal margin, 16px vertical rhythm.
 - **Spacing scale:** strict 4 / 8 / 16 / 24 / 32 / 48 / 72 px.
@@ -253,11 +277,12 @@ shadows. Never stack more than one elevation level visually.
 The shape language is **soft and rounded**, echoing breath and circular
 motion. Every interactive surface has generous radius; nothing is sharp.
 
-- Pills (`full`) for buttons and the bottom nav.
+- `xl` (28px) for full-width primary buttons (visually pill-like at button height).
+- Pills (`full`) for the bottom nav active indicator.
 - `xl` (28px) for primary cards.
 - `lg` (20px) for exercise tiles.
 - `md` (14px) for inputs.
-- The breathing indicator and progress day-dots are perfect circles.
+- Progress day-dots are perfect circles.
 
 Never mix sharp and rounded corners in the same view.
 
@@ -271,9 +296,6 @@ Never mix sharp and rounded corners in the same view.
 - **Exercise tile:** card with leading circular icon, title (Outfit 18/500),
   duration label (Figtree 13/500 muted), and trailing circular checkbox.
   Completed tiles get a sage tint and a check; never a strikethrough.
-- **Breathing indicator:** a 160px sage circle running a 5s `breathe`
-  animation (scale 1 → 1.06, opacity 0.7 → 1). It is the visual anchor of
-  the home screen.
 - **Progress calendar:** circular day-dots — primary (complete), tertiary
   (partial), muted (pending). No numbers shouting at the user.
 - **Bottom nav:** floating bar with 4 icon-only items; active item shows a
@@ -300,6 +322,26 @@ inline so Tailwind color utilities work via `currentColor`.
   stroke weight is tuned for those sizes.
 - Import paths: `heroicons/24/outline/*.svg`, `heroicons/24/solid/*.svg`,
   `heroicons/20/solid/*.svg`.
+
+## Dark Mode
+
+All design tokens are overridden under the `.dark` CSS class on `<html>`. The
+palette shifts to deep sage greens with a softened, lighter sage accent so it
+never glows against dark backgrounds.
+
+- Neutral canvas: `#1A1F1A` — surface: `#222720` — card: `#2A2F29`
+- Primary (active/CTA): `#7FA383` (lighter, desaturated)
+- On-surface text: `#E8E4D8` — muted text: `#8A9887`
+- Shadow deepens: `0 4px 24px rgba(0,0,0,0.35)`
+
+Implementation rules:
+
+- **Never use `dark:` Tailwind utilities.** CSS custom properties are redefined
+  under `.dark { ... }` in `styles.css`; all token classes adapt automatically.
+- Toggle via `ThemeService.apply(boolean)`, which uses `document.startViewTransition()`
+  for an S-curve sweep animation (skipped when `reduceAnimations` is on).
+- The `reduce-animations` class on `<html>` collapses all transitions to `1ms`
+  and respects `prefers-reduced-motion` at the media query level.
 
 ## Do's and Don'ts
 
