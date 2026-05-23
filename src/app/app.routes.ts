@@ -30,6 +30,10 @@ export const routes: Routes = [
     loadComponent: () => import('./features/routine/routine').then((m) => m.Routine),
   },
   {
+    path: 'routine/session',
+    loadComponent: () => import('./features/routine/session/session').then((m) => m.RoutineSession),
+  },
+  {
     path: 'history',
     canActivate: [requiresOnboarding],
     loadComponent: () => import('./features/history/history').then((m) => m.History),

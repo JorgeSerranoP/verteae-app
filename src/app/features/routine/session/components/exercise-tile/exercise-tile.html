@@ -1,0 +1,112 @@
+@if (isCompleted()) {
+  <!-- ─── COMPLETED ─── -->
+  <button
+    type="button"
+    (click)="uncompleted.emit()"
+    class="flex w-full cursor-pointer items-center gap-4 rounded-xl px-4 py-3.5 opacity-60 active:opacity-40"
+  >
+    <!-- Check icon -->
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      class="text-primary h-5 w-5 shrink-0"
+    >
+      <path
+        fill-rule="evenodd"
+        d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z"
+        clip-rule="evenodd"
+      />
+    </svg>
+    <div class="flex flex-1 items-center justify-between gap-2 text-left">
+      <p class="font-body text-body-md text-on-surface line-through">{{ exercise().name }}</p>
+      <p class="font-body text-label text-muted-fg shrink-0">{{ typeLabel() }}</p>
+    </div>
+    <!-- Heroicons: arrow-uturn-left (mini) -->
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 20 20"
+      fill="currentColor"
+      class="text-muted-fg h-4 w-4 shrink-0"
+    >
+      <path
+        fill-rule="evenodd"
+        d="M7.793 2.232a.75.75 0 0 1-.025 1.06L3.622 7.25h10.003a5.375 5.375 0 0 1 0 10.75H10.75a.75.75 0 0 1 0-1.5h2.875a3.875 3.875 0 0 0 0-7.75H3.622l4.146 3.957a.75.75 0 0 1-1.036 1.085l-5.5-5.25a.75.75 0 0 1 0-1.085l5.5-5.25a.75.75 0 0 1 1.06.025Z"
+        clip-rule="evenodd"
+      />
+    </svg>
+  </button>
+} @else if (isActive()) {
+  <!-- ─── ACTIVE ─── -->
+  <div class="bg-card shadow-soft flex flex-col gap-5 rounded-xl p-5">
+    <!-- Header row -->
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex flex-col gap-0.5">
+        <p class="font-body text-label text-primary tracking-caps uppercase">
+          {{ exercise().category }}
+        </p>
+        <p class="font-display text-title text-on-surface">{{ exercise().name }}</p>
+      </div>
+      <button
+        type="button"
+        (click)="showInstructions.emit()"
+        class="text-muted-fg font-body text-body-sm flex shrink-0 cursor-pointer items-center gap-1 rounded-md px-2 py-1 active:opacity-60"
+      >
+        Ver cómo
+        <!-- Heroicons: chevron-right (mini) -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 20 20"
+          fill="currentColor"
+          class="h-4 w-4"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M8.22 5.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 10 8.22 6.28a.75.75 0 0 1 0-1.06Z"
+            clip-rule="evenodd"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Timer / reps display -->
+    <app-exercise-timer
+      [type]="exercise().type"
+      [durationSeconds]="exercise().durationSeconds ?? 30"
+      [reps]="exercise().reps ?? 10"
+    />
+
+    <!-- Complete button -->
+    <app-button label="Completado" (clicked)="completed.emit()" />
+  </div>
+} @else {
+  <!-- ─── PENDING ─── -->
+  <button
+    type="button"
+    (click)="activated.emit()"
+    class="bg-card flex w-full cursor-pointer items-center gap-4 rounded-xl px-4 py-3.5 active:opacity-70"
+  >
+    <!-- Index dot -->
+    <div class="bg-muted flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="text-muted-fg h-4 w-4"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"
+        />
+      </svg>
+    </div>
+
+    <div class="flex flex-1 items-center justify-between gap-2 text-left">
+      <p class="font-body text-body-md text-on-surface">{{ exercise().name }}</p>
+      <p class="font-body text-label text-muted-fg shrink-0">{{ typeLabel() }}</p>
+    </div>
+  </button>
+}

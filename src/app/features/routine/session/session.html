@@ -1,0 +1,48 @@
+<div class="mx-auto flex max-w-sm flex-col px-5 pt-12 pb-28">
+  @if (showSummary()) {
+    <!-- ─── SUMMARY ─── -->
+    <app-session-summary
+      [totalSeconds]="totalSeconds()"
+      [exercisesCount]="routine().exercises.length"
+      [weekCount]="weekCount()"
+      (finish)="onFinish()"
+    />
+  } @else {
+    <!-- ─── SESSION ─── -->
+    <div class="flex flex-col gap-6">
+      <!-- Header -->
+      <div class="flex items-start gap-3">
+        <button
+          type="button"
+          (click)="onExit()"
+          class="bg-surface text-muted-fg -ml-1 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl active:opacity-60"
+          aria-label="Salir de la rutina"
+        >
+          <!-- Heroicons: x-mark (outline) -->
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            class="h-5 w-5"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div class="flex flex-col gap-0.5">
+          <p class="font-display text-headline-md text-on-surface tracking-display">
+            {{ routine().name }}
+          </p>
+          <p class="font-body text-body-sm text-muted-fg">
+            {{ routine().exercises.length }} ejercicios · ~{{ estimatedMinutes() }} min
+          </p>
+        </div>
+      </div>
+
+      <!-- Stepper -->
+      <app-exercise-stepper [exercises]="routine().exercises" (allCompleted)="onAllCompleted()" />
+    </div>
+  }
+</div>

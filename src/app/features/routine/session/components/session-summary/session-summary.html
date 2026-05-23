@@ -1,0 +1,49 @@
+<div class="flex flex-col items-center gap-8 py-8 text-center">
+  <!-- Icon -->
+  <div class="bg-primary/10 flex h-24 w-24 items-center justify-center rounded-full">
+    <!-- Heroicons: check-circle (solid) -->
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      class="text-primary h-12 w-12"
+    >
+      <path
+        fill-rule="evenodd"
+        d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z"
+        clip-rule="evenodd"
+      />
+    </svg>
+  </div>
+
+  <!-- Message -->
+  <div class="flex flex-col gap-2">
+    <p class="font-display text-headline-lg text-on-surface tracking-display">¡Bien hecho!</p>
+    <p class="font-body text-body-md text-muted-fg">Has completado tu rutina de hoy.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="flex w-full gap-3">
+    <div class="bg-card flex flex-1 flex-col items-center gap-1 rounded-xl p-4">
+      <p class="font-display text-headline-md text-primary">{{ formattedTime() }}</p>
+      <p class="font-body text-label text-muted-fg tracking-caps uppercase">Tiempo</p>
+    </div>
+    <div class="bg-card flex flex-1 flex-col items-center gap-1 rounded-xl p-4">
+      <p class="font-display text-headline-md text-primary">{{ exercisesCount() }}</p>
+      <p class="font-body text-label text-muted-fg tracking-caps uppercase">Ejercicios</p>
+    </div>
+    <div class="bg-card flex flex-1 flex-col items-center gap-1 rounded-xl p-4">
+      <p class="font-display text-headline-md text-primary">{{ weekCount() }}</p>
+      <p class="font-body text-label text-muted-fg tracking-caps uppercase">Esta semana</p>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <button
+    type="button"
+    (click)="finish.emit()"
+    class="bg-primary text-primary-fg font-body text-body-md w-full rounded-xl py-4 font-semibold active:opacity-70"
+  >
+    Volver al inicio
+  </button>
+</div>

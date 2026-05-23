@@ -1,0 +1,33 @@
+<div class="flex flex-col gap-3">
+  <!-- Progress bar -->
+  <div class="flex flex-col gap-2">
+    <div class="bg-muted h-1.5 w-full overflow-hidden rounded-full">
+      <div
+        class="bg-primary h-full rounded-full transition-all duration-500"
+        [style.width.%]="progressPercent()"
+      ></div>
+    </div>
+    <p class="font-body text-label text-muted-fg">
+      {{ completedCount() }} de {{ exercises().length }} ejercicios
+    </p>
+  </div>
+
+  <!-- Exercise tiles -->
+  @for (exercise of exercises(); track exercise.id; let i = $index) {
+    <app-exercise-tile
+      [exercise]="exercise"
+      [state]="getState(i)"
+      (completed)="markComplete(exercise.id)"
+      (uncompleted)="markUncomplete(exercise.id)"
+      (showInstructions)="openInstructions(exercise)"
+      (activated)="jumpTo(i)"
+    />
+  }
+</div>
+
+<!-- Instructions bottom sheet (fixed overlay, unaffected by scroll) -->
+<app-instructions-sheet
+  [exercise]="sheetExercise()"
+  [open]="sheetExercise() !== null"
+  (closed)="closeInstructions()"
+/>

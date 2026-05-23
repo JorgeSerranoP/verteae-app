@@ -1,0 +1,35 @@
+@if (type() === 'duration') {
+  <div class="relative flex items-center justify-center py-2">
+    <!-- SVG ring -->
+    <svg viewBox="0 0 100 100" class="h-36 w-36 -rotate-90">
+      <!-- Track -->
+      <circle cx="50" cy="50" r="38" fill="none" class="stroke-muted" stroke-width="6" />
+      <!-- Progress -->
+      <circle
+        cx="50"
+        cy="50"
+        r="38"
+        fill="none"
+        class="stroke-primary"
+        stroke-width="6"
+        stroke-linecap="round"
+        [attr.stroke-dasharray]="circumference"
+        [attr.stroke-dashoffset]="dashOffset()"
+        style="transition: stroke-dashoffset 0.9s linear"
+      />
+    </svg>
+
+    <!-- Center text -->
+    <div class="absolute flex flex-col items-center">
+      <span class="font-display text-display text-on-surface leading-none">
+        {{ remaining() }}
+      </span>
+      <span class="font-body text-body-sm text-muted-fg">seg</span>
+    </div>
+  </div>
+} @else {
+  <div class="flex flex-col items-center gap-1 py-6">
+    <span class="font-display text-display text-on-surface leading-none">{{ remaining() }}</span>
+    <span class="font-body text-body-md text-muted-fg tracking-label">repeticiones</span>
+  </div>
+}
