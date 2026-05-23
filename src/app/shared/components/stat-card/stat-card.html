@@ -2,10 +2,17 @@
   <p class="font-body text-label-caps tracking-caps text-muted-fg font-semibold uppercase">
     {{ label() }}
   </p>
-  <p class="font-display text-headline-lg tracking-display text-on-surface">
-    {{ value() }}
-    @if (total() !== undefined) {
-      <span class="font-body text-body-md text-muted-fg">/{{ total() }}</span>
+  <p class="font-display text-headline-lg tracking-display text-on-surface tabular-nums">
+    @if (previousValue() !== undefined) {
+      <span class="relative block overflow-hidden">
+        <span class="animate-flip-out absolute inset-x-0 top-0">{{ previousValue() }}</span>
+        <span class="animate-flip-in block">{{ value() }}</span>
+      </span>
+    } @else {
+      {{ value() }}
+      @if (total() !== undefined) {
+        <span class="font-body text-body-md text-muted-fg">/{{ total() }}</span>
+      }
     }
   </p>
   @if (subtitle()) {

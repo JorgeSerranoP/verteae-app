@@ -8,6 +8,7 @@ import { Component, input } from '@angular/core';
 export class StatCard {
   readonly label = input.required<string>();
   readonly value = input.required<string>();
+  readonly previousValue = input<string>();
   readonly total = input<number>();
   readonly subtitle = input<string>();
 }
