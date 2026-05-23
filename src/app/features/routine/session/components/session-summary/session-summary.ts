@@ -1,9 +1,10 @@
 import { Component, computed, input, output } from '@angular/core';
 import { AppButton } from '../../../../../shared/components/button/button';
+import { StatCard } from '../../../../../shared/components/stat-card/stat-card';
 
 @Component({
   selector: 'app-session-summary',
-  imports: [AppButton],
+  imports: [AppButton, StatCard],
   templateUrl: './session-summary.html',
 })
 export class SessionSummary {

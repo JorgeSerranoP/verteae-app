@@ -1,8 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { ProgressService } from '../../../../shared/services/progress.service';
+import { StatCard } from '../../../../shared/components/stat-card/stat-card';
 
 @Component({
   selector: 'app-history-stats',
+  imports: [StatCard],
   templateUrl: './stats.html',
 })
 export class HistoryStats {

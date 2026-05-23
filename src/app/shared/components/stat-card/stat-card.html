@@ -1,0 +1,14 @@
+<div class="bg-card shadow-soft flex flex-col gap-1 rounded-xl p-5">
+  <p class="font-body text-label-caps tracking-caps text-muted-fg font-semibold uppercase">
+    {{ label() }}
+  </p>
+  <p class="font-display text-headline-lg tracking-display text-on-surface">
+    {{ value() }}
+    @if (total() !== undefined) {
+      <span class="font-body text-body-md text-muted-fg">/{{ total() }}</span>
+    }
+  </p>
+  @if (subtitle()) {
+    <p class="font-body text-body-sm text-muted-fg">{{ subtitle() }}</p>
+  }
+</div>

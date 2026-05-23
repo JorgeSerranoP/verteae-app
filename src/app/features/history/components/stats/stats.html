@@ -1,25 +1,14 @@
 <div class="grid grid-cols-2 gap-3">
-  <!-- Days this week -->
-  <div class="bg-card flex flex-col gap-1 rounded-xl p-5">
-    <p class="font-body text-label-caps tracking-caps text-muted-fg font-semibold uppercase">
-      Esta semana
-    </p>
-    <p class="font-display text-headline-lg tracking-display text-on-surface">
-      {{ daysThisWeek()
-      }}<span class="font-body text-body-md text-muted-fg">/{{ totalDaysThisWeek }}</span>
-    </p>
-    <p class="font-body text-body-sm text-muted-fg">días completados</p>
-  </div>
-
-  <!-- Days this month -->
-  <div class="bg-card flex flex-col gap-1 rounded-xl p-5">
-    <p class="font-body text-label-caps tracking-caps text-muted-fg font-semibold uppercase">
-      Este mes
-    </p>
-    <p class="font-display text-headline-lg tracking-display text-on-surface">
-      {{ daysThisMonth()
-      }}<span class="font-body text-body-md text-muted-fg">/{{ totalDaysThisMonth }}</span>
-    </p>
-    <p class="font-body text-body-sm text-muted-fg">días completados</p>
-  </div>
+  <app-stat-card
+    label="Esta semana"
+    [value]="daysThisWeek().toString()"
+    [total]="totalDaysThisWeek"
+    subtitle="días completados"
+  />
+  <app-stat-card
+    label="Este mes"
+    [value]="daysThisMonth().toString()"
+    [total]="totalDaysThisMonth"
+    subtitle="días completados"
+  />
 </div>

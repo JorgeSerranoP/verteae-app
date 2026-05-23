@@ -24,18 +24,9 @@
 
   <!-- Stats -->
   <div class="flex w-full gap-3">
-    <div class="bg-card flex flex-1 flex-col items-center gap-1 rounded-xl p-4">
-      <p class="font-display text-headline-md text-primary">{{ formattedTime() }}</p>
-      <p class="font-body text-label text-muted-fg tracking-caps uppercase">Tiempo</p>
-    </div>
-    <div class="bg-card flex flex-1 flex-col items-center gap-1 rounded-xl p-4">
-      <p class="font-display text-headline-md text-primary">{{ exercisesCount() }}</p>
-      <p class="font-body text-label text-muted-fg tracking-caps uppercase">Ejercicios</p>
-    </div>
-    <div class="bg-card flex flex-1 flex-col items-center gap-1 rounded-xl p-4">
-      <p class="font-display text-headline-md text-primary">{{ weekCount() }}</p>
-      <p class="font-body text-label text-muted-fg tracking-caps uppercase">Esta semana</p>
-    </div>
+    <app-stat-card class="flex-1" label="Tiempo" [value]="formattedTime()" />
+    <app-stat-card class="flex-1" label="Ejercicios" [value]="exercisesCount().toString()" />
+    <app-stat-card class="flex-1" label="Esta semana" [value]="weekCount().toString()" />
   </div>
 
   <!-- CTA -->
