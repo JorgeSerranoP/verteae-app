@@ -2,7 +2,89 @@ import { Injectable, signal } from '@angular/core';
 import { Exercise, Routine } from '../models/exercise.model';
 
 // TODO: replace with HTTP resource when API is available
-const MOCK_EXERCISES: Exercise[] = [
+const MOCK_EVENING_EXERCISES: Exercise[] = [
+  {
+    id: 'chin-tuck',
+    name: 'Retracción de mentón',
+    category: 'Cuello y hombros',
+    type: 'reps',
+    reps: 12,
+    instructions: [
+      'Siéntate o ponte de pie con la espalda apoyada en la pared.',
+      'Sin mover los hombros, desliza la cabeza hacia atrás como si quisieras hacer doble mentón.',
+      'Mantén la posición 2 segundos y vuelve al inicio suavemente.',
+      'Mantén la mirada al frente durante todo el ejercicio.',
+    ],
+  },
+  {
+    id: 'wrist-circle',
+    name: 'Círculos de muñeca',
+    category: 'Muñecas y antebrazos',
+    type: 'reps',
+    reps: 10,
+    instructions: [
+      'Estira los brazos frente a ti con los codos ligeramente flexionados.',
+      'Cierra los puños con suavidad.',
+      'Gira las muñecas describiendo círculos amplios en sentido horario.',
+      'Repite el mismo número de repeticiones en sentido antihorario.',
+    ],
+  },
+  {
+    id: 'doorway-pec',
+    name: 'Estiramiento en marco de puerta',
+    category: 'Pecho y espalda',
+    type: 'duration',
+    durationSeconds: 30,
+    instructions: [
+      'Colócate en el marco de una puerta con los codos a 90°.',
+      'Apoya los antebrazos en los laterales del marco.',
+      'Da un pequeño paso adelante hasta sentir tensión en el pecho.',
+      'Mantén la posición respirando profundo y sin arquear la zona lumbar.',
+    ],
+  },
+  {
+    id: 'seated-pigeon',
+    name: 'Paloma sentado',
+    category: 'Cadera y piernas',
+    type: 'duration',
+    durationSeconds: 45,
+    instructions: [
+      'Siéntate en el borde de una silla con los pies apoyados en el suelo.',
+      'Coloca el tobillo derecho sobre la rodilla izquierda.',
+      'Mantén la espalda recta e inclínate ligeramente hacia adelante.',
+      'Siente el estiramiento en la cadera y el glúteo del lado elevado.',
+    ],
+  },
+  {
+    id: 'hamstring-stretch',
+    name: 'Isquiotibiales tumbado',
+    category: 'Cadera y piernas',
+    type: 'duration',
+    durationSeconds: 40,
+    instructions: [
+      'Túmbate boca arriba con las piernas estiradas.',
+      'Sujeta la parte posterior del muslo derecho con ambas manos.',
+      'Eleva la pierna derecha hacia el techo tan lejos como puedas sin doblar la rodilla.',
+      'Mantén el talón izquierdo apoyado en el suelo durante todo el estiramiento.',
+    ],
+  },
+  {
+    id: 'wall-angel',
+    name: 'Ángel de pared',
+    category: 'Cuello y hombros',
+    type: 'reps',
+    reps: 8,
+    instructions: [
+      'Apoya la espalda, la cabeza, los codos y las muñecas contra la pared.',
+      'Los brazos deben estar en forma de "W" con los codos a la altura de los hombros.',
+      'Desliza los brazos hacia arriba hasta formar una "Y" manteniendo el contacto con la pared.',
+      'Vuelve lentamente a la posición inicial sin despegar los brazos.',
+    ],
+  },
+];
+
+// TODO: replace with HTTP resource when API is available
+const MOCK_MORNING_EXERCISES: Exercise[] = [
   {
     id: 'neck-tilt',
     name: 'Inclinación lateral de cuello',
@@ -96,15 +178,30 @@ const MOCK_EXERCISES: Exercise[] = [
   },
 ];
 
-const MOCK_ROUTINE: Routine = {
+const MOCK_MORNING: Routine = {
   id: 'morning',
   name: 'Rutina de mañana',
   description: 'Activa tu postura para empezar el día',
-  exercises: MOCK_EXERCISES,
+  exercises: MOCK_MORNING_EXERCISES,
+};
+
+const MOCK_EVENING: Routine = {
+  id: 'evening',
+  name: 'Rutina de noche',
+  description: 'Relaja y estira el cuerpo antes de dormir',
+  exercises: MOCK_EVENING_EXERCISES,
 };
 
 @Injectable({ providedIn: 'root' })
 export class RoutineService {
-  private readonly _routine = signal<Routine>(MOCK_ROUTINE);
-  readonly routine = this._routine.asReadonly();
+  private readonly _routines = signal<Routine[]>([MOCK_MORNING, MOCK_EVENING]);
+  readonly routines = this._routines.asReadonly();
+
+  private readonly _selectedRoutine = signal<Routine>(MOCK_MORNING);
+  readonly routine = this._selectedRoutine.asReadonly();
+
+  selectRoutine(id: string): void {
+    const found = this._routines().find((r) => r.id === id);
+    if (found) this._selectedRoutine.set(found);
+  }
 }

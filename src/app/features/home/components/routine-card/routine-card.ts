@@ -18,6 +18,6 @@ export class HomeRoutineCard {
   protected readonly totalExercises = this.routineService.routine().exercises.length;
 
   protected navigate(): void {
-    this.router.navigate(['/routine/session']);
+    this.router.navigate(['/routine']);
   }
 }
