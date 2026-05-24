@@ -41,10 +41,10 @@ export class RoutineSession {
   }
 
   protected onFinish(): void {
-    this.router.navigate(['/home']);
+    this.router.navigate(['/routine']);
   }
 
   protected onExit(): void {
-    this.router.navigate(['/home']);
+    this.router.navigate(['/routine']);
   }
 }
