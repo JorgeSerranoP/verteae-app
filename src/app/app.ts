@@ -22,7 +22,11 @@ export class App {
     { initialValue: this.router.url },
   );
 
-  protected readonly showNav = computed(() => !this.currentUrl().startsWith('/onboarding'));
+  protected readonly showNav = computed(
+    () =>
+      !this.currentUrl().startsWith('/onboarding') &&
+      !this.currentUrl().startsWith('/routine/session'),
+  );
 
   constructor() {
     effect(() => {
