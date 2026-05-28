@@ -23,4 +23,8 @@ export class UserService {
   completeOnboarding(): void {
     this._onboardingCompleted.set(true);
   }
+
+  resetOnboarding(): void {
+    this._onboardingCompleted.set(false);
+  }
 }
