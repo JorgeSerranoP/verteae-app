@@ -31,6 +31,7 @@ export const routes: Routes = [
   },
   {
     path: 'routine/session',
+    canActivate: [redirectIfOnboarded],
     loadComponent: () => import('./features/routine/session/session').then((m) => m.RoutineSession),
   },
   {
