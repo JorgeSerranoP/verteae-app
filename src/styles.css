@@ -59,7 +59,7 @@
   --radius-2xl: 36px;
 
   /* ── Shadows ─────────────────────────────────────────── */
-  --shadow-soft: 0 4px 24px rgba(56, 62, 54, 0.1);
+  --shadow-soft: 0 2px 8px rgba(56, 62, 54, 0.05), 0 8px 48px rgba(56, 62, 54, 0.09);
 }
 
 /* ── View transition: dark mode toggle ───────────────────── */
@@ -207,5 +207,5 @@
   --color-error-hover: #e8806f;
   --color-primary-hover: #97ba9b;
   --color-muted-hover: #3d4540;
-  --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.35);
+  --shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 20px rgba(0, 0, 0, 0.16);
 }
