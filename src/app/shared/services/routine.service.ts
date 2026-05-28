@@ -1,5 +1,6 @@
-import { Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 import { Exercise, Routine } from '../models/exercise.model';
+import { SettingsService } from './settings.service';
 
 // TODO: replace with HTTP resource when API is available
 const MOCK_EVENING_EXERCISES: Exercise[] = [
@@ -194,11 +195,22 @@ const MOCK_EVENING: Routine = {
 
 @Injectable({ providedIn: 'root' })
 export class RoutineService {
+  private readonly settings = inject(SettingsService);
   private readonly _routines = signal<Routine[]>([MOCK_MORNING, MOCK_EVENING]);
   readonly routines = this._routines.asReadonly();
 
   private readonly _selectedRoutine = signal<Routine>(MOCK_MORNING);
   readonly routine = this._selectedRoutine.asReadonly();
+
+  /** Routine that best matches the user's preferred workout time. */
+  readonly recommendedRoutine = computed(() => {
+    const hour = Number(this.settings.reminderTime().split(':')[0]);
+    const preferEvening = hour >= 14;
+    const routines = this._routines();
+    return preferEvening
+      ? (routines.find((r) => r.id === 'evening') ?? routines[0])
+      : (routines.find((r) => r.id === 'morning') ?? routines[0]);
+  });
 
   selectRoutine(id: string): void {
     const found = this._routines().find((r) => r.id === id);
