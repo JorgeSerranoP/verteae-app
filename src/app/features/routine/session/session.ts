@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { ProgressService } from '../../../shared/services/progress.service';
 import { RoutineService } from '../../../shared/services/routine.service';
+import { getEstimatedMinutes } from '../../../shared/utils/exercise.utils';
 import { ExerciseStepper } from './components/exercise-stepper/exercise-stepper';
 import { SessionSummary } from './components/session-summary/session-summary';
 
@@ -24,14 +25,9 @@ export class RoutineSession {
 
   private readonly sessionStart = new Date();
 
-  protected readonly estimatedMinutes = computed(() => {
-    const exercises = this.routine().exercises;
-    const totalSec = exercises.reduce((sum, e) => {
-      if (e.type === 'duration') return sum + (e.durationSeconds ?? 30);
-      return sum + (e.reps ?? 10) * 4; // ~4s per rep
-    }, 0);
-    return Math.ceil(totalSec / 60);
-  });
+  protected readonly estimatedMinutes = computed(() =>
+    getEstimatedMinutes(this.routine().exercises),
+  );
 
   protected onAllCompleted(): void {
     const elapsed = Math.floor((new Date().getTime() - this.sessionStart.getTime()) / 1000);
