@@ -31,7 +31,7 @@ export const routes: Routes = [
   },
   {
     path: 'routine/session',
-    canActivate: [redirectIfOnboarded],
+    canActivate: [requiresOnboarding],
     loadComponent: () => import('./features/routine/session/session').then((m) => m.RoutineSession),
   },
   {
@@ -45,5 +45,5 @@ export const routes: Routes = [
     loadComponent: () => import('./features/settings/settings').then((m) => m.Settings),
   },
   { path: '', redirectTo: 'onboarding', pathMatch: 'full' },
-  { path: '**', redirectTo: '' },
+  { path: '**', redirectTo: 'onboarding' },
 ];
