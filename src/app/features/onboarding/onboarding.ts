@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { Goal, UserService } from '../../shared/services/user.service';
 import { SettingsService } from '../../shared/services/settings.service';
+import { SupabaseService } from '../../shared/services/supabase.service';
 import { OnboardingStepIntro } from './components/step-intro/step-intro';
 import { OnboardingStepGoal } from './components/step-goal/step-goal';
 import { OnboardingStepTimeOfDay } from './components/step-time-of-day/step-time-of-day';
@@ -23,6 +24,7 @@ export class Onboarding {
   private readonly router = inject(Router);
   private readonly userService = inject(UserService);
   private readonly settings = inject(SettingsService);
+  private readonly supabase = inject(SupabaseService);
 
   protected readonly currentStep = signal<number>(0);
 
@@ -65,6 +67,9 @@ export class Onboarding {
     this.settings.setRemindersEnabled(this.remindersEnabled());
     this.settings.setReminderTime(this.reminderTime());
     this.userService.completeOnboarding();
+
+    this.supabase.saveProfile({ goal: goal ?? null, onboarding_completed: true });
+
     this.router.navigateByUrl('/home');
   }
 }

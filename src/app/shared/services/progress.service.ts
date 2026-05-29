@@ -65,6 +65,11 @@ export class ProgressService {
     this._completedDates.update((prev) => new Set([...prev, key]));
   }
 
+  mergeCompletedDates(cloudDates: string[]): void {
+    if (cloudDates.length === 0) return;
+    this._completedDates.update((prev) => new Set([...prev, ...cloudDates]));
+  }
+
   resetProgress(): void {
     this._completedDates.set(new Set());
   }

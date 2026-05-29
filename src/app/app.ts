@@ -3,7 +3,9 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs';
 import { NavBar } from './shared/components/nav-bar/nav-bar';
+import { ProgressService } from './shared/services/progress.service';
 import { SettingsService } from './shared/services/settings.service';
+import { SupabaseService } from './shared/services/supabase.service';
 
 @Component({
   selector: 'app-root',
@@ -12,7 +14,9 @@ import { SettingsService } from './shared/services/settings.service';
 })
 export class App {
   private readonly router = inject(Router);
+  private readonly progress = inject(ProgressService);
   private readonly settings = inject(SettingsService);
+  private readonly supabase = inject(SupabaseService);
 
   private readonly currentUrl = toSignal(
     this.router.events.pipe(
@@ -29,6 +33,12 @@ export class App {
   );
 
   constructor() {
+    this.supabase
+      .signInAnonymously()
+      .then(() => this.supabase.loadCompletedDates())
+      .then((dates) => this.progress.mergeCompletedDates(dates))
+      .catch(() => undefined);
+
     effect(() => {
       document.documentElement.classList.toggle('dark', this.settings.darkMode());
     });

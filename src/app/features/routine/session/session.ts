@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { ProgressService } from '../../../shared/services/progress.service';
 import { RoutineService } from '../../../shared/services/routine.service';
+import { SupabaseService } from '../../../shared/services/supabase.service';
 import { getEstimatedMinutes } from '../../../shared/utils/exercise.utils';
 import { ExerciseStepper } from './components/exercise-stepper/exercise-stepper';
 import { SessionSummary } from './components/session-summary/session-summary';
@@ -15,6 +16,7 @@ export class RoutineSession {
   private readonly router = inject(Router);
   private readonly progress = inject(ProgressService);
   private readonly routineService = inject(RoutineService);
+  private readonly supabase = inject(SupabaseService);
 
   protected readonly routine = this.routineService.routine;
   protected readonly weekCount = this.progress.completedThisWeek;
@@ -33,6 +35,14 @@ export class RoutineSession {
     const elapsed = Math.floor((new Date().getTime() - this.sessionStart.getTime()) / 1000);
     this.totalSeconds.set(elapsed);
     this.progress.markToday();
+
+    const today = new Date().toISOString().slice(0, 10); // 'YYYY-MM-DD'
+    this.supabase.saveSession({
+      date: today,
+      routineId: this.routine().id,
+      durationSeconds: elapsed,
+    });
+
     this.showSummary.set(true);
   }
 
