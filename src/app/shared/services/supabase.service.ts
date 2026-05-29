@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { createClient, Session, SupabaseClient } from '@supabase/supabase-js';
 import { environment } from '../../../environments/environment';
 import type { Goal } from './user.service';
@@ -23,6 +23,19 @@ export class SupabaseService {
     { auth: { persistSession: true, autoRefreshToken: true } },
   );
 
+  private readonly _isAnonymous = signal<boolean>(true);
+  readonly isAnonymous = this._isAnonymous.asReadonly();
+
+  private readonly _userEmail = signal<string | null>(null);
+  readonly userEmail = this._userEmail.asReadonly();
+
+  constructor() {
+    this.client.auth.onAuthStateChange((_event, session) => {
+      this._isAnonymous.set(session?.user?.is_anonymous ?? true);
+      this._userEmail.set(session?.user?.email ?? null);
+    });
+  }
+
   // ─── Auth ────────────────────────────────────────────────────────────────────
 
   async signInAnonymously(): Promise<void> {
@@ -39,22 +52,16 @@ export class SupabaseService {
     this.client.auth.onAuthStateChange((_event, session) => callback(session));
   }
 
-  /**
-   * Paso 1: vincula un email a la cuenta anónima.
-   * Supabase envía un correo de verificación al usuario.
-   * Requiere "Manual Linking" habilitado en Auth > Providers del dashboard.
-   */
-  async linkEmail(email: string): Promise<{ error: string | null }> {
-    const { error } = await this.client.auth.updateUser({ email });
+  async linkWithGoogle(): Promise<{ error: string | null }> {
+    const { error } = await this.client.auth.linkIdentity({
+      provider: 'google',
+      options: { redirectTo: `${window.location.origin}/account` },
+    });
     return { error: error?.message ?? null };
   }
 
-  /**
-   * Paso 2: establece la contraseña DESPUÉS de que el usuario haya
-   * verificado su email (clic en el enlace o código OTP).
-   */
-  async setAccountPassword(password: string): Promise<{ error: string | null }> {
-    const { error } = await this.client.auth.updateUser({ password });
+  async linkWithMagicLink(email: string): Promise<{ error: string | null }> {
+    const { error } = await this.client.auth.updateUser({ email });
     return { error: error?.message ?? null };
   }
 
