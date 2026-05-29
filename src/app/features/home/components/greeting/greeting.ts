@@ -11,12 +11,10 @@ export class HomeGreeting {
 
   protected readonly greeting = computed(() => {
     const hour = this.now().getHours();
-    if (hour < 12) return 'Buenos días';
-    if (hour < 20) return 'Buenas tardes';
-    return 'Buenas noches';
+    const salutation = hour < 12 ? 'Buenos días' : hour < 20 ? 'Buenas tardes' : 'Buenas noches';
+    const name = this.user.name();
+    return name ? `${salutation}, ${name}` : salutation;
   });
-
-  protected readonly userName = this.user.name;
 
   protected readonly dateLabel = computed(() => {
     return new Intl.DateTimeFormat('es-ES', {

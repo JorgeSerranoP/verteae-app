@@ -4,7 +4,7 @@ export type Goal = 'posture' | 'mobility' | 'stress' | 'habits';
 
 @Injectable({ providedIn: 'root' })
 export class UserService {
-  private readonly _name = signal<string>('Carlos');
+  private readonly _name = signal<string>('');
   private readonly _goal = signal<Goal | null>(null);
   private readonly _onboardingCompleted = signal<boolean>(false);
 
