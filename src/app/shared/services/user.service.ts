@@ -1,6 +1,8 @@
-import { Injectable, signal } from '@angular/core';
+import { effect, Injectable, signal } from '@angular/core';
 
 export type Goal = 'posture' | 'mobility' | 'stress' | 'habits';
+
+const STORAGE_KEY = 'align.user';
 
 @Injectable({ providedIn: 'root' })
 export class UserService {
@@ -11,6 +13,31 @@ export class UserService {
   readonly name = this._name.asReadonly();
   readonly goal = this._goal.asReadonly();
   readonly onboardingCompleted = this._onboardingCompleted.asReadonly();
+
+  constructor() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const data = JSON.parse(saved);
+        if (data.name) this._name.set(data.name);
+        if (data.goal) this._goal.set(data.goal);
+        if (typeof data.onboardingCompleted === 'boolean') {
+          this._onboardingCompleted.set(data.onboardingCompleted);
+        }
+      }
+    } catch {}
+
+    effect(() => {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          name: this._name(),
+          goal: this._goal(),
+          onboardingCompleted: this._onboardingCompleted(),
+        }),
+      );
+    });
+  }
 
   setName(name: string): void {
     this._name.set(name.trim());

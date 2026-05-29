@@ -1,6 +1,8 @@
-import { Injectable, signal } from '@angular/core';
+import { effect, Injectable, signal } from '@angular/core';
 
 export type Difficulty = 'easy' | 'medium' | 'hard';
+
+const STORAGE_KEY = 'align.settings';
 
 @Injectable({ providedIn: 'root' })
 export class SettingsService {
@@ -26,6 +28,39 @@ export class SettingsService {
   readonly reminderTime = this._reminderTime.asReadonly();
   readonly darkMode = this._darkMode.asReadonly();
   readonly reduceAnimations = this._reduceAnimations.asReadonly();
+
+  constructor() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const data = JSON.parse(saved);
+        if (Array.isArray(data.activeDays)) this._activeDays.set(data.activeDays);
+        if (typeof data.duration === 'number') this._duration.set(data.duration);
+        if (data.difficulty) this._difficulty.set(data.difficulty);
+        if (typeof data.remindersEnabled === 'boolean')
+          this._remindersEnabled.set(data.remindersEnabled);
+        if (data.reminderTime) this._reminderTime.set(data.reminderTime);
+        if (typeof data.darkMode === 'boolean') this._darkMode.set(data.darkMode);
+        if (typeof data.reduceAnimations === 'boolean')
+          this._reduceAnimations.set(data.reduceAnimations);
+      }
+    } catch {}
+
+    effect(() => {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          activeDays: this._activeDays(),
+          duration: this._duration(),
+          difficulty: this._difficulty(),
+          remindersEnabled: this._remindersEnabled(),
+          reminderTime: this._reminderTime(),
+          darkMode: this._darkMode(),
+          reduceAnimations: this._reduceAnimations(),
+        }),
+      );
+    });
+  }
 
   toggleDay(index: number): void {
     this._activeDays.update((days) => days.map((d, i) => (i === index ? !d : d)));

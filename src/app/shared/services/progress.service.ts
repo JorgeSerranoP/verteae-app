@@ -1,14 +1,28 @@
-import { computed, Injectable, signal } from '@angular/core';
+import { computed, effect, Injectable, signal } from '@angular/core';
 import { DayState } from '../models/progress.model';
 import { getDaysInMonth, getMondayOf } from '../utils/calendar.utils';
 
+const STORAGE_KEY = 'align.progress';
+
 @Injectable({ providedIn: 'root' })
 export class ProgressService {
-  private readonly _completedDates = signal<ReadonlySet<string>>(
-    new Set(['2026-05-05', '2026-05-06', '2026-05-09', '2026-05-16']),
-  );
+  private readonly _completedDates = signal<ReadonlySet<string>>(new Set());
 
   readonly completedDates = this._completedDates.asReadonly();
+
+  constructor() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const data = JSON.parse(saved);
+        if (Array.isArray(data)) this._completedDates.set(new Set(data));
+      }
+    } catch {}
+
+    effect(() => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...this._completedDates()]));
+    });
+  }
 
   readonly completedThisWeek = computed(() => {
     const completed = this._completedDates();
