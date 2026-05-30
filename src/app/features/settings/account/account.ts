@@ -42,7 +42,8 @@ export class Account {
 
   protected async sendMagicLink(): Promise<void> {
     const email = this.email();
-    if (!email || !email.includes('@')) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email || !emailRegex.test(email)) {
       this.errorMsg.set('Introduce un email válido.');
       return;
     }
