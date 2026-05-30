@@ -14,13 +14,7 @@
     <div class="border-border flex flex-col gap-3 border-t py-4">
       <p class="font-body text-body-sm text-muted-fg">{{ confirmationText() }}</p>
       <div class="flex gap-2">
-        <button
-          type="button"
-          (click)="cancel()"
-          class="font-body text-body-sm bg-muted text-on-surface hover:bg-muted-hover flex-1 cursor-pointer rounded-md px-4 py-2.5 font-semibold transition-all duration-150 active:opacity-60"
-        >
-          Cancelar
-        </button>
+        <app-button-secondary class="flex-1" label="Cancelar" (clicked)="cancel()" />
         <button
           type="button"
           (click)="confirm()"

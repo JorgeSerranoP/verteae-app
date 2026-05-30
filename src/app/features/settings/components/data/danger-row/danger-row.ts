@@ -1,7 +1,9 @@
 import { Component, input, output, signal } from '@angular/core';
+import { AppButtonSecondary } from '../../../../../shared/components/button-secondary/button-secondary';
 
 @Component({
   selector: 'app-settings-danger-row',
+  imports: [AppButtonSecondary],
   templateUrl: './danger-row.html',
 })
 export class SettingsDangerRow {

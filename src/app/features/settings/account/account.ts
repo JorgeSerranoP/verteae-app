@@ -1,13 +1,14 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { AppButton } from '../../../shared/components/button/button';
+import { AppButtonSecondary } from '../../../shared/components/button-secondary/button-secondary';
 import { SupabaseService } from '../../../shared/services/supabase.service';
 
 type Step = 'form' | 'pending';
 
 @Component({
   selector: 'app-account',
-  imports: [AppButton],
+  imports: [AppButton, AppButtonSecondary],
   templateUrl: './account.html',
 })
 export class Account {

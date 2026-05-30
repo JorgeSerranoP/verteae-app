@@ -42,11 +42,5 @@
 
   <!-- CTA -->
   <app-button label="Ver mi progreso" (clicked)="viewProgress.emit()" />
-  <button
-    type="button"
-    (click)="finish.emit()"
-    class="font-body text-body-sm bg-muted text-on-surface hover:bg-muted-hover cursor-pointer rounded-md px-4 py-2.5 font-semibold transition-all duration-150 active:opacity-60"
-  >
-    Volver
-  </button>
+  <app-button-secondary label="Volver" (clicked)="finish.emit()" />
 </div>

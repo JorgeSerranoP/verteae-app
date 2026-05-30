@@ -87,14 +87,7 @@
           >. Al hacer clic, tu cuenta quedará vinculada automáticamente.
         </p>
       </div>
-      <button
-        type="button"
-        (click)="resend()"
-        [disabled]="isLoading()"
-        class="font-body text-body-sm bg-muted text-on-surface hover:bg-muted-hover cursor-pointer rounded-md px-4 py-2.5 font-semibold transition-all duration-150 active:opacity-60 disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        Reenviar enlace
-      </button>
+      <app-button-secondary label="Reenviar enlace" [disabled]="isLoading()" (clicked)="resend()" />
     </div>
   }
 
