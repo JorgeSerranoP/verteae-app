@@ -49,6 +49,6 @@ export const routes: Routes = [
     canActivate: [requiresOnboarding],
     loadComponent: () => import('./features/settings/account/account').then((m) => m.Account),
   },
-  { path: '', redirectTo: 'onboarding', pathMatch: 'full' },
-  { path: '**', redirectTo: 'onboarding' },
+  { path: '', redirectTo: 'home', pathMatch: 'full' },
+  { path: '**', redirectTo: 'home' },
 ];
