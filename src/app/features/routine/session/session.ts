@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { ProgressService } from '../../../shared/services/progress.service';
 import { RoutineService } from '../../../shared/services/routine.service';
 import { SupabaseService } from '../../../shared/services/supabase.service';
+import { toDateKey } from '../../../shared/utils/calendar.utils';
 import { getEstimatedMinutes } from '../../../shared/utils/exercise.utils';
 import { ExerciseStepper } from './components/exercise-stepper/exercise-stepper';
 import { SessionSummary } from './components/session-summary/session-summary';
@@ -36,7 +37,7 @@ export class RoutineSession {
     this.totalSeconds.set(elapsed);
     this.progress.markToday();
 
-    const today = new Date().toISOString().slice(0, 10); // 'YYYY-MM-DD'
+    const today = toDateKey(new Date());
     this.supabase.saveSession({
       date: today,
       routineId: this.routine().id,

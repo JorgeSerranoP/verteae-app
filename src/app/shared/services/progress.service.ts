@@ -1,6 +1,6 @@
 import { computed, effect, Injectable, signal } from '@angular/core';
 import { DayState } from '../models/progress.model';
-import { getDaysInMonth, getMondayOf } from '../utils/calendar.utils';
+import { getDaysInMonth, getMondayOf, toDateKey } from '../utils/calendar.utils';
 
 const STORAGE_KEY = 'align.progress';
 
@@ -31,7 +31,7 @@ export class ProgressService {
     for (let i = 0; i < 7; i++) {
       const day = new Date(monday);
       day.setDate(monday.getDate() + i);
-      if (completed.has(this.toKey(day))) count++;
+      if (completed.has(toDateKey(day))) count++;
     }
     return count;
   });
@@ -43,25 +43,25 @@ export class ProgressService {
     const month = today.getMonth();
     let count = 0;
     for (let d = 1; d <= getDaysInMonth(today); d++) {
-      if (completed.has(this.toKey(new Date(year, month, d)))) count++;
+      if (completed.has(toDateKey(new Date(year, month, d)))) count++;
     }
     return count;
   });
 
   isDayComplete(date: Date): boolean {
-    return this._completedDates().has(this.toKey(date));
+    return this._completedDates().has(toDateKey(date));
   }
 
   getDayState(date: Date): Exclude<DayState, 'empty'> {
-    const todayKey = this.toKey(new Date());
-    const dateKey = this.toKey(date);
+    const todayKey = toDateKey(new Date());
+    const dateKey = toDateKey(date);
     if (dateKey === todayKey) return this.isDayComplete(date) ? 'today-complete' : 'today';
     if (dateKey < todayKey) return this.isDayComplete(date) ? 'complete' : 'pending';
     return 'future';
   }
 
   markToday(): void {
-    const key = this.toKey(new Date());
+    const key = toDateKey(new Date());
     this._completedDates.update((prev) => new Set([...prev, key]));
   }
 
@@ -72,12 +72,5 @@ export class ProgressService {
 
   resetProgress(): void {
     this._completedDates.set(new Set());
-  }
-
-  private toKey(date: Date): string {
-    const y = date.getFullYear();
-    const m = String(date.getMonth() + 1).padStart(2, '0');
-    const d = String(date.getDate()).padStart(2, '0');
-    return `${y}-${m}-${d}`;
   }
 }
