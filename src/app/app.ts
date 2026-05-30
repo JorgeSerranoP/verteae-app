@@ -6,6 +6,7 @@ import { NavBar } from './shared/components/nav-bar/nav-bar';
 import { ProgressService } from './shared/services/progress.service';
 import { SettingsService } from './shared/services/settings.service';
 import { SupabaseService } from './shared/services/supabase.service';
+import { UserService } from './shared/services/user.service';
 
 @Component({
   selector: 'app-root',
@@ -17,6 +18,7 @@ export class App {
   private readonly progress = inject(ProgressService);
   private readonly settings = inject(SettingsService);
   private readonly supabase = inject(SupabaseService);
+  private readonly user = inject(UserService);
 
   private readonly currentUrl = toSignal(
     this.router.events.pipe(
@@ -35,8 +37,11 @@ export class App {
   constructor() {
     this.supabase
       .signInAnonymously()
-      .then(() => this.supabase.loadCompletedDates())
-      .then((dates) => this.progress.mergeCompletedDates(dates))
+      .then(() => Promise.all([this.supabase.loadCompletedDates(), this.supabase.loadProfile()]))
+      .then(([dates, profile]) => {
+        this.progress.mergeCompletedDates(dates);
+        if (profile) this.user.hydrate(profile);
+      })
       .catch(() => undefined);
 
     effect(() => {

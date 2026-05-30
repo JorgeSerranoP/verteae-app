@@ -83,8 +83,10 @@ export class SupabaseService {
 
     const { error } = await this.client
       .from('profiles')
-      .update({ ...profile, updated_at: new Date().toISOString() })
-      .eq('id', userId);
+      .upsert(
+        { id: userId, ...profile, updated_at: new Date().toISOString() },
+        { onConflict: 'id' },
+      );
 
     return { error: error?.message ?? null };
   }
@@ -117,5 +119,30 @@ export class SupabaseService {
 
     if (error || !data) return [];
     return data.map((row: { date: string }) => row.date);
+  }
+
+  async deleteAllSessions(): Promise<{ error: string | null }> {
+    const userId = (await this.getSession())?.user.id;
+    if (!userId) return { error: 'No active session' };
+
+    const { error } = await this.client.from('sessions').delete().eq('user_id', userId);
+    return { error: error?.message ?? null };
+  }
+
+  async resetProfile(): Promise<{ error: string | null }> {
+    const userId = (await this.getSession())?.user.id;
+    if (!userId) return { error: 'No active session' };
+
+    const { error } = await this.client.from('profiles').upsert(
+      {
+        id: userId,
+        name: null,
+        goal: null,
+        onboarding_completed: false,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: 'id' },
+    );
+    return { error: error?.message ?? null };
   }
 }

@@ -39,6 +39,17 @@ export class UserService {
     });
   }
 
+  /** Hydrates local state from cloud profile data. Cloud values win over local defaults. */
+  hydrate(profile: {
+    name: string | null;
+    goal: Goal | null;
+    onboarding_completed: boolean;
+  }): void {
+    if (profile.name) this._name.set(profile.name);
+    if (profile.goal) this._goal.set(profile.goal);
+    if (profile.onboarding_completed) this._onboardingCompleted.set(true);
+  }
+
   setName(name: string): void {
     this._name.set(name.trim());
   }
