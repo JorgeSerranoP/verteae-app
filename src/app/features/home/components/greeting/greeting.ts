@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { SupabaseService } from '../../../../shared/services/supabase.service';
 import { UserService } from '../../../../shared/services/user.service';
 
 @Component({
@@ -6,6 +7,8 @@ import { UserService } from '../../../../shared/services/user.service';
   templateUrl: './greeting.html',
 })
 export class HomeGreeting {
+  private readonly supabase = inject(SupabaseService);
+  protected readonly isAnonymous = computed(() => this.supabase.isAnonymous());
   private readonly now = signal(new Date());
   private readonly user = inject(UserService);
 
