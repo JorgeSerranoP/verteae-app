@@ -1,0 +1,205 @@
+/* ── View transition: background fix (prevents white flash) ─ */
+::view-transition {
+  background-color: var(--color-neutral);
+}
+
+/* ── View transition: nav-bar stays static ───────────────── */
+::view-transition-group(nav-bar),
+::view-transition-image-pair(nav-bar) {
+  animation: none;
+}
+
+::view-transition-new(nav-bar),
+::view-transition-old(nav-bar) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ── View transition: tab right ──────────────────────────── */
+:active-view-transition-type(slide-right)::view-transition-old(root) {
+  animation: tab-exit-left 180ms ease-in both;
+}
+
+:active-view-transition-type(slide-right)::view-transition-new(root) {
+  animation: tab-enter-right 260ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes tab-exit-left {
+  to {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+}
+
+@keyframes tab-enter-right {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+
+/* ── View transition: tab left ───────────────────────────── */
+:active-view-transition-type(slide-left)::view-transition-old(root) {
+  animation: tab-exit-right 180ms ease-in both;
+}
+
+:active-view-transition-type(slide-left)::view-transition-new(root) {
+  animation: tab-enter-left 260ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes tab-exit-right {
+  to {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+
+@keyframes tab-enter-left {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+}
+
+/* ── View transition: deep route (scale fade) ────────────── */
+:active-view-transition-type(slide-up)::view-transition-old(root) {
+  animation: deep-scale-out 150ms ease-in both;
+}
+
+:active-view-transition-type(slide-up)::view-transition-new(root) {
+  animation: deep-scale-in 220ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes deep-scale-out {
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes deep-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+/* ── View transition: dark mode toggle ───────────────────── */
+:root {
+  --expo-out: linear(
+    0 0%,
+    0.1684 2.66%,
+    0.3165 5.49%,
+    0.446 8.52%,
+    0.5581 11.78%,
+    0.6535 15.29%,
+    0.7341 19.11%,
+    0.8011 23.3%,
+    0.8557 27.93%,
+    0.8962 32.68%,
+    0.9283 38.01%,
+    0.9529 44.08%,
+    0.9711 51.14%,
+    0.9833 59.06%,
+    0.9915 68.74%,
+    1 100%
+  );
+  /* S-curve sweep covers 2070px total (from -70 to 2000). Larger screens use
+   * a bigger fraction of that path under ease-in-out, so they need less total
+   * time to produce the same ~0.7s of visible sweep. */
+  --vt-duration: 2.4s; /* mobile: ~25% of path used */
+}
+
+@media (min-width: 768px) {
+  :root {
+    --vt-duration: 2s; /* tablet: ~49% of path used */
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --vt-duration: 1.6s; /* laptop/desktop: ~65% of path used */
+  }
+}
+
+::view-transition-group(root) {
+  animation-timing-function: var(--expo-out);
+}
+
+::view-transition-new(root) {
+  animation: vt-spine var(--vt-duration) ease-in-out both;
+}
+
+::view-transition-old(root) {
+  animation: none;
+  z-index: -1;
+}
+
+@keyframes vt-spine {
+  /*
+   * FROM: S-curve center at x=-70px (rightmost bulge at -10px, off-screen left).
+   * TO:   S-curve center at x=2000px (leftmost dip at 1940px, past any laptop/FHD edge).
+   * Control points offset ±80px → actual bezier amplitude ≈ ±60px.
+   * S completes at y=900px; path extends to y=9999 to cover any screen height.
+   */
+  from {
+    clip-path: path(
+      'M -70 0 C 10 150, 10 300, -70 450 C -150 600, -150 750, -70 900 L 0 9999 L 0 0 Z'
+    );
+  }
+  to {
+    clip-path: path(
+      'M 2000 0 C 2080 150, 2080 300, 2000 450 C 1920 600, 1920 750, 2000 900 L 0 9999 L 0 0 Z'
+    );
+  }
+}
+
+/* ── Reduce animations ───────────────────────────────────── */
+.reduce-animations *,
+.reduce-animations *::before,
+.reduce-animations *::after {
+  transition-duration: 1ms !important;
+  animation-duration: 1ms !important;
+  transition-delay: 0ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* ── Flip number animation ───────────────────────────────── */
+@keyframes flip-out {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+}
+
+@keyframes flip-in {
+  from {
+    transform: translateY(120%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@utility animate-flip-out {
+  animation: flip-out 0.6s cubic-bezier(0.08, 0.54, 0.96, 0.66) both;
+}
+
+@utility animate-flip-in {
+  animation: flip-in 0.6s cubic-bezier(0.08, 0.54, 0.96, 0.66) both;
+}
