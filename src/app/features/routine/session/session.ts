@@ -50,6 +50,10 @@ export class RoutineSession {
     this.router.navigate(['/routine']);
   }
 
+  protected onViewProgress(): void {
+    this.router.navigate(['/history']);
+  }
+
   protected onExit(): void {
     this.router.navigate(['/routine']);
   }

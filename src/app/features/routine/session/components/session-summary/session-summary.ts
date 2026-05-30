@@ -14,6 +14,7 @@ export class SessionSummary {
   readonly monthCount = input.required<number>();
 
   readonly finish = output<void>();
+  readonly viewProgress = output<void>();
 
   protected readonly formattedTime = computed(() => {
     const s = this.totalSeconds();
