@@ -3,12 +3,38 @@ import { provideRouter, withInMemoryScrolling, withViewTransitions } from '@angu
 
 import { routes } from './app.routes';
 
+const TAB_ORDER: Record<string, number> = { home: 0, routine: 1, history: 2, settings: 3 };
+
+const getTabPath = (root: import('@angular/router').ActivatedRouteSnapshot): string =>
+  root.firstChild?.url[0]?.path ?? '';
+
+const getFullPath = (root: import('@angular/router').ActivatedRouteSnapshot): string =>
+  root.firstChild?.url.map((s) => s.path).join('/') ?? '';
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(
       routes,
-      withViewTransitions(),
+      withViewTransitions({
+        onViewTransitionCreated: ({ transition, from, to }) => {
+          const toFull = getFullPath(to);
+
+          if (toFull === 'routine/session' || toFull === 'settings/account') {
+            transition.types.add('slide-up');
+            return;
+          }
+
+          const fromIndex = TAB_ORDER[getTabPath(from)] ?? -1;
+          const toIndex = TAB_ORDER[getTabPath(to)] ?? -1;
+
+          if (fromIndex !== -1 && toIndex !== -1) {
+            transition.types.add(toIndex > fromIndex ? 'slide-right' : 'slide-left');
+          } else {
+            transition.types.add('slide-right');
+          }
+        },
+      }),
       withInMemoryScrolling({ scrollPositionRestoration: 'top' }),
     ),
   ],

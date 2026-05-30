@@ -62,6 +62,92 @@
   --shadow-soft: 0 2px 8px rgba(56, 62, 54, 0.05), 0 8px 48px rgba(56, 62, 54, 0.09);
 }
 
+/* ── View transition: background fix (prevents white flash) ─ */
+::view-transition {
+  background-color: var(--color-neutral);
+}
+
+/* ── View transition: nav-bar stays static ───────────────── */
+::view-transition-group(nav-bar),
+::view-transition-image-pair(nav-bar) {
+  animation: none;
+}
+
+::view-transition-new(nav-bar),
+::view-transition-old(nav-bar) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ── View transition: tab right ─────────────────────────── */
+:active-view-transition-type(slide-right)::view-transition-old(root) {
+  animation: tab-exit-left 180ms ease-in both;
+}
+
+:active-view-transition-type(slide-right)::view-transition-new(root) {
+  animation: tab-enter-right 260ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes tab-exit-left {
+  to {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+}
+
+@keyframes tab-enter-right {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+
+/* ── View transition: tab left ──────────────────────────── */
+:active-view-transition-type(slide-left)::view-transition-old(root) {
+  animation: tab-exit-right 180ms ease-in both;
+}
+
+:active-view-transition-type(slide-left)::view-transition-new(root) {
+  animation: tab-enter-left 260ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes tab-exit-right {
+  to {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+
+@keyframes tab-enter-left {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+}
+
+/* ── View transition: deep route (scale fade) ────────────── */
+:active-view-transition-type(slide-up)::view-transition-old(root) {
+  animation: deep-scale-out 150ms ease-in both;
+}
+
+:active-view-transition-type(slide-up)::view-transition-new(root) {
+  animation: deep-scale-in 220ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes deep-scale-out {
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes deep-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
 /* ── View transition: dark mode toggle ───────────────────── */
 :root {
   --expo-out: linear(
