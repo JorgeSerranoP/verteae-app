@@ -53,13 +53,15 @@ features/
 
 ### Shared components available
 
-| Selector          | Inputs / Outputs                                            | Use for                       |
-| ----------------- | ----------------------------------------------------------- | ----------------------------- |
-| `app-page-header` | `title` (required), `subtitle`                              | Page top section with title   |
-| `app-nav-bar`     | —                                                           | Bottom tab navigation (fixed) |
-| `app-button`      | `label` (required), `disabled`; host `class="block w-full"` | Primary full-width CTA        |
-| `app-toggle`      | `checked` (required), `disabled`; emits `toggled`           | On/off toggle switch          |
-| `app-time-picker` | `time` (required, `"HH:MM"`); emits `timeChange`            | Hour/minute drum selector     |
+| Selector               | Inputs / Outputs                                                             | Use for                       |
+| ---------------------- | ---------------------------------------------------------------------------- | ----------------------------- |
+| `app-page-header`      | `title` (required), `subtitle`                                               | Page top section with title   |
+| `app-nav-bar`          | —                                                                            | Bottom tab navigation (fixed) |
+| `app-button`           | `label` (required), `disabled`; host `class="block w-full"`                  | Primary full-width CTA        |
+| `app-button-secondary` | `label` (required), `disabled`; emits `clicked`                              | Secondary / ghost action      |
+| `app-toggle`           | `checked` (required), `disabled`; emits `toggled`                            | On/off toggle switch          |
+| `app-time-picker`      | `time` (required, `"HH:MM"`); emits `timeChange`                             | Hour/minute drum selector     |
+| `app-stat-card`        | `label` (required), `value` (required), `previousValue`, `total`, `subtitle` | Metric / statistics display   |
 
 ## Services Pattern
 
@@ -85,22 +87,54 @@ Inject services in components with `inject(MyService)` (not constructor injectio
 | `SettingsService` | `activeDays`, `duration`, `difficulty`, `remindersEnabled`, `reminderTime`, `darkMode`, `reduceAnimations` | `toggleDay(i)`, `setDuration()`, `setDifficulty()`, `setRemindersEnabled()`, `setReminderTime()`, `setDarkMode()`, `setReduceAnimations()`, `resetAll()` |
 | `ThemeService`    | —                                                                                                          | `apply(boolean)` — toggles dark mode with view transition                                                                                                |
 | `ProgressService` | `completedDates`, `completedThisWeek`, `completedThisMonth`                                                | `markToday()`, `resetProgress()`, `isDayComplete(date)`, `getDayState(date)`                                                                             |
+| `RoutineService`  | `routines`, `routine` (selected), `recommendedRoutine` (auto: morning/evening based on reminderTime)       | `selectRoutine(id)`                                                                                                                                      |
 
 ## Code Conventions
 
 - Prettier: `singleQuote`, `printWidth: 100`, `prettier-plugin-tailwindcss` (auto-sorts classes)
 - HTML template files use `.html` extension (separate file), **no component-level `.css` files** — use Tailwind utilities exclusively
 - Use `protected readonly` for component properties bound in templates
-- Use `input()` / `input.required()` (signal-based inputs) — **not** `@Input()` decorator
+- Use `input()` / `input.required()` (signal-based inputs) and `output()` (signal-based outputs) — **not** `@Input()` / `@Output()` decorators
 - TypeScript `~5.9`, target `ES2022`
 - **No custom CSS classes** in component templates — express all styles as Tailwind utility classes
 - For interactive states driven by Angular (e.g. `routerLinkActive`), use Tailwind arbitrary variants:
   - Self-state: `[&.class-name]:utility` (e.g. `[&.nav-active]:text-primary`)
   - Child-of-active-ancestor: add `group` to parent + `group-[.class-name]:utility` on child
 
+## View Transitions
+
+Configured in [`src/app/app.config.ts`](./src/app/app.config.ts) via `withViewTransitions`:
+
+- **Tab routes** (`/home`, `/routine`, `/history`, `/settings`): `slide-right` or `slide-left` based on tab index order
+- **Deep routes** (`routine/session`, `settings/account`): `slide-up` (scale-fade)
+- Nav bar stays static via `view-transition-name: nav-bar` in `animations.css`
+- `ThemeService.apply()` uses `document.startViewTransition()` for dark-mode S-curve sweep
+
 ## Icons
 
 Use inline SVG from [Heroicons](https://heroicons.com/) (package `heroicons` is installed). Stroke icons, `stroke-width="1.5"`, `class="h-6 w-6"`. Do not create an icon component — paste SVG directly in templates.
+
+## Data Layer
+
+**Local storage** — services auto-sync via `effect()` in their constructor:
+
+| Key              | Owner             |
+| ---------------- | ----------------- |
+| `align.user`     | `UserService`     |
+| `align.settings` | `SettingsService` |
+| `align.progress` | `ProgressService` |
+
+**Supabase** (`SupabaseService`) — anonymous auth with optional Google/Magic Link:
+
+- `saveProfile()` / `loadProfile()` — user profile & goal
+- `saveSession({ date, routineId, durationSeconds })` — one row per day (`onConflict: 'user_id,date'`)
+- `loadCompletedDates()` — hydrates `ProgressService` from cloud
+- `deleteAllSessions()` / `resetProfile()` — used by Settings > Data
+
+**Utilities** (`src/app/shared/utils/`):
+
+- `calendar.utils.ts`: `getMondayOf(date)`, `getDaysInMonth(date)`, `toDateKey(date)` → `'YYYY-MM-DD'`
+- `exercise.utils.ts`: `getEstimatedMinutes(exercises)` → sum of reps×4s + durationSeconds, ceiled to minutes
 
 ## Design System
 
