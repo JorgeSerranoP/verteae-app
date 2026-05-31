@@ -18,15 +18,16 @@ Posture & mobility wellness app built with Angular 21 (standalone, signals-first
 - **Angular Signals** for state (`signal`, `computed`, `effect` from `@angular/core`)
 - **Routing** declared in `src/app/app.routes.ts` — all routes use lazy `loadComponent`; provided via `provideRouter` in `src/app/app.config.ts`
 - Routes (except `/onboarding`) are protected by a `requiresOnboarding` guard that reads `UserService.onboardingCompleted()` and redirects to `/onboarding` when false. `/onboarding` has a `redirectIfOnboarded` guard that redirects to `/home` if already done.
+- Guards are **inline arrow functions** (not classes) defined in `app.routes.ts`, using `inject()` inside the function body — e.g. `const requiresOnboarding = () => { const ok = inject(UserService).onboardingCompleted(); return ok ? true : inject(Router).createUrlTree(['/onboarding']); };`
 - **Tailwind CSS v4** for all styling (imported via `@import 'tailwindcss'` in `src/styles.css`)
 
 ## Root Layout
 
 `app.html` wraps the entire app:
 
-- `<router-outlet />` inside `<main class="flex-1 overflow-y-auto" [class.pb-28]="showNav()">`
-- `<app-nav-bar />` rendered conditionally (hidden on `/onboarding`)
-- Nav visibility is controlled by `showNav()` signal in `app.ts` using `toSignal` from `@angular/core/rxjs-interop`
+- `<router-outlet />` inside `<main class="flex-1 overflow-y-auto" [class.pb-12]="showNav()">`
+- `<app-nav-bar />` rendered conditionally (hidden on `/onboarding` and `/routine/session`)
+- Nav visibility is controlled by `showNav()` computed signal in `app.ts` — built with `toSignal()` from `@angular/core/rxjs-interop` wrapping a `Router.events` stream
 - Two `effect()` calls in `app.ts` sync CSS classes to `<html>`: `dark` (from `settings.darkMode()`) and `reduce-animations` (from `settings.reduceAnimations()`)
 
 ## Component Structure
@@ -131,6 +132,8 @@ Use inline SVG from [Heroicons](https://heroicons.com/) (package `heroicons` is 
 - `loadCompletedDates()` — hydrates `ProgressService` from cloud
 - `deleteAllSessions()` / `resetProfile()` — used by Settings > Data
 
+**App bootstrap sequence** (in `App` constructor): `signInAnonymously()` → `loadCompletedDates()` + `loadProfile()` in parallel → `progress.mergeCompletedDates()` + `user.hydrate()`. Anonymous session is reused if it already exists.
+
 **Utilities** (`src/app/shared/utils/`):
 
 - `calendar.utils.ts`: `getMondayOf(date)`, `getDaysInMonth(date)`, `toDateKey(date)` → `'YYYY-MM-DD'`
@@ -200,3 +203,10 @@ All tokens are defined in `src/styles.css` inside a Tailwind v4 `@theme {}` bloc
 - Spacing: gutter/margin = `px-5` (20px), base unit = 4 (16px)
 
 When generating UI, consult [DESIGN.md](./DESIGN.md) and apply the component specs (buttons, cards, inputs, bottom-nav, exercise-tiles) exactly.
+
+## PWA
+
+- Service Worker configured via `@angular/service-worker` + [`ngsw-config.json`](./ngsw-config.json)
+- App shell is **prefetch**; fonts/images are **lazy**; Supabase API uses **freshness** strategy (network-first, 1h cache, 10s timeout)
+- `App` constructor subscribes to `SwUpdate.versionUpdates` and prompts on `VERSION_READY`
+- Service Worker is only active in production builds (`npm run build`)

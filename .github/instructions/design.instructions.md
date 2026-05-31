@@ -13,7 +13,7 @@ Reference: [DESIGN.md](../../DESIGN.md) for the full token specification.
 - Follow the component specs in DESIGN.md: buttons (`button-primary`, `button-secondary`, `button-ghost`), `card`, `input`, `exercise-tile`, `bottom-nav`
 - Keep generous whitespace — spacing base is 16px, gutter/margin 20px
 - Use rounded corners consistently with token classes: `rounded-sm` (8px), `rounded-md` (14px), `rounded-lg` (20px), `rounded-xl` (28px), `rounded-full` (buttons, progress dots) — **no arbitrary `rounded-[...]` values**
-- Error color is `#C75A45` only
+- Use `text-error` / `bg-error` token classes for error states (never raw hex)
 
 ## Do Not
 
