@@ -16,6 +16,12 @@
       "sourceType": "autoskills-registry",
       "computedHash": "fc045be84cd51d105e4523a555510e3fd465a3e931f9b0049b0dfbdf68775eac"
     },
+    "angular-pwa": {
+      "source": "oguzhan18/angular-ecosystem-skills",
+      "sourceType": "github",
+      "skillPath": "skills/angular-pwa/SKILL.md",
+      "computedHash": "90b37d1e41ffa352e8b367daffcf22f9291299da3062a3df20b22f12fba55338"
+    },
     "frontend-design": {
       "source": "anthropics/skills",
       "sourceType": "autoskills-registry",
