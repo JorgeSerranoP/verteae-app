@@ -2,6 +2,7 @@ import { Component, computed, effect, inject } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs';
+import { SwUpdate } from '@angular/service-worker';
 import { NavBar } from './shared/components/nav-bar/nav-bar';
 import { ProgressService } from './shared/services/progress.service';
 import { SettingsService } from './shared/services/settings.service';
@@ -19,6 +20,7 @@ export class App {
   private readonly settings = inject(SettingsService);
   private readonly supabase = inject(SupabaseService);
   private readonly user = inject(UserService);
+  private readonly swUpdate = inject(SwUpdate, { optional: true });
 
   private readonly currentUrl = toSignal(
     this.router.events.pipe(
@@ -53,5 +55,9 @@ export class App {
         this.settings.reduceAnimations(),
       );
     });
+
+    this.swUpdate?.versionUpdates
+      .pipe(filter((e) => e.type === 'VERSION_READY'))
+      .subscribe(() => window.location.reload());
   }
 }
