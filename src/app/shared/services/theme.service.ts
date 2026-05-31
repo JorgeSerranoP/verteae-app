@@ -16,6 +16,14 @@ export class ThemeService {
       return;
     }
 
-    document.startViewTransition(doChange);
+    // Remove nav-bar from named captures so it's swept by the root S-curve
+    // instead of animating as an independent pseudo-element with wrong coordinates.
+    const navEl = document.querySelector<HTMLElement>('nav');
+    if (navEl) navEl.style.removeProperty('view-transition-name');
+
+    const vt = document.startViewTransition(doChange);
+    vt.finished.finally(() => {
+      if (navEl) navEl.style.setProperty('view-transition-name', 'nav-bar');
+    });
   }
 }

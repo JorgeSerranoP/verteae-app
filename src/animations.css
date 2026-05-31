@@ -3,14 +3,22 @@
   background-color: var(--color-neutral);
 }
 
-/* ── View transition: nav-bar stays static ───────────────── */
-::view-transition-group(nav-bar),
-::view-transition-image-pair(nav-bar) {
+/* ── View transition: nav-bar stays static during routing ─── */
+:active-view-transition-type(slide-right)::view-transition-group(nav-bar),
+:active-view-transition-type(slide-left)::view-transition-group(nav-bar),
+:active-view-transition-type(slide-up)::view-transition-group(nav-bar),
+:active-view-transition-type(slide-right)::view-transition-image-pair(nav-bar),
+:active-view-transition-type(slide-left)::view-transition-image-pair(nav-bar),
+:active-view-transition-type(slide-up)::view-transition-image-pair(nav-bar) {
   animation: none;
 }
 
-::view-transition-new(nav-bar),
-::view-transition-old(nav-bar) {
+:active-view-transition-type(slide-right)::view-transition-new(nav-bar),
+:active-view-transition-type(slide-left)::view-transition-new(nav-bar),
+:active-view-transition-type(slide-up)::view-transition-new(nav-bar),
+:active-view-transition-type(slide-right)::view-transition-old(nav-bar),
+:active-view-transition-type(slide-left)::view-transition-old(nav-bar),
+:active-view-transition-type(slide-up)::view-transition-old(nav-bar) {
   animation: none;
   mix-blend-mode: normal;
 }
