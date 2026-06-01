@@ -9,6 +9,13 @@ export class ThemeService {
     effect(() => {
       document.documentElement.classList.toggle('dark', this.settings.darkMode());
     });
+
+    effect(() => {
+      document.documentElement.classList.toggle(
+        'reduce-animations',
+        this.settings.reduceAnimations(),
+      );
+    });
   }
 
   apply(enabled: boolean): void {

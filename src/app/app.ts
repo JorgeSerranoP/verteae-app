@@ -34,13 +34,6 @@ export class App {
   constructor() {
     inject(ThemeService);
 
-    effect(() => {
-      document.documentElement.classList.toggle(
-        'reduce-animations',
-        this.settings.reduceAnimations(),
-      );
-    });
-
     this.swUpdate?.versionUpdates
       .pipe(filter((e) => e.type === 'VERSION_READY'))
       .subscribe(() => window.location.reload());
