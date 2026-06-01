@@ -7,6 +7,7 @@ import { NavBar } from './shared/components/nav-bar/nav-bar';
 import { ProgressService } from './shared/services/progress.service';
 import { SettingsService } from './shared/services/settings.service';
 import { SupabaseService } from './shared/services/supabase.service';
+import { ThemeService } from './shared/services/theme.service';
 import { UserService } from './shared/services/user.service';
 
 @Component({
@@ -37,6 +38,8 @@ export class App {
   );
 
   constructor() {
+    inject(ThemeService);
+
     this.supabase
       .signInAnonymously()
       .then(() => Promise.all([this.supabase.loadCompletedDates(), this.supabase.loadProfile()]))
@@ -46,9 +49,6 @@ export class App {
       })
       .catch(() => undefined);
 
-    effect(() => {
-      document.documentElement.classList.toggle('dark', this.settings.darkMode());
-    });
     effect(() => {
       document.documentElement.classList.toggle(
         'reduce-animations',
