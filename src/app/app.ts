@@ -4,11 +4,8 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs';
 import { SwUpdate } from '@angular/service-worker';
 import { NavBar } from './shared/components/nav-bar/nav-bar';
-import { ProgressService } from './shared/services/progress.service';
 import { SettingsService } from './shared/services/settings.service';
-import { SupabaseService } from './shared/services/supabase.service';
 import { ThemeService } from './shared/services/theme.service';
-import { UserService } from './shared/services/user.service';
 
 @Component({
   selector: 'app-root',
@@ -17,10 +14,7 @@ import { UserService } from './shared/services/user.service';
 })
 export class App {
   private readonly router = inject(Router);
-  private readonly progress = inject(ProgressService);
   private readonly settings = inject(SettingsService);
-  private readonly supabase = inject(SupabaseService);
-  private readonly user = inject(UserService);
   private readonly swUpdate = inject(SwUpdate, { optional: true });
 
   private readonly currentUrl = toSignal(
@@ -39,15 +33,6 @@ export class App {
 
   constructor() {
     inject(ThemeService);
-
-    this.supabase
-      .signInAnonymously()
-      .then(() => Promise.all([this.supabase.loadCompletedDates(), this.supabase.loadProfile()]))
-      .then(([dates, profile]) => {
-        this.progress.mergeCompletedDates(dates);
-        if (profile) this.user.hydrate(profile);
-      })
-      .catch(() => undefined);
 
     effect(() => {
       document.documentElement.classList.toggle(

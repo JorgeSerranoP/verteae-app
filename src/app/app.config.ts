@@ -1,8 +1,17 @@
-import { ApplicationConfig, isDevMode, provideBrowserGlobalErrorListeners } from '@angular/core';
+import {
+  ApplicationConfig,
+  inject,
+  isDevMode,
+  provideAppInitializer,
+  provideBrowserGlobalErrorListeners,
+} from '@angular/core';
 import { provideRouter, withInMemoryScrolling, withViewTransitions } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 
 import { routes, TAB_PATHS } from './app.routes';
+import { ProgressService } from './shared/services/progress.service';
+import { SupabaseService } from './shared/services/supabase.service';
+import { UserService } from './shared/services/user.service';
 
 const TAB_ORDER: Record<string, number> = Object.fromEntries(TAB_PATHS.map((p, i) => [p, i]));
 
@@ -15,6 +24,19 @@ const getFullPath = (root: import('@angular/router').ActivatedRouteSnapshot): st
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    provideAppInitializer(() => {
+      const supabase = inject(SupabaseService);
+      const progress = inject(ProgressService);
+      const user = inject(UserService);
+      return supabase
+        .signInAnonymously()
+        .then(() => Promise.all([supabase.loadCompletedDates(), supabase.loadProfile()]))
+        .then(([dates, profile]) => {
+          progress.mergeCompletedDates(dates);
+          if (profile) user.hydrate(profile);
+        })
+        .catch(() => undefined);
+    }),
     provideRouter(
       routes,
       withViewTransitions({
