@@ -19,6 +19,11 @@ export const appConfig: ApplicationConfig = {
       routes,
       withViewTransitions({
         onViewTransitionCreated: ({ transition, from, to }) => {
+          if (document.documentElement.classList.contains('reduce-animations')) {
+            transition.skipTransition();
+            return;
+          }
+
           const toFull = getFullPath(to);
 
           if (toFull === 'routine/session' || toFull === 'settings/account') {
