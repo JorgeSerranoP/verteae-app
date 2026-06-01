@@ -52,3 +52,12 @@ export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: '**', redirectTo: 'home' },
 ];
+
+export const TAB_PATHS = routes
+  .filter(
+    (r) =>
+      typeof r.path === 'string' &&
+      !r.path.includes('/') &&
+      r.canActivate?.includes(requiresOnboarding),
+  )
+  .map((r) => r.path as string);

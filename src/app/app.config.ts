@@ -2,9 +2,9 @@ import { ApplicationConfig, isDevMode, provideBrowserGlobalErrorListeners } from
 import { provideRouter, withInMemoryScrolling, withViewTransitions } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 
-import { routes } from './app.routes';
+import { routes, TAB_PATHS } from './app.routes';
 
-const TAB_ORDER: Record<string, number> = { home: 0, routine: 1, history: 2, settings: 3 };
+const TAB_ORDER: Record<string, number> = Object.fromEntries(TAB_PATHS.map((p, i) => [p, i]));
 
 const getTabPath = (root: import('@angular/router').ActivatedRouteSnapshot): string =>
   root.firstChild?.url[0]?.path ?? '';
