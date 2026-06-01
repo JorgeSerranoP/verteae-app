@@ -13,7 +13,7 @@ type Step = 'form' | 'pending';
 })
 export class Account {
   private readonly router = inject(Router);
-  protected readonly supabase = inject(SupabaseService);
+  private readonly supabase = inject(SupabaseService);
 
   /** La cuenta ya está vinculada (no anónima): muestra el estado de éxito. */
   protected readonly isLinked = computed(() => !this.supabase.isAnonymous());
