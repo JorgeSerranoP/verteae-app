@@ -2,6 +2,8 @@ import { effect, Injectable, signal } from '@angular/core';
 
 export type Goal = 'posture' | 'mobility' | 'stress' | 'habits';
 
+const VALID_GOALS: Goal[] = ['posture', 'mobility', 'stress', 'habits'];
+
 const STORAGE_KEY = 'align.user';
 
 @Injectable({ providedIn: 'root' })
@@ -20,7 +22,7 @@ export class UserService {
       if (saved) {
         const data = JSON.parse(saved);
         if (data.name) this._name.set(data.name);
-        if (data.goal) this._goal.set(data.goal);
+        if (VALID_GOALS.includes(data.goal)) this._goal.set(data.goal);
         if (typeof data.onboardingCompleted === 'boolean') {
           this._onboardingCompleted.set(data.onboardingCompleted);
         }
@@ -46,7 +48,7 @@ export class UserService {
     onboarding_completed: boolean;
   }): void {
     if (profile.name) this._name.set(profile.name);
-    if (profile.goal) this._goal.set(profile.goal);
+    if (profile.goal && VALID_GOALS.includes(profile.goal)) this._goal.set(profile.goal);
     if (profile.onboarding_completed) this._onboardingCompleted.set(true);
   }
 

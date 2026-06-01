@@ -2,6 +2,8 @@ import { effect, Injectable, signal } from '@angular/core';
 
 export type Difficulty = 'easy' | 'medium' | 'hard';
 
+const VALID_DIFFICULTIES: Difficulty[] = ['easy', 'medium', 'hard'];
+
 const STORAGE_KEY = 'align.settings';
 
 @Injectable({ providedIn: 'root' })
@@ -34,12 +36,18 @@ export class SettingsService {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const data = JSON.parse(saved);
-        if (Array.isArray(data.activeDays)) this._activeDays.set(data.activeDays);
+        if (
+          Array.isArray(data.activeDays) &&
+          data.activeDays.length === 7 &&
+          data.activeDays.every((d: unknown) => typeof d === 'boolean')
+        )
+          this._activeDays.set(data.activeDays);
         if (typeof data.duration === 'number') this._duration.set(data.duration);
-        if (data.difficulty) this._difficulty.set(data.difficulty);
+        if (VALID_DIFFICULTIES.includes(data.difficulty)) this._difficulty.set(data.difficulty);
         if (typeof data.remindersEnabled === 'boolean')
           this._remindersEnabled.set(data.remindersEnabled);
-        if (data.reminderTime) this._reminderTime.set(data.reminderTime);
+        if (typeof data.reminderTime === 'string' && /^\d{2}:\d{2}$/.test(data.reminderTime))
+          this._reminderTime.set(data.reminderTime);
         if (typeof data.darkMode === 'boolean') this._darkMode.set(data.darkMode);
         if (typeof data.reduceAnimations === 'boolean')
           this._reduceAnimations.set(data.reduceAnimations);
