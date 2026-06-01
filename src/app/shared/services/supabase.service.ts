@@ -68,9 +68,13 @@ export class SupabaseService {
   // ─── Profile ─────────────────────────────────────────────────────────────────
 
   async loadProfile(): Promise<ProfileData | null> {
+    const userId = (await this.getSession())?.user.id;
+    if (!userId) return null;
+
     const { data, error } = await this.client
       .from('profiles')
       .select('name, goal, onboarding_completed')
+      .eq('id', userId)
       .single();
 
     if (error || !data) return null;
@@ -112,9 +116,13 @@ export class SupabaseService {
   }
 
   async loadCompletedDates(): Promise<string[]> {
+    const userId = (await this.getSession())?.user.id;
+    if (!userId) return [];
+
     const { data, error } = await this.client
       .from('sessions')
       .select('date')
+      .eq('user_id', userId)
       .order('date', { ascending: false });
 
     if (error || !data) return [];
