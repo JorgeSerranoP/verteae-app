@@ -1,14 +1,16 @@
-import { inject, Injectable, Signal, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { effect, inject, Injectable, Signal, signal } from '@angular/core';
 import { SwPush } from '@angular/service-worker';
-import { map } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { SettingsService } from './settings.service';
+import { SupabaseService } from './supabase.service';
 
 export type PushPermissionState = NotificationPermission | 'unsupported';
 
 @Injectable({ providedIn: 'root' })
 export class PushService {
   private readonly swPush = inject(SwPush);
+  private readonly supabase = inject(SupabaseService);
+  private readonly settings = inject(SettingsService);
 
   readonly isSupported: boolean = this.swPush.isEnabled && typeof Notification !== 'undefined';
 
@@ -17,9 +19,21 @@ export class PushService {
   );
   readonly permissionState: Signal<PushPermissionState> = this._permissionState.asReadonly();
 
+  constructor() {
+    effect(() => {
+      const remindersEnabled = this.settings.remindersEnabled();
+      const reminderTime = this.settings.reminderTime();
+      const activeDays = this.settings.activeDays();
+
+      if (this._permissionState() !== 'granted') return;
+
+      this.supabase.updatePushSubscriptionSettings({ remindersEnabled, reminderTime, activeDays });
+    });
+  }
+
   /**
-   * Requests notification permission from the OS and subscribes to the push
-   * service using the configured VAPID public key.
+   * Requests notification permission from the OS, subscribes to the push
+   * service with the VAPID key, and persists the subscription to Supabase.
    */
   async requestAndSubscribe(): Promise<'granted' | 'denied' | 'unsupported'> {
     if (!this.isSupported) return 'unsupported';
@@ -31,13 +45,23 @@ export class PushService {
 
       this._permissionState.set('granted');
 
-      // Log subscription JSON for backend integration (Phase 2).
-      console.info('[PushService] Subscription created — send to backend:', sub.toJSON());
+      const { endpoint, keys } = sub.toJSON() as {
+        endpoint: string;
+        keys: { p256dh: string; auth: string };
+      };
+
+      await this.supabase.savePushSubscription({
+        endpoint,
+        p256dh: keys.p256dh,
+        auth: keys.auth,
+        reminderTime: this.settings.reminderTime(),
+        remindersEnabled: this.settings.remindersEnabled(),
+        activeDays: this.settings.activeDays(),
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      });
 
       return 'granted';
     } catch {
-      // Read the real permission state so the UI signal stays accurate.
-      // Could be 'denied' (user blocked) or 'default' (user dismissed the dialog).
       const current = Notification.permission as NotificationPermission;
       this._permissionState.set(current);
       return 'denied';
@@ -49,6 +73,7 @@ export class PushService {
 
     try {
       await this.swPush.unsubscribe();
+      await this.supabase.deletePushSubscriptions();
     } catch (err) {
       console.warn('[PushService] unsubscribe failed:', err);
     }

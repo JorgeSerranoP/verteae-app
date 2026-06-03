@@ -15,6 +15,16 @@ export interface SaveSessionData {
   durationSeconds: number;
 }
 
+export interface PushSubscriptionData {
+  endpoint: string;
+  p256dh: string;
+  auth: string;
+  reminderTime: string; // 'HH:MM'
+  remindersEnabled: boolean;
+  activeDays: boolean[]; // [Mon, Tue, Wed, Thu, Fri, Sat, Sun]
+  timezone: string; // IANA, e.g. 'Europe/Madrid'
+}
+
 @Injectable({ providedIn: 'root' })
 export class SupabaseService {
   private readonly client: SupabaseClient = createClient(
@@ -151,6 +161,56 @@ export class SupabaseService {
       },
       { onConflict: 'id' },
     );
+    return { error: error?.message ?? null };
+  }
+
+  // ─── Push subscriptions ───────────────────────────────────────────────────────
+
+  async savePushSubscription(data: PushSubscriptionData): Promise<{ error: string | null }> {
+    const userId = (await this.getSession())?.user.id;
+    if (!userId) return { error: 'No active session' };
+
+    const { error } = await this.client.from('push_subscriptions').upsert(
+      {
+        user_id: userId,
+        endpoint: data.endpoint,
+        p256dh: data.p256dh,
+        auth: data.auth,
+        reminder_time: data.reminderTime,
+        reminders_enabled: data.remindersEnabled,
+        active_days: data.activeDays,
+        timezone: data.timezone,
+      },
+      { onConflict: 'user_id,endpoint' },
+    );
+
+    return { error: error?.message ?? null };
+  }
+
+  async updatePushSubscriptionSettings(
+    settings: Pick<PushSubscriptionData, 'reminderTime' | 'remindersEnabled' | 'activeDays'>,
+  ): Promise<{ error: string | null }> {
+    const userId = (await this.getSession())?.user.id;
+    if (!userId) return { error: 'No active session' };
+
+    const { error } = await this.client
+      .from('push_subscriptions')
+      .update({
+        reminder_time: settings.reminderTime,
+        reminders_enabled: settings.remindersEnabled,
+        active_days: settings.activeDays,
+      })
+      .eq('user_id', userId);
+
+    return { error: error?.message ?? null };
+  }
+
+  async deletePushSubscriptions(): Promise<{ error: string | null }> {
+    const userId = (await this.getSession())?.user.id;
+    if (!userId) return { error: 'No active session' };
+
+    const { error } = await this.client.from('push_subscriptions').delete().eq('user_id', userId);
+
     return { error: error?.message ?? null };
   }
 }
