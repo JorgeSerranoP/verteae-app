@@ -2,9 +2,13 @@
   <p class="font-body text-label-caps tracking-caps text-muted-fg font-semibold uppercase">
     {{ dateLabel() }}
   </p>
-  <h1 class="font-display text-headline-lg tracking-display text-on-surface">
-    {{ greeting() }}
-  </h1>
+  <div class="flex items-center justify-between">
+    <h1 class="font-display text-headline-lg tracking-display text-on-surface">
+      {{ greeting() }}
+    </h1>
+    <img src="icon.svg" alt="Avatar" class="h-10 w-10 rounded-full object-cover" />
+  </div>
+
   @if (isAnonymous()) {
     <div class="border-border mt-2 flex w-fit items-center gap-1.5 rounded-full border px-3 py-0.5">
       <svg
