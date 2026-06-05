@@ -113,7 +113,9 @@ Configured in [`src/app/app.config.ts`](./src/app/app.config.ts) via `withViewTr
 
 ## Icons
 
-Use inline SVG from [Heroicons](https://heroicons.com/) (package `heroicons` is installed). Stroke icons, `stroke-width="1.5"`, `class="h-6 w-6"`. Do not create an icon component — paste SVG directly in templates.
+Prefer inline SVG from [Heroicons](https://heroicons.com/) (package `heroicons` is installed) for UI/action icons. Stroke icons use `stroke-width="1.5"`, usually with `class="h-6 w-6"`. Do not create a generic icon component.
+
+For brand/app artwork (logo/avatar/marketing icon), using a static asset from `public/` via `<img src="/...">` is allowed.
 
 ## Data Layer
 
@@ -141,68 +143,19 @@ Use inline SVG from [Heroicons](https://heroicons.com/) (package `heroicons` is 
 
 ## Design System
 
-The app uses the **"Align"** design system — calm, minimalist, mobile-first. See [DESIGN.md](./DESIGN.md) for the full token specification.
+The app uses the **"Align"** design system (calm, minimalist, mobile-first).
 
-All tokens are defined in `src/styles.css` inside a Tailwind v4 `@theme {}` block and auto-generate Tailwind utility classes. **Never use raw hex values in templates.**
+Use these as the single source of truth:
 
-### Dark mode
+- [DESIGN.md](./DESIGN.md) for full visual/tokens/components specification
+- [.github/instructions/design.instructions.md](./.github/instructions/design.instructions.md) for concise coding rules applied to `src/**/*.{html,css,ts}`
 
-- Dark mode is activated by the `dark` CSS class on `<html>` (toggled by `ThemeService.apply()`)
-- All design tokens are overridden under `.dark { ... }` in `styles.css` — **never use `dark:` Tailwind utilities**; the palette adapts automatically
-- `ThemeService.apply()` uses `document.startViewTransition()` for an animated S-curve sweep, skipped when `reduceAnimations` is on
-- `reduce-animations` class on `<html>` collapses all transitions/animations to `1ms`
+Operational rules for agents:
 
-### Colors — use semantic Tailwind utilities
-
-| Token class        | Role                           |
-| ------------------ | ------------------------------ |
-| `bg-neutral`       | Page / app background          |
-| `bg-surface`       | Slightly tinted surface        |
-| `bg-surface-soft`  | Subtle in-between surface      |
-| `bg-card`          | Card / floating surface        |
-| `bg-muted`         | Muted / disabled area          |
-| `bg-primary`       | Sage accent (buttons, dots)    |
-| `bg-primary-hover` | Hover state for primary        |
-| `bg-muted-hover`   | Hover state for muted elements |
-| `text-primary`     | Sage text                      |
-| `text-on-surface`  | Default body text (dark)       |
-| `text-muted-fg`    | Secondary / placeholder text   |
-| `text-error`       | Error state only               |
-| `text-error-hover` | Error hover state              |
-| `border-border`    | Dividers and input borders     |
-
-### Typography — font families
-
-- `font-display` → Outfit (headings, display text)
-- `font-body` → Figtree (body copy, labels, UI text)
-
-### Text sizes — use semantic scale, not arbitrary values
-
-`text-display`, `text-headline-lg`, `text-headline-md`, `text-title`, `text-body-lg`, `text-body-md`, `text-body-sm`, `text-label`, `text-label-caps`
-
-### Letter spacing
-
-- `tracking-caps` → `0.14em` (uppercase labels)
-- `tracking-label` → `0.01em` (general labels)
-- `tracking-display` → `-0.02em` (large display/headline text)
-
-### Border radius — use token classes, not arbitrary px values
-
-`rounded-sm` (8px), `rounded-md` (14px), `rounded-lg` (20px), `rounded-xl` (28px), `rounded-2xl` (36px), `rounded-full`
-
-### Shadows
-
-- `shadow-soft` → floating elements (bottom nav, modals, cards)
-
-### Rules
-
-- **No raw hex** in templates — always use a token class from the table above
-- **No arbitrary Tailwind** for colors (`bg-[#...]`, `text-[#...]`) — define a new `@theme` variable instead
-- **No arbitrary Tailwind** for border radius (`rounded-[14px]`) — use token class (`rounded-md`) instead
-- Floating/overlaid elements use `shadow-soft`; avoid `shadow-*` from the Tailwind default scale
-- Spacing: gutter/margin = `px-5` (20px), base unit = 4 (16px)
-
-When generating UI, consult [DESIGN.md](./DESIGN.md) and apply the component specs (buttons, cards, inputs, bottom-nav, exercise-tiles) exactly.
+- Tokens are defined in `src/styles.css` (`@theme {}`); use semantic token utilities, never raw hex in templates
+- Do not use `dark:` utilities; dark mode comes from token overrides under `.dark`
+- Do not use arbitrary color/radius classes (`bg-[#...]`, `text-[#...]`, `rounded-[...]`)
+- Prefer `shadow-soft` for floating surfaces and keep spacing rhythm (`px-5` gutter, base unit 4)
 
 ## PWA
 
