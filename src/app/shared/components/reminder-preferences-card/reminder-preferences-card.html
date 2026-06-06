@@ -1,0 +1,57 @@
+<div class="bg-card rounded-md px-5">
+  <div class="flex items-center justify-between py-4">
+    <p class="font-body text-body-md text-on-surface">Activar recordatorios</p>
+    <app-toggle [checked]="enabled()" (toggled)="enabledChange.emit($event)" />
+  </div>
+
+  @if (enabled() && showPermissionDenied()) {
+    <div class="border-border flex items-start gap-3 border-t py-4">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        class="text-error mt-0.5 h-5 w-5 shrink-0"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0zM12 15.75h.007v.008H12z"
+        />
+      </svg>
+      <p class="font-body text-body-sm text-error">
+        Las notificaciones están bloqueadas. Actívalas en los ajustes de tu navegador para recibir
+        recordatorios.
+      </p>
+    </div>
+  }
+
+  @if (enabled()) {
+    <div class="border-border flex flex-col gap-3 border-t py-4">
+      <p class="font-body text-body-sm text-on-surface">Días activos</p>
+      <div class="flex justify-between gap-1">
+        @for (label of dayLabels; track $index) {
+          <button
+            type="button"
+            (click)="dayToggle.emit($index)"
+            class="font-body text-label flex h-9 w-9 cursor-pointer items-center justify-center rounded-full font-semibold transition-all duration-150 active:opacity-60"
+            [class.bg-primary]="activeDays()[$index]"
+            [class.text-primary-fg]="activeDays()[$index]"
+            [class.bg-muted]="!activeDays()[$index]"
+            [class.text-muted-fg]="!activeDays()[$index]"
+            [class.hover:bg-primary-hover]="activeDays()[$index]"
+            [class.hover:bg-muted-hover]="!activeDays()[$index]"
+          >
+            {{ label }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="border-border flex items-center justify-between border-t py-4">
+      <p class="font-body text-body-md text-on-surface">Hora del recordatorio</p>
+      <app-time-picker [time]="time()" (timeChange)="timeChange.emit($event)" />
+    </div>
+  }
+</div>

@@ -3,13 +3,14 @@ import { effect, Injectable, signal } from '@angular/core';
 export type Difficulty = 'easy' | 'medium' | 'hard';
 
 const VALID_DIFFICULTIES: Difficulty[] = ['easy', 'medium', 'hard'];
+const DEFAULT_ACTIVE_DAYS = [true, true, true, true, true, false, false] as const;
 
 const STORAGE_KEY = 'align.settings';
 
 @Injectable({ providedIn: 'root' })
 export class SettingsService {
   // Rutina
-  private readonly _activeDays = signal<boolean[]>([true, true, true, true, true, false, false]);
+  private readonly _activeDays = signal<boolean[]>([...DEFAULT_ACTIVE_DAYS]);
   private readonly _duration = signal<number>(15);
   private readonly _difficulty = signal<Difficulty>('medium');
 
@@ -41,7 +42,7 @@ export class SettingsService {
           data.activeDays.length === 7 &&
           data.activeDays.every((d: unknown) => typeof d === 'boolean')
         )
-          this._activeDays.set(data.activeDays);
+          this._activeDays.set([...data.activeDays]);
         if (typeof data.duration === 'number') this._duration.set(data.duration);
         if (VALID_DIFFICULTIES.includes(data.difficulty)) this._difficulty.set(data.difficulty);
         if (typeof data.remindersEnabled === 'boolean')
@@ -74,6 +75,14 @@ export class SettingsService {
     this._activeDays.update((days) => days.map((d, i) => (i === index ? !d : d)));
   }
 
+  setActiveDays(days: boolean[]): void {
+    if (days.length !== 7 || days.some((day) => typeof day !== 'boolean')) {
+      return;
+    }
+
+    this._activeDays.set([...days]);
+  }
+
   setDuration(minutes: number): void {
     this._duration.set(minutes);
   }
@@ -99,7 +108,7 @@ export class SettingsService {
   }
 
   resetAll(): void {
-    this._activeDays.set([true, true, true, true, true, false, false]);
+    this._activeDays.set([...DEFAULT_ACTIVE_DAYS]);
     this._duration.set(15);
     this._difficulty.set('medium');
     this._remindersEnabled.set(true);

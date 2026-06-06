@@ -30,8 +30,9 @@ export class Onboarding {
 
   // Collected data — committed to services only on confirm()
   protected readonly selectedGoal = signal<Goal | null>(null);
-  protected readonly reminderTime = signal<string>('08:00');
-  protected readonly remindersEnabled = signal<boolean>(true);
+  protected readonly reminderTime = signal<string>(this.settings.reminderTime());
+  protected readonly remindersEnabled = signal<boolean>(this.settings.remindersEnabled());
+  protected readonly activeDays = signal<boolean[]>([...this.settings.activeDays()]);
 
   protected advance(): void {
     this.currentStep.update((s) => s + 1);
@@ -59,6 +60,10 @@ export class Onboarding {
     this.reminderTime.set(time);
   }
 
+  protected onActiveDayToggle(index: number): void {
+    this.activeDays.update((days) => days.map((day, i) => (i === index ? !day : day)));
+  }
+
   protected confirm(): void {
     const goal = this.selectedGoal();
     if (goal) {
@@ -66,6 +71,7 @@ export class Onboarding {
     }
     this.settings.setRemindersEnabled(this.remindersEnabled());
     this.settings.setReminderTime(this.reminderTime());
+    this.settings.setActiveDays(this.activeDays());
     this.userService.completeOnboarding();
 
     this.supabase.saveProfile({ goal: goal ?? null, onboarding_completed: true });

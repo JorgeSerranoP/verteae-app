@@ -58,8 +58,10 @@
           <app-onboarding-step-reminders
             [remindersEnabled]="remindersEnabled()"
             [reminderTime]="reminderTime()"
+            [activeDays]="activeDays()"
             (enabledChange)="onRemindersEnabledChange($event)"
             (timeChange)="onReminderTimeChange($event)"
+            (dayToggle)="onActiveDayToggle($event)"
             (next)="advance()"
           />
         }

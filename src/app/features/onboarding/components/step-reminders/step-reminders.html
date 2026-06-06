@@ -10,20 +10,14 @@
       </p>
     </div>
 
-    <!-- Toggle card -->
-    <div class="bg-card rounded-md px-5">
-      <div class="flex items-center justify-between py-4">
-        <p class="font-body text-body-md text-on-surface">Activar recordatorios</p>
-        <app-toggle [checked]="remindersEnabled()" (toggled)="enabledChange.emit($event)" />
-      </div>
-
-      @if (remindersEnabled()) {
-        <div class="border-border flex items-center justify-between border-t py-4">
-          <p class="font-body text-body-md text-on-surface">Hora del recordatorio</p>
-          <app-time-picker [time]="reminderTime()" (timeChange)="timeChange.emit($event)" />
-        </div>
-      }
-    </div>
+    <app-reminder-preferences-card
+      [enabled]="remindersEnabled()"
+      [time]="reminderTime()"
+      [activeDays]="activeDays()"
+      (enabledChange)="enabledChange.emit($event)"
+      (timeChange)="timeChange.emit($event)"
+      (dayToggle)="dayToggle.emit($event)"
+    />
   </div>
 
   <!-- CTA -->
