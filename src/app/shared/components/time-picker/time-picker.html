@@ -1,86 +1,136 @@
-<div class="flex items-center gap-1">
-  <!-- Hours -->
-  <div class="flex flex-col items-center">
-    <button
-      type="button"
-      (click)="incrementHour()"
-      class="text-muted-fg hover:text-primary active:text-primary cursor-pointer p-0.5 transition-colors duration-150"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        class="h-3.5 w-3.5"
-        viewBox="0 0 24 24"
-      >
-        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
-      </svg>
-    </button>
-    <span
-      class="font-body text-body-md text-on-surface w-8 text-center font-semibold tabular-nums select-none"
-    >
-      {{ pad(hours()) }}
-    </span>
-    <button
-      type="button"
-      (click)="decrementHour()"
-      class="text-muted-fg hover:text-primary active:text-primary cursor-pointer p-0.5 transition-colors duration-150"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        class="h-3.5 w-3.5"
-        viewBox="0 0 24 24"
-      >
-        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
-      </svg>
-    </button>
-  </div>
+<!-- Chip trigger -->
+<button
+  type="button"
+  (click)="open()"
+  class="font-body text-body-md text-on-surface bg-muted hover:bg-muted-hover cursor-pointer rounded-md px-3 py-2 font-semibold tabular-nums transition-colors duration-150 select-none active:opacity-60"
+>
+  {{ pad(hours()) }}:{{ pad(minutes()) }}
+</button>
 
-  <!-- Separator -->
-  <span class="font-body text-body-md text-muted-fg select-none">:</span>
+<!-- Bottom sheet overlay -->
+<div
+  class="fixed inset-0 z-199 transition-opacity duration-300"
+  [class.opacity-0]="!isOpen()"
+  [class.pointer-events-none]="!isOpen()"
+>
+  <!-- Backdrop -->
+  <div class="absolute inset-0 bg-black/40" (click)="close()" aria-hidden="true"></div>
 
-  <!-- Minutes -->
-  <div class="flex flex-col items-center">
+  <!-- Sheet panel -->
+  <div
+    role="dialog"
+    aria-modal="true"
+    aria-label="Hora del recordatorio"
+    class="bg-card shadow-soft absolute inset-x-0 bottom-0 rounded-t-xl px-5 pt-6 pb-10 transition-transform duration-300 ease-out"
+    [class.translate-y-full]="!isOpen()"
+    [class.translate-y-0]="isOpen()"
+  >
+    <!-- Title -->
+    <p
+      class="font-body text-body-sm text-muted-fg tracking-caps mb-8 text-center font-semibold uppercase"
+    >
+      Hora del recordatorio
+    </p>
+
+    <!-- Stepper controls -->
+    <div class="flex items-center justify-center gap-8">
+      <!-- Hours -->
+      <div class="flex flex-col items-center gap-2">
+        <button
+          type="button"
+          (click)="incrementHour()"
+          class="bg-muted hover:bg-muted-hover text-on-surface flex h-14 w-14 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 active:opacity-60"
+          aria-label="Aumentar hora"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            class="h-6 w-6"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+          </svg>
+        </button>
+        <span
+          class="font-display text-headline-lg text-on-surface w-16 text-center tabular-nums select-none"
+        >
+          {{ pad(hours()) }}
+        </span>
+        <button
+          type="button"
+          (click)="decrementHour()"
+          class="bg-muted hover:bg-muted-hover text-on-surface flex h-14 w-14 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 active:opacity-60"
+          aria-label="Reducir hora"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            class="h-6 w-6"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Separator -->
+      <span class="font-display text-headline-lg text-muted-fg select-none">:</span>
+
+      <!-- Minutes -->
+      <div class="flex flex-col items-center gap-2">
+        <button
+          type="button"
+          (click)="incrementMinute()"
+          class="bg-muted hover:bg-muted-hover text-on-surface flex h-14 w-14 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 active:opacity-60"
+          aria-label="Aumentar minutos"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            class="h-6 w-6"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+          </svg>
+        </button>
+        <span
+          class="font-display text-headline-lg text-on-surface w-16 text-center tabular-nums select-none"
+        >
+          {{ pad(minutes()) }}
+        </span>
+        <button
+          type="button"
+          (click)="decrementMinute()"
+          class="bg-muted hover:bg-muted-hover text-on-surface flex h-14 w-14 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 active:opacity-60"
+          aria-label="Reducir minutos"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            class="h-6 w-6"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Confirm button -->
     <button
       type="button"
-      (click)="incrementMinute()"
-      class="text-muted-fg hover:text-primary active:text-primary cursor-pointer p-0.5 transition-colors duration-150"
+      (click)="close()"
+      class="font-body text-body-md bg-primary text-primary-fg hover:bg-primary-hover mt-10 w-full cursor-pointer rounded-xl py-4 font-semibold transition-all duration-150 active:opacity-60"
     >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        class="h-3.5 w-3.5"
-        viewBox="0 0 24 24"
-      >
-        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
-      </svg>
-    </button>
-    <span
-      class="font-body text-body-md text-on-surface w-8 text-center font-semibold tabular-nums select-none"
-    >
-      {{ pad(minutes()) }}
-    </span>
-    <button
-      type="button"
-      (click)="decrementMinute()"
-      class="text-muted-fg hover:text-primary active:text-primary cursor-pointer p-0.5 transition-colors duration-150"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        class="h-3.5 w-3.5"
-        viewBox="0 0 24 24"
-      >
-        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
-      </svg>
+      Listo
     </button>
   </div>
 </div>
