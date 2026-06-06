@@ -5,12 +5,12 @@ import { Difficulty, SettingsService } from '../../../../shared/services/setting
 import { PushService } from '../../../../shared/services/push.service';
 
 const DAY_LABELS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'] as const;
-const DURATIONS = [10, 15, 20, 30] as const;
+// const DURATIONS = [10, 15, 20, 30] as const;
 
-interface DifficultyOption {
-  value: Difficulty;
-  label: string;
-}
+// interface DifficultyOption {
+//   value: Difficulty;
+//   label: string;
+// }
 
 @Component({
   selector: 'app-settings-routine',
@@ -22,12 +22,12 @@ export class SettingsRoutine {
   protected readonly push = inject(PushService);
 
   protected readonly dayLabels = DAY_LABELS;
-  protected readonly durations = DURATIONS;
-  protected readonly difficultyOptions: DifficultyOption[] = [
-    { value: 'easy', label: 'Suave' },
-    { value: 'medium', label: 'Moderado' },
-    { value: 'hard', label: 'Intenso' },
-  ];
+  // protected readonly durations = DURATIONS;
+  // protected readonly difficultyOptions: DifficultyOption[] = [
+  //   { value: 'easy', label: 'Suave' },
+  //   { value: 'medium', label: 'Moderado' },
+  //   { value: 'hard', label: 'Intenso' },
+  // ];
 
   protected onRemindersToggle(enabled: boolean): void {
     this.settings.setRemindersEnabled(enabled);
