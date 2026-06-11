@@ -4,9 +4,20 @@ import { getDaysInMonth, getMondayOf, toDateKey } from '../utils/calendar.utils'
 
 const STORAGE_KEY = 'align.progress';
 
+interface SessionDurationEntry {
+  date: string;
+  durationSeconds: number;
+}
+
+interface ProgressStorage {
+  dates: string[];
+  durations: Record<string, number>;
+}
+
 @Injectable({ providedIn: 'root' })
 export class ProgressService {
   private readonly _completedDates = signal<ReadonlySet<string>>(new Set());
+  private readonly _sessionDurations = signal<ReadonlyMap<string, number>>(new Map());
 
   readonly completedDates = this._completedDates.asReadonly();
 
@@ -14,13 +25,31 @@ export class ProgressService {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        const data = JSON.parse(saved);
-        if (Array.isArray(data)) this._completedDates.set(new Set(data));
+        const data = JSON.parse(saved) as string[] | ProgressStorage;
+        if (Array.isArray(data)) {
+          this._completedDates.set(new Set(data));
+        } else {
+          if (Array.isArray(data.dates)) this._completedDates.set(new Set(data.dates));
+          if (data.durations && typeof data.durations === 'object') {
+            this._sessionDurations.set(
+              new Map(
+                Object.entries(data.durations).map(([date, seconds]) => [
+                  date,
+                  Number(seconds),
+                ]),
+              ),
+            );
+          }
+        }
       }
     } catch {}
 
     effect(() => {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...this._completedDates()]));
+      const payload: ProgressStorage = {
+        dates: [...this._completedDates()],
+        durations: Object.fromEntries(this._sessionDurations()),
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     });
   }
 
@@ -34,6 +63,18 @@ export class ProgressService {
       if (completed.has(toDateKey(day))) count++;
     }
     return count;
+  });
+
+  readonly minutesThisWeek = computed(() => {
+    const durations = this._sessionDurations();
+    const monday = getMondayOf(new Date());
+    let totalSeconds = 0;
+    for (let i = 0; i < 7; i++) {
+      const day = new Date(monday);
+      day.setDate(monday.getDate() + i);
+      totalSeconds += durations.get(toDateKey(day)) ?? 0;
+    }
+    return Math.round(totalSeconds / 60);
   });
 
   readonly completedThisMonth = computed(() => {
@@ -60,9 +101,13 @@ export class ProgressService {
     return 'future';
   }
 
-  markToday(): void {
-    const key = toDateKey(new Date());
-    this._completedDates.update((prev) => new Set([...prev, key]));
+  markSession(date: string, durationSeconds: number): void {
+    this._completedDates.update((prev) => new Set([...prev, date]));
+    this._sessionDurations.update((prev) => {
+      const next = new Map(prev);
+      next.set(date, durationSeconds);
+      return next;
+    });
   }
 
   mergeCompletedDates(cloudDates: string[]): void {
@@ -70,7 +115,21 @@ export class ProgressService {
     this._completedDates.update((prev) => new Set([...prev, ...cloudDates]));
   }
 
+  mergeSessionDurations(sessions: SessionDurationEntry[]): void {
+    if (sessions.length === 0) return;
+    this._sessionDurations.update((prev) => {
+      const next = new Map(prev);
+      for (const { date, durationSeconds } of sessions) {
+        if (durationSeconds <= 0) continue;
+        const current = next.get(date) ?? 0;
+        if (durationSeconds >= current) next.set(date, durationSeconds);
+      }
+      return next;
+    });
+  }
+
   resetProgress(): void {
     this._completedDates.set(new Set());
+    this._sessionDurations.set(new Map());
   }
 }

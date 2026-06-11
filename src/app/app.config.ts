@@ -30,9 +30,16 @@ export const appConfig: ApplicationConfig = {
       const user = inject(UserService);
       return supabase
         .signInAnonymously()
-        .then(() => Promise.all([supabase.loadCompletedDates(), supabase.loadProfile()]))
-        .then(([dates, profile]) => {
+        .then(() =>
+          Promise.all([
+            supabase.loadCompletedDates(),
+            supabase.loadSessionDurations(),
+            supabase.loadProfile(),
+          ]),
+        )
+        .then(([dates, sessions, profile]) => {
           progress.mergeCompletedDates(dates);
+          progress.mergeSessionDurations(sessions);
           if (profile) user.hydrate(profile);
         })
         .catch(() => undefined);

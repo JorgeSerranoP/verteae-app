@@ -139,6 +139,26 @@ export class SupabaseService {
     return data.map((row: { date: string }) => row.date);
   }
 
+  async loadSessionDurations(): Promise<SaveSessionData[]> {
+    const userId = (await this.getSession())?.user.id;
+    if (!userId) return [];
+
+    const { data, error } = await this.client
+      .from('sessions')
+      .select('date, routine_id, duration_seconds')
+      .eq('user_id', userId)
+      .order('date', { ascending: false });
+
+    if (error || !data) return [];
+    return data.map(
+      (row: { date: string; routine_id: string; duration_seconds: number | null }) => ({
+        date: row.date,
+        routineId: row.routine_id,
+        durationSeconds: row.duration_seconds ?? 0,
+      }),
+    );
+  }
+
   async deleteAllSessions(): Promise<{ error: string | null }> {
     const userId = (await this.getSession())?.user.id;
     if (!userId) return { error: 'No active session' };

@@ -35,9 +35,9 @@ export class RoutineSession {
   protected onAllCompleted(): void {
     const elapsed = Math.floor((new Date().getTime() - this.sessionStart.getTime()) / 1000);
     this.totalSeconds.set(elapsed);
-    this.progress.markToday();
 
     const today = toDateKey(new Date());
+    this.progress.markSession(today, elapsed);
     this.supabase.saveSession({
       date: today,
       routineId: this.routine().id,

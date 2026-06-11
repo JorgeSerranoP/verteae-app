@@ -1,0 +1,41 @@
+<section class="flex items-center gap-4 rounded-xl p-4">
+  <!-- Heroicons: clock (outline 24px) -->
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.5"
+    class="text-primary h-6 w-6"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+  >
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+    />
+  </svg>
+
+  <div class="flex min-w-0 flex-col gap-0.5">
+    @if (minutes() > 0) {
+      <p class="font-body text-label-caps tracking-caps text-muted-fg font-semibold uppercase">
+        Esta semana
+      </p>
+    }
+    @if (minutes() > 0) {
+      @if (minutes() === 1) {
+        <p class="font-display text-headline tracking-display text-on-surface tabular-nums">
+          {{ minutes() }}
+          <span class="font-body text-body-md text-muted-fg">minuto en rutinas completadas</span>
+        </p>
+      } @else {
+        <p class="font-display text-headline tracking-display text-on-surface tabular-nums">
+          {{ minutes() }} minutos en rutinas completadas
+        </p>
+      }
+    } @else {
+      <p class="font-display text-title text-on-surface">0 minutos</p>
+      <p class="font-body text-body-sm text-muted-fg">Completa una rutina para empezar a sumar</p>
+    }
+  </div>
+</section>
