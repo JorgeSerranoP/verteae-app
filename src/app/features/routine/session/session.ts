@@ -48,7 +48,7 @@ export class RoutineSession {
   }
 
   protected onFinish(): void {
-    this.router.navigate(['/routine']);
+    this.router.navigate(['/home']);
   }
 
   protected onViewProgress(): void {
@@ -56,6 +56,6 @@ export class RoutineSession {
   }
 
   protected onExit(): void {
-    this.router.navigate(['/routine']);
+    this.router.navigate(['/home']);
   }
 }
