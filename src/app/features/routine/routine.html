@@ -1,6 +1,13 @@
 <div class="mx-auto flex max-w-sm flex-col gap-5 px-5 pt-12 pb-12">
   <app-page-header title="Elige tu rutina" subtitle="Selecciona la sesión de hoy" />
-  @for (r of routines(); track r.id) {
-    <app-routine-tile [routine]="r" (selected)="onSelect(r)" />
+  @for (group of routinesByFocus(); track group.focus) {
+    <section class="flex flex-col gap-3">
+      <p class="font-body text-label-caps tracking-caps text-muted-fg px-1 font-semibold uppercase">
+        {{ group.label }}
+      </p>
+      @for (r of group.routines; track r.id) {
+        <app-routine-tile [routine]="r" [recommended]="isRecommended(r)" (selected)="onSelect(r)" />
+      }
+    </section>
   }
 </div>

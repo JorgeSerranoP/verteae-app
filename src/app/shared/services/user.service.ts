@@ -1,6 +1,7 @@
 import { effect, Injectable, signal } from '@angular/core';
+import type { Goal } from '../models/exercise.model';
 
-export type Goal = 'posture' | 'mobility' | 'stress' | 'habits';
+export type { Goal } from '../models/exercise.model';
 
 const VALID_GOALS: Goal[] = ['posture', 'mobility', 'stress', 'habits'];
 

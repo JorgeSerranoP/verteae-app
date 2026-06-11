@@ -10,6 +10,7 @@ import { getEstimatedMinutes } from '../../../../shared/utils/exercise.utils';
 })
 export class RoutineTile {
   readonly routine = input.required<Routine>();
+  readonly recommended = input(false);
   readonly selected = output<void>();
 
   protected readonly estimatedMinutes = computed(() =>

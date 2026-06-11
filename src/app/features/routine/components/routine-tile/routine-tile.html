@@ -1,10 +1,20 @@
 <button
   type="button"
   (click)="selected.emit()"
-  class="bg-card shadow-soft hover:bg-muted-hover flex w-full cursor-pointer items-center gap-4 rounded-xl p-5 transition-all duration-150 active:opacity-60"
+  class="bg-card shadow-soft hover:bg-muted-hover flex w-full cursor-pointer items-center gap-4 rounded-xl border-2 p-5 text-left transition-all duration-150 active:opacity-60"
+  [class.border-primary]="recommended()"
+  [class.border-transparent]="!recommended()"
+  [attr.aria-current]="recommended() ? 'true' : null"
 >
   <div class="flex flex-1 flex-col gap-1 text-left">
-    <p class="font-display text-title text-on-surface">{{ routine().name }}</p>
+    <p
+      class="font-display text-title transition-colors duration-150"
+      [class.text-primary]="recommended()"
+      [class.font-semibold]="recommended()"
+      [class.text-on-surface]="!recommended()"
+    >
+      {{ routine().name }}
+    </p>
     <p class="text-body-sm text-muted-fg">{{ routine().description }}</p>
     <p class="text-label text-muted-fg mt-2">
       {{ routine().exercises.length }} ejercicios · ~{{ estimatedMinutes() }} min

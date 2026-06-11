@@ -14,10 +14,15 @@ export class Routine {
   private readonly routineService = inject(RoutineService);
   private readonly router = inject(Router);
 
-  protected readonly routines = this.routineService.routines;
+  protected readonly routinesByFocus = this.routineService.routinesByFocus;
+  protected readonly recommendedRoutine = this.routineService.recommendedRoutine;
 
   protected onSelect(routine: RoutineModel): void {
     this.routineService.selectRoutine(routine.id);
     this.router.navigate(['/routine/session']);
+  }
+
+  protected isRecommended(routine: RoutineModel): boolean {
+    return routine.id === this.recommendedRoutine().id;
   }
 }
