@@ -49,7 +49,7 @@ features/
 - Each child component owns its own signals, computed values, and template
 - Shared/reusable components live in `src/app/shared/components/`
 - Feature-specific child components live in `src/app/features/<feature>/components/`
-- Name child components with the feature prefix: e.g. `HomeGreeting`, `HomeRoutineCard`
+- Name child components with the feature prefix: e.g. `HomeGreeting`, `HomeRoutineCard`, `HomeWeekInsight`
 - Selector convention: `app-<feature>-<section>`, e.g. `app-home-greeting`
 
 ### Shared components available
@@ -87,7 +87,7 @@ Inject services in components with `inject(MyService)` (not constructor injectio
 | `UserService`     | `name`, `goal`, `onboardingCompleted`                                                                      | `setName()`, `setGoal()`, `completeOnboarding()`                                                                                                         |
 | `SettingsService` | `activeDays`, `duration`, `difficulty`, `remindersEnabled`, `reminderTime`, `darkMode`, `reduceAnimations` | `toggleDay(i)`, `setDuration()`, `setDifficulty()`, `setRemindersEnabled()`, `setReminderTime()`, `setDarkMode()`, `setReduceAnimations()`, `resetAll()` |
 | `ThemeService`    | —                                                                                                          | `apply(boolean)` — toggles dark mode with view transition                                                                                                |
-| `ProgressService` | `completedDates`, `completedThisWeek`, `completedThisMonth`                                                | `markToday()`, `resetProgress()`, `isDayComplete(date)`, `getDayState(date)`                                                                             |
+| `ProgressService` | `completedDates`, `completedThisWeek`, `completedThisMonth`, `minutesThisWeek`                             | `markSession(date, durationSeconds)`, `mergeCompletedDates()`, `mergeSessionDurations()`, `resetProgress()`, `isDayComplete(date)`, `getDayState(date)`  |
 | `RoutineService`  | `routines`, `routine` (selected), `recommendedRoutine` (auto: morning/evening based on reminderTime)       | `selectRoutine(id)`                                                                                                                                      |
 
 ## Code Conventions
@@ -121,20 +121,21 @@ For brand/app artwork (logo/avatar/marketing icon), using a static asset from `p
 
 **Local storage** — services auto-sync via `effect()` in their constructor:
 
-| Key              | Owner             |
-| ---------------- | ----------------- |
-| `align.user`     | `UserService`     |
-| `align.settings` | `SettingsService` |
-| `align.progress` | `ProgressService` |
+| Key              | Owner             | Shape                                                                                        |
+| ---------------- | ----------------- | -------------------------------------------------------------------------------------------- |
+| `align.user`     | `UserService`     | `{ name, goal, onboardingCompleted }`                                                        |
+| `align.settings` | `SettingsService` | settings object (days, duration, difficulty, reminders, appearance)                          |
+| `align.progress` | `ProgressService` | `{ dates: string[], durations: Record<'YYYY-MM-DD', seconds> }` (migrates legacy `string[]`) |
 
 **Supabase** (`SupabaseService`) — anonymous auth with optional Google/Magic Link:
 
 - `saveProfile()` / `loadProfile()` — user profile & goal
-- `saveSession({ date, routineId, durationSeconds })` — one row per day (`onConflict: 'user_id,date'`)
-- `loadCompletedDates()` — hydrates `ProgressService` from cloud
+- `saveSession({ date, routineId, durationSeconds })` — one row per day (`onConflict: 'user_id,date'`); called from `routine/session` on completion with elapsed wall-clock seconds
+- `loadCompletedDates()` — hydrates completed day keys from cloud
+- `loadSessionDurations()` — hydrates per-day `durationSeconds` from cloud (`sessions.duration_seconds`)
 - `deleteAllSessions()` / `resetProfile()` — used by Settings > Data
 
-**App bootstrap sequence** (in `App` constructor): `signInAnonymously()` → `loadCompletedDates()` + `loadProfile()` in parallel → `progress.mergeCompletedDates()` + `user.hydrate()`. Anonymous session is reused if it already exists.
+**App bootstrap sequence** (in `provideAppInitializer` in `app.config.ts`): `signInAnonymously()` → `loadCompletedDates()` + `loadSessionDurations()` + `loadProfile()` in parallel → `progress.mergeCompletedDates()` + `progress.mergeSessionDurations()` + `user.hydrate()`. Anonymous session is reused if it already exists. Cloud duration merge never overwrites local values with `0` (only applies `durationSeconds > 0` and keeps the higher value).
 
 **Utilities** (`src/app/shared/utils/`):
 
