@@ -1,18 +1,14 @@
 <button
   type="button"
   (click)="select.emit()"
-  class="group border-border flex w-full cursor-pointer items-center gap-4 rounded-lg border px-4 py-4 text-left transition-all duration-150 active:opacity-60"
-  [class.selected]="selected()"
-  [class.bg-primary]="selected()"
-  [class.bg-card]="!selected()"
+  class="bg-card shadow-soft hover:bg-muted-hover flex w-full cursor-pointer items-center gap-4 rounded-xl border-2 px-4 py-4 text-left transition-all duration-150 active:opacity-60"
   [class.border-primary]="selected()"
-  [class.hover:bg-primary-hover]="selected()"
-  [class.hover:bg-muted-hover]="!selected()"
-  [class.hover:border-primary-hover]="selected()"
+  [class.border-transparent]="!selected()"
+  [attr.aria-current]="selected() ? 'true' : null"
 >
   <!-- Icon container -->
   <div
-    class="bg-surface flex h-11 w-11 shrink-0 items-center justify-center rounded-md transition-colors duration-150 group-[.selected]:bg-white/20"
+    class="bg-surface flex h-11 w-11 shrink-0 items-center justify-center rounded-md transition-colors duration-150"
   >
     <ng-content select="[icon]" />
   </div>
@@ -21,18 +17,13 @@
   <div class="flex flex-1 flex-col gap-0.5">
     <p
       class="font-body text-body-md font-semibold transition-colors duration-150"
-      [class.text-primary-fg]="selected()"
+      [class.text-primary]="selected()"
       [class.text-on-surface]="!selected()"
     >
       {{ label() }}
     </p>
     @if (description()) {
-      <p
-        class="font-body text-body-sm transition-colors duration-150"
-        [class.text-primary-fg]="selected()"
-        [class.opacity-80]="selected()"
-        [class.text-muted-fg]="!selected()"
-      >
+      <p class="font-body text-body-sm text-muted-fg transition-colors duration-150">
         {{ description() }}
       </p>
     }
@@ -42,8 +33,7 @@
   @if (badge()) {
     <span
       class="font-body text-label ml-auto shrink-0 font-semibold tabular-nums transition-colors duration-150"
-      [class.text-primary-fg]="selected()"
-      [class.opacity-70]="selected()"
+      [class.text-primary]="selected()"
       [class.text-muted-fg]="!selected()"
     >
       {{ badge() }}
