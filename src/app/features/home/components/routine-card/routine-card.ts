@@ -35,4 +35,8 @@ export class HomeRoutineCard {
     this.routineService.selectRoutine(this.routine().id);
     this.router.navigate(['/routine/session']);
   }
+
+  protected changeRoutine(): void {
+    this.router.navigate(['/routine']);
+  }
 }
