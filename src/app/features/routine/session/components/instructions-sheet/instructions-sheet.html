@@ -2,12 +2,17 @@
   class="fixed inset-0 z-50 transition-opacity duration-300"
   [class.opacity-0]="!open()"
   [class.pointer-events-none]="!open()"
+  [attr.inert]="!open() ? true : null"
 >
   <!-- Backdrop -->
-  <div class="absolute inset-0 bg-black/40" (click)="closed.emit()"></div>
+  <div class="absolute inset-0 bg-black/40" (click)="close()" aria-hidden="true"></div>
 
   <!-- Panel -->
   <div
+    #dialogPanel
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="instructions-title"
     class="bg-card absolute inset-x-0 bottom-0 flex max-h-[85dvh] flex-col rounded-t-xl transition-transform duration-300 ease-out"
     [class.translate-y-full]="!open()"
     [class.translate-y-0]="open()"
@@ -25,7 +30,7 @@
         </div>
 
         <!-- Title + meta -->
-        <p class="font-display text-headline-md text-on-surface mb-0.5">
+        <p id="instructions-title" class="font-display text-headline-md text-on-surface mb-0.5">
           {{ exercise()!.name }}
         </p>
         <p class="font-body text-body-sm text-muted-fg mb-6">
@@ -38,6 +43,7 @@
             <li class="flex gap-4">
               <span
                 class="bg-primary/10 text-primary font-display text-title flex h-7 w-7 shrink-0 items-center justify-center rounded-full"
+                aria-hidden="true"
               >
                 {{ $index + 1 }}
               </span>
@@ -49,7 +55,7 @@
         </ol>
 
         <!-- Close button -->
-        <app-button class="mt-8" label="Entendido" (clicked)="closed.emit()" />
+        <app-button class="mt-8" label="Entendido" (clicked)="close()" />
       </div>
     }
   </div>
