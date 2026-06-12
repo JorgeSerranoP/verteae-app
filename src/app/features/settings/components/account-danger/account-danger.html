@@ -1,0 +1,18 @@
+@if (!isAnonymous()) {
+  <section class="flex flex-col gap-2">
+    <app-settings-danger-row
+      label="Cerrar sesión"
+      triggerLabel="Cerrar sesión"
+      confirmationText="¿Seguro que quieres cerrar sesión? Podrás seguir usando la app, pero dejarás de sincronizar en la nube."
+      confirmLabel="Sí, cerrar sesión"
+      (confirmed)="signOut()"
+    />
+    <app-settings-danger-row
+      label="Eliminar todos los datos"
+      triggerLabel="Eliminar"
+      confirmationText="¿Seguro que quieres eliminar tu perfil, ajustes y todo tu historial? Esta acción no se puede deshacer."
+      confirmLabel="Sí, eliminar todo"
+      (confirmed)="confirmDelete()"
+    />
+  </section>
+}
