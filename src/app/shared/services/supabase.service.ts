@@ -233,4 +233,16 @@ export class SupabaseService {
 
     return { error: error?.message ?? null };
   }
+
+  /** Deletes all cloud user data, signs out, and starts a fresh anonymous session. */
+  async resetAllUserData(): Promise<void> {
+    await Promise.all([
+      this.deleteAllSessions(),
+      this.deletePushSubscriptions(),
+      this.resetProfile(),
+    ]).catch(() => undefined);
+
+    await this.client.auth.signOut().catch(() => undefined);
+    await this.signInAnonymously().catch(() => undefined);
+  }
 }

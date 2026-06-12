@@ -68,4 +68,10 @@ export class UserService {
   resetOnboarding(): void {
     this._onboardingCompleted.set(false);
   }
+
+  resetAll(): void {
+    this._name.set('');
+    this._goal.set(null);
+    this._onboardingCompleted.set(false);
+  }
 }
