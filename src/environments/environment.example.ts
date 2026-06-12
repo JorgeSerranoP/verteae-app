@@ -4,4 +4,6 @@
 export const environment = {
   supabaseUrl: 'https://<your-project-ref>.supabase.co',
   supabaseKey: '<your-publishable-anon-key>',
+  /** URL pública sin barra final (canonical, Open Graph, sitemap). */
+  siteUrl: 'https://tu-dominio.com',
 };

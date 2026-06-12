@@ -1,7 +1,10 @@
 {
   "name": "Align — Postura y Movilidad",
   "short_name": "Align",
-  "description": "Tu app de bienestar postural y movilidad",
+  "description": "Rutinas diarias de movilidad y corrección postural en pocos minutos.",
+  "lang": "es-ES",
+  "dir": "ltr",
+  "categories": ["health", "lifestyle", "fitness"],
   "theme_color": "#6f8b73",
   "background_color": "#f8f5ee",
   "display": "standalone",

@@ -15,7 +15,15 @@
       "installMode": "lazy",
       "updateMode": "prefetch",
       "resources": {
-        "files": ["/*.png", "/*.svg", "/*.ico", "/site.webmanifest", "/fonts/*.ttf"]
+        "files": [
+          "/*.png",
+          "/*.svg",
+          "/*.ico",
+          "/site.webmanifest",
+          "/robots.txt",
+          "/sitemap.xml",
+          "/fonts/*.ttf"
+        ]
       }
     }
   ],

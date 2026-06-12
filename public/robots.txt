@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Rutas privadas de la app (también llevan noindex vía meta robots)
+Disallow: /routine/session
+Disallow: /settings/account
+
+# Sitemap: genera public/sitemap.xml con `SITE_URL=https://tu-dominio.com npm run generate:sitemap`
+# y descomenta la línea siguiente en producción:
+# Sitemap: https://tu-dominio.com/sitemap.xml

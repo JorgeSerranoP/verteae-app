@@ -4,6 +4,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs';
 import { SwUpdate } from '@angular/service-worker';
 import { NavBar } from './shared/components/nav-bar/nav-bar';
+import { SeoService } from './shared/services/seo.service';
 import { SettingsService } from './shared/services/settings.service';
 import { ThemeService } from './shared/services/theme.service';
 
@@ -32,6 +33,7 @@ export class App {
   );
 
   constructor() {
+    inject(SeoService);
     inject(ThemeService);
 
     this.swUpdate?.versionUpdates
