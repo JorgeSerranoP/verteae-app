@@ -7,7 +7,6 @@ import { SettingsAppearance } from './components/appearance/appearance';
 import { SettingsHelp } from './components/help/help';
 import { SettingsAbout } from './components/about/about';
 import { SettingsLegal } from './components/legal/legal';
-import { SettingsData } from './components/data/data';
 
 @Component({
   selector: 'app-settings',
@@ -20,7 +19,6 @@ import { SettingsData } from './components/data/data';
     SettingsHelp,
     SettingsAbout,
     SettingsLegal,
-    SettingsData,
   ],
   templateUrl: './settings.html',
 })
