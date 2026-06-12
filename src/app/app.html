@@ -1,5 +1,5 @@
 <div class="bg-neutral flex min-h-svh flex-col">
-  <main class="flex-1 overflow-y-auto" [class.pb-12]="showNav()">
+  <main id="main-content" class="flex-1 overflow-y-auto" [class.pb-12]="showNav()">
     <router-outlet />
   </main>
   @if (showNav()) {

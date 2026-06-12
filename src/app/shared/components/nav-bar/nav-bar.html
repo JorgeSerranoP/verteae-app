@@ -1,4 +1,5 @@
 <nav
+  aria-label="Navegación principal"
   class="bg-card border-border fixed right-0 bottom-0 left-0 z-50 border-t"
   style="view-transition-name: nav-bar"
 >
@@ -7,7 +8,10 @@
     <a
       routerLink="/home"
       routerLinkActive="nav-active"
+      #homeRla="routerLinkActive"
       [routerLinkActiveOptions]="{ exact: true }"
+      aria-label="Inicio"
+      [attr.aria-current]="homeRla.isActive ? 'page' : null"
       class="group px-1 py-1 transition-transform duration-100 ease-out active:scale-90"
     >
       <div
@@ -21,6 +25,7 @@
           fill="none"
           stroke="currentColor"
           stroke-width="1.5"
+          aria-hidden="true"
           class="relative h-6 w-6"
           viewBox="0 0 24 24"
         >
@@ -37,6 +42,9 @@
     <a
       routerLink="/routine"
       routerLinkActive="nav-active"
+      #routineRla="routerLinkActive"
+      aria-label="Rutina"
+      [attr.aria-current]="routineRla.isActive ? 'page' : null"
       class="group px-1 py-1 transition-transform duration-100 ease-out active:scale-90"
     >
       <div
@@ -50,6 +58,7 @@
           fill="none"
           stroke="currentColor"
           stroke-width="1.5"
+          aria-hidden="true"
           class="relative h-6 w-6"
           viewBox="0 0 24 24"
         >
@@ -66,6 +75,9 @@
     <a
       routerLink="/history"
       routerLinkActive="nav-active"
+      #historyRla="routerLinkActive"
+      aria-label="Progreso"
+      [attr.aria-current]="historyRla.isActive ? 'page' : null"
       class="group px-1 py-1 transition-transform duration-100 ease-out active:scale-90"
     >
       <div
@@ -79,6 +91,7 @@
           fill="none"
           stroke="currentColor"
           stroke-width="1.5"
+          aria-hidden="true"
           class="relative h-6 w-6"
           viewBox="0 0 24 24"
         >
@@ -95,6 +108,9 @@
     <a
       routerLink="/settings"
       routerLinkActive="nav-active"
+      #settingsRla="routerLinkActive"
+      [attr.aria-label]="showSettingsBadge() ? 'Ajustes, crear cuenta recomendado' : 'Ajustes'"
+      [attr.aria-current]="settingsRla.isActive ? 'page' : null"
       class="group px-1 py-1 transition-transform duration-100 ease-out active:scale-90"
     >
       <div
@@ -102,6 +118,7 @@
       >
         @if (showSettingsBadge()) {
           <span
+            aria-hidden="true"
             class="bg-primary ring-card absolute top-2 right-2 h-2 w-2 rounded-full ring-2"
           ></span>
         }
@@ -113,6 +130,7 @@
           fill="none"
           stroke="currentColor"
           stroke-width="1.5"
+          aria-hidden="true"
           class="relative h-6 w-6"
           viewBox="0 0 24 24"
         >

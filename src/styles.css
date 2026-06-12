@@ -133,3 +133,18 @@
   --color-muted-hover: #383d38;
   --shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 20px rgba(0, 0, 0, 0.16);
 }
+
+/* ── Accessibility: keyboard focus ───────────────────────── */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* Keep focused controls clear of the fixed bottom nav */
+main :focus-visible {
+  scroll-margin-bottom: 5rem;
+}
