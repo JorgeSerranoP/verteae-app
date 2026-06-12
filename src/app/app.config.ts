@@ -55,7 +55,11 @@ export const appConfig: ApplicationConfig = {
 
           const toFull = getFullPath(to);
 
-          if (toFull === 'routine/session' || toFull === 'settings/account') {
+          if (
+            toFull === 'routine/session' ||
+            toFull === 'settings/account' ||
+            toFull === 'settings/feedback'
+          ) {
             transition.types.add('slide-up');
             return;
           }

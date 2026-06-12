@@ -6,6 +6,7 @@ import { SettingsRoutine } from './components/routine/routine';
 import { SettingsAppearance } from './components/appearance/appearance';
 import { SettingsHelp } from './components/help/help';
 import { SettingsAbout } from './components/about/about';
+import { SettingsLegal } from './components/legal/legal';
 import { SettingsData } from './components/data/data';
 
 @Component({
@@ -18,6 +19,7 @@ import { SettingsData } from './components/data/data';
     SettingsAppearance,
     SettingsHelp,
     SettingsAbout,
+    SettingsLegal,
     SettingsData,
   ],
   templateUrl: './settings.html',

@@ -59,4 +59,9 @@ export const SEO_ROUTE_CONFIG: Record<string, RouteSeoConfig> = {
     description: 'Gestiona tu cuenta y sincroniza tu progreso en la nube.',
     robots: 'noindex, nofollow',
   },
+  'settings/feedback': {
+    title: 'Sugerencias | Align',
+    description: 'Envía ideas y comentarios para mejorar Align.',
+    robots: 'noindex, nofollow',
+  },
 };

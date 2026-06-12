@@ -194,6 +194,20 @@ export class SupabaseService {
     return { error: error?.message ?? null };
   }
 
+  // ─── Suggestions ─────────────────────────────────────────────────────────────
+
+  async submitSuggestion(message: string): Promise<{ error: string | null }> {
+    const userId = (await this.getSession())?.user.id;
+    if (!userId) return { error: 'No active session' };
+
+    const { error } = await this.client.from('suggestions').insert({
+      user_id: userId,
+      message,
+    });
+
+    return { error: error?.message ?? null };
+  }
+
   // ─── Push subscriptions ───────────────────────────────────────────────────────
 
   async savePushSubscription(data: PushSubscriptionData): Promise<{ error: string | null }> {

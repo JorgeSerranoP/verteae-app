@@ -8,7 +8,7 @@ import { Router } from '@angular/router';
 export class SettingsHelp {
   private readonly router = inject(Router);
 
-  protected replayOnboarding(): void {
-    this.router.navigate(['/onboarding']);
+  protected goToFeedback(): void {
+    this.router.navigate(['/settings/feedback']);
   }
 }

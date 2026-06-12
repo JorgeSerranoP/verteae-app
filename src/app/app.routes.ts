@@ -49,6 +49,11 @@ export const routes: Routes = [
     canActivate: [requiresOnboarding],
     loadComponent: () => import('./features/settings/account/account').then((m) => m.Account),
   },
+  {
+    path: 'settings/feedback',
+    canActivate: [requiresOnboarding],
+    loadComponent: () => import('./features/settings/feedback/feedback').then((m) => m.Feedback),
+  },
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: '**', redirectTo: 'home' },
 ];

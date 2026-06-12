@@ -1,0 +1,94 @@
+<div class="mx-auto flex max-w-sm flex-col gap-6 px-5 pt-12 pb-12">
+  <!-- Header -->
+  <div class="flex items-start gap-3">
+    <button
+      type="button"
+      (click)="goToSettings()"
+      class="text-muted-fg hover:text-on-surface active:text-on-surface -ml-1 cursor-pointer rounded-full p-1 transition-colors duration-150"
+      aria-label="Volver a ajustes"
+    >
+      <!-- Heroicons: chevron-left (outline 24px) -->
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        class="h-6 w-6"
+        viewBox="0 0 24 24"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+      </svg>
+    </button>
+    <div class="flex flex-col gap-0.5">
+      <p class="font-display text-headline-md text-on-surface tracking-display">Sugerencias</p>
+      <p class="font-body text-body-sm text-muted-fg">Ayúdanos a mejorar Align</p>
+    </div>
+  </div>
+
+  @if (step() === 'success') {
+    <div class="flex flex-col items-center gap-6 pt-8 text-center">
+      <div class="bg-primary/10 flex h-20 w-20 items-center justify-center rounded-full">
+        <!-- Heroicons: paper-airplane (outline 24px) -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          class="text-primary h-10 w-10"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5"
+          />
+        </svg>
+      </div>
+      <div class="flex flex-col gap-2">
+        <p class="font-display text-headline-md text-on-surface tracking-display">
+          ¡Gracias por tu sugerencia!
+        </p>
+        <p class="font-body text-body-md text-muted-fg">
+          La hemos recibido correctamente. Tu opinión nos ayuda a seguir mejorando la app.
+        </p>
+      </div>
+      <app-button class="block w-full" label="Volver a ajustes" (clicked)="goToSettings()" />
+    </div>
+  } @else {
+    <p class="font-body text-body-md text-muted-fg">
+      Cuéntanos qué te gustaría ver, qué no funciona bien o qué echas en falta. Leemos todas las
+      sugerencias.
+    </p>
+
+    <div class="flex flex-col gap-4">
+      <div class="bg-card rounded-md px-5 py-4">
+        <label for="feedback-message" class="font-body text-label text-muted-fg mb-2 block">
+          Tu sugerencia
+        </label>
+        <textarea
+          id="feedback-message"
+          rows="6"
+          maxlength="2000"
+          placeholder="Por ejemplo: me gustaría más variedad en las rutinas de la tarde…"
+          [value]="message()"
+          (input)="onMessageInput($event)"
+          class="font-body text-body-md text-on-surface placeholder:text-muted-fg border-border focus:border-primary field-sizing-content w-full resize-none rounded-sm border bg-transparent p-3 transition-colors focus:outline-none"
+        ></textarea>
+        <p class="font-body text-body-sm text-muted-fg mt-2 text-right">
+          {{ message().trim().length }}/2000
+        </p>
+      </div>
+
+      @if (errorMsg()) {
+        <p class="font-body text-body-sm text-error px-1">{{ errorMsg() }}</p>
+      }
+
+      <app-button
+        class="block w-full"
+        label="Enviar sugerencia"
+        [disabled]="!canSubmit()"
+        (clicked)="submit()"
+      />
+    </div>
+  }
+</div>
