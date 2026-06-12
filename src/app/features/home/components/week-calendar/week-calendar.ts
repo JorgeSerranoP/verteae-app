@@ -1,7 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { CalendarDay, WEEK_LABELS } from '../../../../shared/models/progress.model';
 import { ProgressService } from '../../../../shared/services/progress.service';
-import { getMondayOf } from '../../../../shared/utils/calendar.utils';
+import {
+  getCalendarDayAriaLabel,
+  getMondayOf,
+  getWeekdayName,
+} from '../../../../shared/utils/calendar.utils';
 
 @Component({
   selector: 'app-home-week-calendar',
@@ -16,7 +20,13 @@ export class HomeWeekCalendar {
     return WEEK_LABELS.map((label, i) => {
       const day = new Date(monday);
       day.setDate(monday.getDate() + i);
-      return { label, dateNum: day.getDate(), state: this.progress.getDayState(day) };
+      const state = this.progress.getDayState(day);
+      return {
+        label,
+        dateNum: day.getDate(),
+        state,
+        ariaLabel: getCalendarDayAriaLabel(getWeekdayName(i), day.getDate(), state),
+      };
     });
   });
 }

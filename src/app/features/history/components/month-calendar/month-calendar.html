@@ -1,15 +1,16 @@
-<!-- TODO: connect day states to history service for real completion data -->
-<section class="flex flex-col gap-4 rounded-xl py-5">
+<section class="flex flex-col gap-4 rounded-xl py-5" aria-labelledby="month-calendar-title">
   <div class="flex items-center justify-between pb-2">
     <button
+      type="button"
       (click)="goToPrevMonth()"
-      class="text-muted-fg hover:text-on-surface flex h-5 w-5 cursor-pointer items-center justify-center rounded-full transition-colors"
+      class="text-muted-fg hover:text-on-surface flex h-6 w-6 cursor-pointer items-center justify-center rounded-full transition-colors"
       aria-label="Mes anterior"
     >
       <!-- heroicons/mini: chevron-left -->
       <svg
         xmlns="http://www.w3.org/2000/svg"
         fill="currentColor"
+        aria-hidden="true"
         class="h-5 w-5"
         viewBox="0 0 20 20"
       >
@@ -20,16 +21,20 @@
         />
       </svg>
     </button>
-    <p class="font-display text-title text-on-surface capitalize">{{ monthLabel() }}</p>
+    <p id="month-calendar-title" class="font-display text-title text-on-surface capitalize">
+      {{ monthLabel() }}
+    </p>
     <button
+      type="button"
       (click)="goToNextMonth()"
-      class="text-muted-fg hover:text-on-surface flex h-5 w-5 cursor-pointer items-center justify-center rounded-full transition-colors"
+      class="text-muted-fg hover:text-on-surface flex h-6 w-6 cursor-pointer items-center justify-center rounded-full transition-colors"
       aria-label="Mes siguiente"
     >
       <!-- heroicons/mini: chevron-right -->
       <svg
         xmlns="http://www.w3.org/2000/svg"
         fill="currentColor"
+        aria-hidden="true"
         class="h-5 w-5"
         viewBox="0 0 20 20"
       >
@@ -43,7 +48,7 @@
   </div>
 
   <!-- Day-of-week header -->
-  <div class="grid grid-cols-7 gap-1">
+  <div class="grid grid-cols-7 gap-1" aria-hidden="true">
     @for (label of weekLabels; track label) {
       <div class="flex justify-center">
         <span class="font-body text-label-caps tracking-caps text-muted-fg font-semibold uppercase">
@@ -51,39 +56,63 @@
         </span>
       </div>
     }
+  </div>
 
-    <!-- Day cells -->
+  <!-- Day cells -->
+  <div class="grid grid-cols-7 gap-1" role="grid" [attr.aria-label]="monthLabel()">
     @for (day of monthDays(); track $index) {
-      <div class="flex justify-center">
+      <div class="flex justify-center" role="gridcell">
         @if (day.state === 'empty') {
-          <div class="h-9 w-9"></div>
+          <div class="h-9 w-9" aria-hidden="true"></div>
         } @else if (day.state === 'complete') {
-          <div class="bg-primary flex h-9 w-9 items-center justify-center rounded-full">
-            <span class="font-body text-label text-primary-fg font-semibold">{{
+          <div
+            role="img"
+            [attr.aria-label]="day.ariaLabel"
+            class="bg-primary flex h-9 w-9 items-center justify-center rounded-full"
+          >
+            <span class="font-body text-label text-primary-fg font-semibold" aria-hidden="true">{{
               day.dateNum
             }}</span>
           </div>
         } @else if (day.state === 'today-complete') {
           <div
+            role="img"
+            [attr.aria-label]="day.ariaLabel"
             class="bg-primary ring-primary ring-offset-neutral flex h-9 w-9 items-center justify-center rounded-full ring-1 ring-offset-2"
           >
-            <span class="font-body text-label text-primary-fg font-semibold">{{
+            <span class="font-body text-label text-primary-fg font-semibold" aria-hidden="true">{{
               day.dateNum
             }}</span>
           </div>
         } @else if (day.state === 'today') {
           <div
+            role="img"
+            [attr.aria-label]="day.ariaLabel"
             class="border-primary flex h-9 w-9 items-center justify-center rounded-full border-2"
           >
-            <span class="font-body text-label text-primary font-semibold">{{ day.dateNum }}</span>
+            <span class="font-body text-label text-primary font-semibold" aria-hidden="true">{{
+              day.dateNum
+            }}</span>
           </div>
         } @else if (day.state === 'pending') {
-          <div class="flex h-9 w-9 items-center justify-center">
-            <span class="font-body text-label text-on-surface">{{ day.dateNum }}</span>
+          <div
+            role="img"
+            [attr.aria-label]="day.ariaLabel"
+            class="flex h-9 w-9 items-center justify-center"
+          >
+            <span class="font-body text-label text-on-surface" aria-hidden="true">{{
+              day.dateNum
+            }}</span>
           </div>
         } @else {
-          <div class="flex h-9 w-9 items-center justify-center">
-            <span class="font-body text-label text-muted-fg">{{ day.dateNum }}</span>
+          <div
+            role="img"
+            [attr.aria-label]="day.ariaLabel"
+            class="flex h-9 w-9 items-center justify-center"
+          >
+            <span class="font-body text-label text-muted-fg" aria-hidden="true">{{
+              day.dateNum
+            }}</span>
           </div>
         }
       </div>
@@ -91,17 +120,20 @@
   </div>
 
   <!-- Legend -->
-  <div class="border-border flex flex-wrap justify-between gap-x-5 gap-y-2 border-t pt-4">
+  <div
+    class="border-border flex flex-wrap justify-between gap-x-5 gap-y-2 border-t pt-4"
+    aria-label="Leyenda del calendario"
+  >
     <div class="flex items-center gap-2">
-      <div class="border-primary h-2.5 w-2.5 rounded-full border"></div>
+      <div class="border-primary h-2.5 w-2.5 rounded-full border" aria-hidden="true"></div>
       <span class="font-body text-label-caps tracking-caps text-muted-fg">Hoy</span>
     </div>
     <div class="flex items-center gap-2">
-      <div class="bg-primary h-2.5 w-2.5 rounded-full"></div>
+      <div class="bg-primary h-2.5 w-2.5 rounded-full" aria-hidden="true"></div>
       <span class="font-body text-label-caps tracking-caps text-muted-fg">Completado</span>
     </div>
     <div class="flex items-center gap-2">
-      <div class="bg-on-surface h-2.5 w-2.5 rounded-full opacity-20"></div>
+      <div class="bg-on-surface h-2.5 w-2.5 rounded-full opacity-20" aria-hidden="true"></div>
       <span class="font-body text-label-caps tracking-caps text-muted-fg">Pendiente</span>
     </div>
   </div>

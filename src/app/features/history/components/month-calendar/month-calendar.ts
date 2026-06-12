@@ -1,7 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { CalendarDay, WEEK_LABELS } from '../../../../shared/models/progress.model';
 import { ProgressService } from '../../../../shared/services/progress.service';
-import { getDaysInMonth } from '../../../../shared/utils/calendar.utils';
+import {
+  getCalendarDayAriaLabel,
+  getDaysInMonth,
+  getWeekdayNameForDate,
+} from '../../../../shared/utils/calendar.utils';
 
 @Component({
   selector: 'app-history-month-calendar',
@@ -45,7 +49,12 @@ export class HistoryMonthCalendar {
 
     for (let d = 1; d <= getDaysInMonth(today); d++) {
       const day = new Date(year, month, d);
-      days.push({ dateNum: d, state: this.progress.getDayState(day) });
+      const state = this.progress.getDayState(day);
+      days.push({
+        dateNum: d,
+        state,
+        ariaLabel: getCalendarDayAriaLabel(getWeekdayNameForDate(day), d, state),
+      });
     }
 
     return days;
