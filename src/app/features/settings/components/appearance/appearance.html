@@ -5,14 +5,23 @@
   <div class="bg-card rounded-md px-5">
     <!-- Modo oscuro -->
     <div class="flex items-center justify-between py-4">
-      <p class="font-body text-body-md text-on-surface">Modo oscuro</p>
-      <app-toggle [checked]="settings.darkMode()" (toggled)="applyDarkMode($event)" />
+      <span id="settings-dark-mode-label" class="font-body text-body-md text-on-surface"
+        >Modo oscuro</span
+      >
+      <app-toggle
+        labelledBy="settings-dark-mode-label"
+        [checked]="settings.darkMode()"
+        (toggled)="applyDarkMode($event)"
+      />
     </div>
 
     <!-- Reducir animaciones -->
     <div class="border-border flex items-center justify-between border-t py-4">
-      <p class="font-body text-body-md text-on-surface">Reducir animaciones</p>
+      <span id="settings-reduce-animations-label" class="font-body text-body-md text-on-surface"
+        >Reducir animaciones</span
+      >
       <app-toggle
+        labelledBy="settings-reduce-animations-label"
         [checked]="settings.reduceAnimations()"
         (toggled)="settings.setReduceAnimations($event)"
       />

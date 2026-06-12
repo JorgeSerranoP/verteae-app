@@ -7,6 +7,7 @@ import { Component, input, output } from '@angular/core';
 export class Toggle {
   readonly checked = input.required<boolean>();
   readonly disabled = input<boolean>(false);
+  readonly labelledBy = input<string>();
 
   readonly toggled = output<boolean>();
 

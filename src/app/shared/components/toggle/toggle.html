@@ -3,6 +3,7 @@
   role="switch"
   [attr.aria-checked]="checked()"
   [attr.aria-disabled]="disabled() || null"
+  [attr.aria-labelledby]="labelledBy() || null"
   (click)="handleClick()"
   class="focus-visible:ring-ring relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full transition-all duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:opacity-60"
   [class.bg-primary]="checked()"
