@@ -39,6 +39,10 @@
       Hora del recordatorio
     </p>
 
+    @if (isOpen()) {
+      <p class="sr-only" aria-live="polite" aria-atomic="true">{{ liveTimeLabel() }}</p>
+    }
+
     <!-- Stepper controls -->
     <div class="flex items-center justify-center gap-8">
       <!-- Hours -->

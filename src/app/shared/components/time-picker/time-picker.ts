@@ -34,6 +34,9 @@ export class TimePicker {
   protected readonly triggerLabel = computed(
     () => `Hora del recordatorio, ${this.pad(this.hours())}:${this.pad(this.minutes())}`,
   );
+  protected readonly liveTimeLabel = computed(
+    () => `Hora seleccionada: ${this.pad(this.hours())}:${this.pad(this.minutes())}`,
+  );
 
   constructor() {
     effect((onCleanup) => {

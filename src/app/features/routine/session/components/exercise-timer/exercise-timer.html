@@ -1,7 +1,14 @@
 @if (type() === 'duration') {
-  <div class="relative flex items-center justify-center py-2">
+  <div
+    class="relative flex items-center justify-center py-2"
+    role="timer"
+    [attr.aria-valuenow]="remaining()"
+    aria-valuemin="0"
+    [attr.aria-valuemax]="total()"
+    aria-label="Temporizador del ejercicio"
+  >
     <!-- SVG ring -->
-    <svg viewBox="0 0 100 100" class="h-36 w-36 -rotate-90">
+    <svg viewBox="0 0 100 100" class="h-36 w-36 -rotate-90" aria-hidden="true">
       <!-- Track -->
       <circle cx="50" cy="50" r="38" fill="none" class="stroke-muted" stroke-width="6" />
       <!-- Progress -->
@@ -20,16 +27,26 @@
     </svg>
 
     <!-- Center text -->
-    <div class="absolute flex flex-col items-center">
+    <div class="absolute flex flex-col items-center" aria-hidden="true">
       <span class="font-display text-display text-on-surface leading-none">
         {{ remaining() }}
       </span>
       <span class="font-body text-body-sm text-muted-fg">seg</span>
     </div>
+
+    <p class="sr-only" aria-live="polite" aria-atomic="true">{{ timerAnnouncement() }}</p>
   </div>
 } @else {
-  <div class="flex flex-col items-center gap-1 py-6">
-    <span class="font-display text-display text-on-surface leading-none">{{ remaining() }}</span>
-    <span class="font-body text-body-md text-muted-fg tracking-label">repeticiones</span>
+  <div
+    class="flex flex-col items-center gap-1 py-6"
+    role="group"
+    [attr.aria-label]="repsLabel()"
+  >
+    <span class="font-display text-display text-on-surface leading-none" aria-hidden="true">{{
+      remaining()
+    }}</span>
+    <span class="font-body text-body-md text-muted-fg tracking-label" aria-hidden="true"
+      >repeticiones</span
+    >
   </div>
 }

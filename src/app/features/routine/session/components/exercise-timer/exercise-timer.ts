@@ -17,6 +17,12 @@ export class ExerciseTimer {
   protected readonly progress = computed(() => this.remaining() / this.total());
   protected readonly circumference = 2 * Math.PI * 38;
   protected readonly dashOffset = computed(() => this.circumference * (1 - this.progress()));
+  protected readonly timerAnnouncement = computed(() => {
+    if (this.type() !== 'duration') return '';
+    const remaining = this.remaining();
+    return remaining === 0 ? 'Tiempo completado' : `Quedan ${remaining} segundos`;
+  });
+  protected readonly repsLabel = computed(() => `${this.remaining()} repeticiones`);
 
   constructor() {
     // Initialize values when inputs are resolved
