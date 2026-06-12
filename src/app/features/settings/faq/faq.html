@@ -1,0 +1,59 @@
+<div class="mx-auto flex max-w-sm flex-col gap-6 px-5 pt-12 pb-12">
+  <!-- Header -->
+  <div class="flex items-start gap-3">
+    <button
+      type="button"
+      (click)="goToSettings()"
+      class="text-muted-fg hover:text-on-surface active:text-on-surface -ml-1 cursor-pointer rounded-full p-1 transition-colors duration-150"
+      aria-label="Volver a ajustes"
+    >
+      <!-- Heroicons: chevron-left (outline 24px) -->
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        class="h-6 w-6"
+        viewBox="0 0 24 24"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+      </svg>
+    </button>
+    <div class="flex flex-col gap-0.5">
+      <p class="font-display text-headline-md text-on-surface tracking-display">
+        Preguntas frecuentes
+      </p>
+      <p class="font-body text-body-sm text-muted-fg">Respuestas rápidas sobre Align</p>
+    </div>
+  </div>
+
+  <div class="bg-card rounded-md px-5">
+    @for (item of items; track item.question; let i = $index) {
+      <div [class.border-border]="i > 0" [class.border-t]="i > 0">
+        <button
+          type="button"
+          (click)="toggle(i)"
+          [attr.aria-expanded]="isOpen(i)"
+          class="flex w-full cursor-pointer items-start justify-between gap-3 py-4 text-left"
+        >
+          <p class="font-body text-body-md text-on-surface">{{ item.question }}</p>
+          <!-- Heroicons: chevron-down (outline 24px) -->
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            class="text-muted-fg mt-0.5 h-5 w-5 shrink-0 transition-transform duration-200"
+            [class.rotate-180]="isOpen(i)"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+          </svg>
+        </button>
+        @if (isOpen(i)) {
+          <p class="font-body text-body-md text-muted-fg pb-4">{{ item.answer }}</p>
+        }
+      </div>
+    }
+  </div>
+</div>

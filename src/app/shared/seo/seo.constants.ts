@@ -64,4 +64,14 @@ export const SEO_ROUTE_CONFIG: Record<string, RouteSeoConfig> = {
     description: 'Envía ideas y comentarios para mejorar Align.',
     robots: 'noindex, nofollow',
   },
+  'settings/contact': {
+    title: 'Contacto | Align',
+    description: 'Contacta con el equipo de Align para ayuda o sugerencias.',
+    robots: 'noindex, nofollow',
+  },
+  'settings/faq': {
+    title: 'Preguntas frecuentes | Align',
+    description: 'Respuestas sobre cuenta, recordatorios, progreso y uso sin conexión en Align.',
+    robots: 'noindex, nofollow',
+  },
 };

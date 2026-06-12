@@ -1,0 +1,40 @@
+<div class="mx-auto flex max-w-sm flex-col gap-6 px-5 pt-12 pb-12">
+  <!-- Header -->
+  <div class="flex items-start gap-3">
+    <button
+      type="button"
+      (click)="goToSettings()"
+      class="text-muted-fg hover:text-on-surface active:text-on-surface -ml-1 cursor-pointer rounded-full p-1 transition-colors duration-150"
+      aria-label="Volver a ajustes"
+    >
+      <!-- Heroicons: chevron-left (outline 24px) -->
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        class="h-6 w-6"
+        viewBox="0 0 24 24"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+      </svg>
+    </button>
+    <div class="flex flex-col gap-0.5">
+      <p class="font-display text-headline-md text-on-surface tracking-display">Contacto</p>
+      <p class="font-body text-body-sm text-muted-fg">Estamos aquí para ayudarte</p>
+    </div>
+  </div>
+
+  <div class="bg-card rounded-md px-5 py-6">
+    <p class="font-body text-body-md text-on-surface mb-6">
+      ¿Necesitas ayuda o quieres compartir una sugerencia?
+    </p>
+    <p class="font-body text-body-md text-muted-fg mb-2">Escríbenos a:</p>
+    <a
+      [href]="'mailto:' + email"
+      class="font-body text-body-md text-primary hover:text-primary-hover font-semibold transition-colors"
+    >
+      {{ email }}
+    </a>
+  </div>
+</div>

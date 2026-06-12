@@ -4,7 +4,11 @@
   </p>
   <div class="bg-card rounded-md px-5">
     <!-- Preguntas frecuentes -->
-    <button type="button" class="flex w-full cursor-pointer items-center justify-between py-4">
+    <button
+      type="button"
+      (click)="goToFaq()"
+      class="flex w-full cursor-pointer items-center justify-between py-4"
+    >
       <p class="font-body text-body-md text-on-surface">Preguntas frecuentes</p>
       <!-- Heroicons: chevron-right (outline 24px) -->
       <svg
@@ -22,6 +26,7 @@
     <!-- Contacto -->
     <button
       type="button"
+      (click)="goToContact()"
       class="border-border flex w-full cursor-pointer items-center justify-between border-t py-4"
     >
       <p class="font-body text-body-md text-on-surface">Contacto</p>

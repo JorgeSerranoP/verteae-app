@@ -8,7 +8,15 @@ import { Router } from '@angular/router';
 export class SettingsHelp {
   private readonly router = inject(Router);
 
+  protected goToFaq(): void {
+    this.router.navigate(['/settings/faq']);
+  }
+
   protected goToFeedback(): void {
     this.router.navigate(['/settings/feedback']);
+  }
+
+  protected goToContact(): void {
+    this.router.navigate(['/settings/contact']);
   }
 }
