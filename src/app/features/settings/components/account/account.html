@@ -1,9 +1,34 @@
-@if (isAnonymous()) {
-  <!-- Estado anónimo: banner de conversión tintado -->
-  <section class="flex flex-col gap-2">
-    <p class="font-body text-label-caps tracking-caps text-muted-fg px-1 font-semibold uppercase">
-      Cuenta
-    </p>
+<section class="flex flex-col gap-2">
+  <p class="font-body text-label-caps tracking-caps text-muted-fg px-1 font-semibold uppercase">
+    Cuenta
+  </p>
+  <div class="bg-card rounded-md px-5">
+    <div class="flex items-center justify-between py-4">
+      <label for="settings-name" class="font-body text-body-md text-on-surface">Nombre</label>
+      <input
+        id="settings-name"
+        type="text"
+        [value]="user.name()"
+        (input)="onNameChange($event)"
+        placeholder="Tu nombre  "
+        class="font-body text-body-md text-on-surface placeholder:text-muted-fg hover:border-border focus:border-primary field-sizing-content max-w-[20ch] min-w-[9ch] cursor-text border-b border-transparent bg-transparent text-right transition-colors focus:outline-none"
+      />
+    </div>
+    @if (!isAnonymous()) {
+      <div class="border-border flex items-center justify-between gap-3 border-t py-4">
+        <p class="font-body text-body-md text-on-surface shrink-0">Correo</p>
+        <p class="font-body text-body-md text-muted-fg min-w-0 truncate text-right">
+          {{ userEmail() ?? '—' }}
+        </p>
+      </div>
+      <div class="border-border flex items-center justify-between gap-3 border-t py-4">
+        <p class="font-body text-body-md text-on-surface shrink-0">Método de acceso</p>
+        <p class="font-body text-body-md text-muted-fg text-right">{{ authMethodLabel() }}</p>
+      </div>
+    }
+  </div>
+
+  @if (isAnonymous()) {
     <div class="bg-card shadow-soft rounded-md p-5">
       <div class="mb-4 flex items-start gap-3">
         <!-- Heroicons: cloud-arrow-up (outline 24px) -->
@@ -35,24 +60,5 @@
       </div>
       <app-button label="Crear cuenta" (clicked)="goToAccount()" />
     </div>
-  </section>
-} @else {
-  <!-- Estado conectado -->
-  <section class="flex flex-col gap-2">
-    <p class="font-body text-label-caps tracking-caps text-muted-fg px-1 font-semibold uppercase">
-      Cuenta
-    </p>
-    <div class="bg-card rounded-md px-5">
-      <div class="flex items-center justify-between gap-3 py-4">
-        <p class="font-body text-body-md text-on-surface shrink-0">Correo</p>
-        <p class="font-body text-body-md text-muted-fg min-w-0 truncate text-right">
-          {{ userEmail() ?? '—' }}
-        </p>
-      </div>
-      <div class="border-border flex items-center justify-between gap-3 border-t py-4">
-        <p class="font-body text-body-md text-on-surface shrink-0">Método de acceso</p>
-        <p class="font-body text-body-md text-muted-fg text-right">{{ authMethodLabel() }}</p>
-      </div>
-    </div>
-  </section>
-}
+  }
+</section>
