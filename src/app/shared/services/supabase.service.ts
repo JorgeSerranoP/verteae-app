@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { createClient, Session, SupabaseClient } from '@supabase/supabase-js';
+import { createClient, Session, SupabaseClient, User } from '@supabase/supabase-js';
 import { environment } from '../../../environments/environment';
 import type { Goal } from './user.service';
 
@@ -14,6 +14,8 @@ export interface SaveSessionData {
   routineId: string;
   durationSeconds: number;
 }
+
+export type AuthProvider = 'google' | 'email';
 
 export interface PushSubscriptionData {
   endpoint: string;
@@ -39,11 +41,19 @@ export class SupabaseService {
   private readonly _userEmail = signal<string | null>(null);
   readonly userEmail = this._userEmail.asReadonly();
 
+  private readonly _authProvider = signal<AuthProvider | null>(null);
+  readonly authProvider = this._authProvider.asReadonly();
+
   constructor() {
     this.client.auth.onAuthStateChange((_event, session) => {
-      this._isAnonymous.set(session?.user?.is_anonymous ?? true);
-      this._userEmail.set(session?.user?.email ?? null);
+      this.syncAuthState(session?.user ?? null);
     });
+  }
+
+  private syncAuthState(user: User | null): void {
+    this._isAnonymous.set(user?.is_anonymous ?? true);
+    this._userEmail.set(user?.email ?? null);
+    this._authProvider.set(resolveAuthProvider(user));
   }
 
   // ─── Auth ────────────────────────────────────────────────────────────────────
@@ -245,4 +255,15 @@ export class SupabaseService {
     await this.client.auth.signOut().catch(() => undefined);
     await this.signInAnonymously().catch(() => undefined);
   }
+}
+
+function resolveAuthProvider(user: User | null): AuthProvider | null {
+  if (!user || user.is_anonymous) return null;
+
+  const linkedIdentity = user.identities?.find((identity) => identity.provider !== 'anonymous');
+  const provider = linkedIdentity?.provider ?? user.app_metadata?.provider;
+
+  if (provider === 'google') return 'google';
+  if (provider === 'email') return 'email';
+  return null;
 }

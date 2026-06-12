@@ -37,34 +37,36 @@
     </div>
   </section>
 } @else {
-  <!-- Estado conectado: card reducida -->
+  <!-- Estado conectado -->
   <section class="flex flex-col gap-2">
     <p class="font-body text-label-caps tracking-caps text-muted-fg px-1 font-semibold uppercase">
       Cuenta
     </p>
-    <div class="bg-card rounded-md p-4">
-      <div class="flex items-center gap-3">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          class="text-primary h-5 w-5 shrink-0"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"
-          />
-        </svg>
-        <div class="flex min-w-0 flex-col gap-0.5">
-          <p class="font-display text-body-md text-on-surface">Sincronizado en la nube</p>
-          <p class="font-body text-body-sm text-muted-fg truncate">
-            {{ userEmail() ?? 'Cuenta vinculada' }}
-          </p>
-        </div>
+    <div class="bg-card rounded-md px-5">
+      <div class="flex items-center justify-between gap-3 py-4">
+        <p class="font-body text-body-md text-on-surface shrink-0">Correo</p>
+        <p class="font-body text-body-md text-muted-fg min-w-0 truncate text-right">
+          {{ userEmail() ?? '—' }}
+        </p>
+      </div>
+      <div class="border-border flex items-center justify-between gap-3 border-t py-4">
+        <p class="font-body text-body-md text-on-surface shrink-0">Método de acceso</p>
+        <p class="font-body text-body-md text-muted-fg text-right">{{ authMethodLabel() }}</p>
       </div>
     </div>
+    <app-settings-danger-row
+      label="Cerrar sesión"
+      triggerLabel="Cerrar sesión"
+      confirmationText="¿Seguro que quieres cerrar sesión? Podrás seguir usando la app, pero dejarás de sincronizar en la nube."
+      confirmLabel="Sí, cerrar sesión"
+      (confirmed)="signOut()"
+    />
+    <app-settings-danger-row
+      label="Eliminar todos los datos"
+      triggerLabel="Eliminar"
+      confirmationText="¿Seguro que quieres eliminar tu perfil, ajustes y todo tu historial? Esta acción no se puede deshacer."
+      confirmLabel="Sí, eliminar todo"
+      (confirmed)="confirmDelete()"
+    />
   </section>
 }
