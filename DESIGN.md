@@ -19,9 +19,9 @@ colors:
   border: '#DEDDD0'
   ring: '#7B987F'
   error: '#C75A45'
-  error-hover: '#A54035'
-  primary-hover: '#4A6150'
-  muted-hover: '#CCC9BA'
+  error-hover: '#B8523F'
+  primary-hover: '#637F67'
+  muted-hover: '#E2E0D4'
 
 typography:
   display:
@@ -104,7 +104,7 @@ components:
     padding: 16px
     typography: '{typography.label}'
   button-primary-hover:
-    backgroundColor: '#4A6150'
+    backgroundColor: '#637F67'
   button-secondary:
     backgroundColor: '{colors.secondary}'
     textColor: '{colors.secondary-foreground}'
@@ -176,9 +176,9 @@ colors-dark:
   border: '#3A3F39'
   ring: '#7FA383'
   error: '#E07060'
-  error-hover: '#E8806F'
-  primary-hover: '#97BA9B'
-  muted-hover: '#3D4540'
+  error-hover: '#C05544'
+  primary-hover: '#739777'
+  muted-hover: '#383D38'
   shadow-soft: '0 4px 24px rgba(0,0,0,0.35)'
 
 icons:
@@ -227,7 +227,7 @@ competes with the content or with the user's attention.
 - **On-surface — Deep Sage Ink (#383E36):** primary text. Never pure black.
 - **Muted Foreground (#6E7A6B):** captions, metadata, inactive nav.
 - **Error (#C75A45):** reserved exclusively for destructive confirmation.
-- **Hover states:** `primary-hover (#4A6150)`, `muted-hover (#CCC9BA)`, `error-hover (#A54035)` — used only on interactive elements, never as base fills.
+- **Hover states:** subtle tonal shifts from the base token (~4–8% luminance), never dramatic jumps. Light: `primary-hover (#637F67)`, `muted-hover (#E2E0D4)`, `error-hover (#B8523F)`. Used only on interactive elements, never as base fills.
 
 A dark mode mirror exists — see [Dark Mode](#dark-mode) below.
 
@@ -332,6 +332,7 @@ never glows against dark backgrounds.
 - Neutral canvas: `#1A1F1A` — surface: `#222720` — card: `#2A2F29`
 - Primary (active/CTA): `#7FA383` (lighter, desaturated)
 - On-surface text: `#E8E4D8` — muted text: `#8A9887`
+- Hover states darken slightly from base (never lighten): `primary-hover (#739777)`, `muted-hover (#383D38)`, `error-hover (#C05544)`
 - Shadow deepens: `0 4px 24px rgba(0,0,0,0.35)`
 
 Implementation rules:

@@ -66,9 +66,9 @@
   --color-border: #deddd0;
   --color-ring: #7b987f;
   --color-error: #c75a45;
-  --color-error-hover: #a54035;
-  --color-primary-hover: #4a6150;
-  --color-muted-hover: #ccc9ba;
+  --color-error-hover: #b8523f;
+  --color-primary-hover: #637f67;
+  --color-muted-hover: #e2e0d4;
 
   /* ── Fonts ───────────────────────────────────────────── */
   --font-display: 'Outfit', sans-serif;
@@ -128,8 +128,8 @@
   --color-border: #3a3f39;
   --color-ring: #7fa383;
   --color-error: #e07060;
-  --color-error-hover: #e8806f;
-  --color-primary-hover: #97ba9b;
-  --color-muted-hover: #3d4540;
+  --color-error-hover: #c05544;
+  --color-primary-hover: #739777;
+  --color-muted-hover: #383d38;
   --shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 20px rgba(0, 0, 0, 0.16);
 }
