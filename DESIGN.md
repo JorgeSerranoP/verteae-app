@@ -4,7 +4,7 @@ name: Align — Mobility & Posture
 description: A calm, minimalist mobile-first design system for a daily mobility, stretching and posture app. Sage & Cream palette, soft modern typography, generous whitespace, low-friction interactions.
 
 colors:
-  primary: '#6F8B73'
+  primary: '#5B775F'
   primary-foreground: '#F8F5EE'
   secondary: '#D4DCCB'
   secondary-foreground: '#3F4A41'
@@ -15,12 +15,12 @@ colors:
   card: '#FCFAF3'
   on-surface: '#383E36'
   muted: '#E9E7DC'
-  muted-foreground: '#6E7A6B'
+  muted-foreground: '#5F6B5D'
   border: '#DEDDD0'
-  ring: '#7B987F'
-  error: '#C75A45'
-  error-hover: '#B8523F'
-  primary-hover: '#637F67'
+  ring: '#5B775F'
+  error: '#B8523F'
+  error-hover: '#AD4E3C'
+  primary-hover: '#577156'
   muted-hover: '#E2E0D4'
 
 typography:
@@ -104,7 +104,7 @@ components:
     padding: 16px
     typography: '{typography.label}'
   button-primary-hover:
-    backgroundColor: '#637F67'
+    backgroundColor: '#577156'
   button-secondary:
     backgroundColor: '{colors.secondary}'
     textColor: '{colors.secondary-foreground}'
@@ -162,7 +162,7 @@ components:
 
 colors-dark:
   primary: '#7FA383'
-  primary-fg: '#F8F5EE'
+  primary-fg: '#222720'
   secondary: '#2E3830'
   secondary-fg: '#C4D4C0'
   tertiary: '#3D4F3E'
@@ -172,10 +172,10 @@ colors-dark:
   card: '#2A2F29'
   on-surface: '#E8E4D8'
   muted: '#2F342E'
-  muted-fg: '#8A9887'
+  muted-fg: '#909E8D'
   border: '#3A3F39'
   ring: '#7FA383'
-  error: '#E07060'
+  error: '#E47868'
   error-hover: '#C05544'
   primary-hover: '#739777'
   muted-hover: '#383D38'
@@ -218,16 +218,16 @@ The palette is a **Sage & Cream** system rooted in warm off-white surfaces and
 a single muted sage accent. It is intentionally low-saturation so the UI never
 competes with the content or with the user's attention.
 
-- **Primary — Sage (#6F8B73):** the only color used for active CTAs and completed
+- **Primary — Sage (#5B775F):** the only color used for active CTAs and completed
   states. Used sparingly.
 - **Secondary — Soft Sage (#D4DCCB):** chips, secondary buttons, gentle fills.
 - **Tertiary — Mid Sage (#B5C4AC):** "partial" progress, subtle accents.
 - **Neutral / Background — Cream (#F8F5EE):** the base canvas.
 - **Surface (#F2EEE2) & Card (#FCFAF3):** tonal layers used instead of shadow.
 - **On-surface — Deep Sage Ink (#383E36):** primary text. Never pure black.
-- **Muted Foreground (#6E7A6B):** captions, metadata, inactive nav.
-- **Error (#C75A45):** reserved exclusively for destructive confirmation.
-- **Hover states:** subtle tonal shifts from the base token (~4–8% luminance), never dramatic jumps. Light: `primary-hover (#637F67)`, `muted-hover (#E2E0D4)`, `error-hover (#B8523F)`. Used only on interactive elements, never as base fills.
+- **Muted Foreground (#5F6B5D):** captions, metadata, inactive nav. Meets WCAG AA (4.5:1) on all surface tokens.
+- **Error (#B8523F):** reserved exclusively for destructive confirmation.
+- **Hover states:** subtle tonal shifts from the base token (~4–8% luminance), never dramatic jumps. Light: `primary-hover (#577156)`, `muted-hover (#E2E0D4)`, `error-hover (#AD4E3C)`. Used only on interactive elements, never as base fills.
 
 A dark mode mirror exists — see [Dark Mode](#dark-mode) below.
 
@@ -331,7 +331,8 @@ never glows against dark backgrounds.
 
 - Neutral canvas: `#1A1F1A` — surface: `#222720` — card: `#2A2F29`
 - Primary (active/CTA): `#7FA383` (lighter, desaturated)
-- On-surface text: `#E8E4D8` — muted text: `#8A9887`
+- Primary foreground: `#222720` (deep ink on sage fills — cream fails contrast in dark mode)
+- On-surface text: `#E8E4D8` — muted text: `#909E8D`
 - Hover states darken slightly from base (never lighten): `primary-hover (#739777)`, `muted-hover (#383D38)`, `error-hover (#C05544)`
 - Shadow deepens: `0 4px 24px rgba(0,0,0,0.35)`
 

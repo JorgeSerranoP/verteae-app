@@ -51,7 +51,7 @@
 
 @theme {
   /* ── Colors ──────────────────────────────────────────── */
-  --color-primary: #6f8b73;
+  --color-primary: #5b775f;
   --color-primary-fg: #f8f5ee;
   --color-secondary: #d4dccb;
   --color-secondary-fg: #3f4a41;
@@ -62,12 +62,12 @@
   --color-card: #fcfaf3;
   --color-on-surface: #383e36;
   --color-muted: #e9e7dc;
-  --color-muted-fg: #6e7a6b;
+  --color-muted-fg: #5f6b5d;
   --color-border: #deddd0;
-  --color-ring: #7b987f;
-  --color-error: #c75a45;
-  --color-error-hover: #b8523f;
-  --color-primary-hover: #637f67;
+  --color-ring: #5b775f;
+  --color-error: #b8523f;
+  --color-error-hover: #ad4e3c;
+  --color-primary-hover: #577156;
   --color-muted-hover: #e2e0d4;
 
   /* ── Fonts ───────────────────────────────────────────── */
@@ -114,7 +114,7 @@
 /* ── Dark mode ───────────────────────────────────────────── */
 .dark {
   --color-primary: #7fa383;
-  --color-primary-fg: #f8f5ee;
+  --color-primary-fg: #222720;
   --color-secondary: #2e3830;
   --color-secondary-fg: #c4d4c0;
   --color-tertiary: #3d4f3e;
@@ -124,10 +124,10 @@
   --color-card: #2a2f29;
   --color-on-surface: #e8e4d8;
   --color-muted: #2f342e;
-  --color-muted-fg: #8a9887;
+  --color-muted-fg: #909e8d;
   --color-border: #3a3f39;
   --color-ring: #7fa383;
-  --color-error: #e07060;
+  --color-error: #e47868;
   --color-error-hover: #c05544;
   --color-primary-hover: #739777;
   --color-muted-hover: #383d38;
