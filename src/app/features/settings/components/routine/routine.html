@@ -12,49 +12,5 @@
       (timeChange)="settings.setReminderTime($event)"
       (dayToggle)="onActiveDayToggle($event)"
     />
-
-    <!-- Duración TODO: usar en rutinas -->
-    <!-- <div class="border-border flex flex-col gap-3 border-t py-4">
-        <p class="font-body text-body-sm text-on-surface">Duración preferida</p>
-        <div class="flex gap-2">
-          @for (min of durations; track min) {
-            <button
-              type="button"
-              (click)="settings.setDuration(min)"
-              class="font-body text-label flex-1 cursor-pointer rounded-md py-2 font-semibold transition-all duration-150 active:opacity-60"
-              [class.bg-primary]="settings.duration() === min"
-              [class.text-primary-fg]="settings.duration() === min"
-              [class.bg-muted]="settings.duration() !== min"
-              [class.text-muted-fg]="settings.duration() !== min"
-              [class.hover:bg-primary-hover]="settings.duration() === min"
-              [class.hover:bg-muted-hover]="settings.duration() !== min"
-            >
-              {{ min }} min
-            </button>
-          }
-        </div>
-      </div> -->
-
-    <!-- Nivel TODO: usar en rutinas -->
-    <!-- <div class="border-border flex flex-col gap-3 border-t py-4">
-        <p class="font-body text-body-sm text-on-surface">Nivel de dificultad</p>
-        <div class="flex gap-2">
-          @for (option of difficultyOptions; track option.value) {
-            <button
-              type="button"
-              (click)="settings.setDifficulty(option.value)"
-              class="font-body text-label flex-1 cursor-pointer rounded-md py-2 font-semibold transition-all duration-150 active:opacity-60"
-              [class.bg-primary]="settings.difficulty() === option.value"
-              [class.text-primary-fg]="settings.difficulty() === option.value"
-              [class.bg-muted]="settings.difficulty() !== option.value"
-              [class.text-muted-fg]="settings.difficulty() !== option.value"
-              [class.hover:bg-primary-hover]="settings.difficulty() === option.value"
-              [class.hover:bg-muted-hover]="settings.difficulty() !== option.value"
-            >
-              {{ option.label }}
-            </button>
-          }
-        </div>
-      </div> -->
   </div>
 </section>
