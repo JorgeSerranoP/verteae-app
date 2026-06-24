@@ -64,6 +64,11 @@ export const routes: Routes = [
     canActivate: [requiresOnboarding],
     loadComponent: () => import('./features/settings/faq/faq').then((m) => m.Faq),
   },
+  {
+    path: 'settings/privacy',
+    canActivate: [requiresOnboarding],
+    loadComponent: () => import('./features/settings/privacy/privacy').then((m) => m.Privacy),
+  },
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: '**', redirectTo: 'home' },
 ];

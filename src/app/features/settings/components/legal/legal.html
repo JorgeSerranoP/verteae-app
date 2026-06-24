@@ -4,7 +4,11 @@
   </p>
   <div class="bg-card rounded-md px-5">
     <!-- Política de privacidad -->
-    <button type="button" class="flex w-full cursor-pointer items-center justify-between py-4">
+    <button
+      type="button"
+      (click)="goToPrivacy()"
+      class="flex w-full cursor-pointer items-center justify-between py-4"
+    >
       <p class="font-body text-body-md text-on-surface">Política de privacidad</p>
       <!-- Heroicons: chevron-right (outline 24px) -->
       <svg
