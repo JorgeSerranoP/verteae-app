@@ -27,33 +27,129 @@
     </div>
   </div>
 
-  <div class="bg-card rounded-md px-5">
-    @for (item of items; track item.question; let i = $index) {
-      <div [class.border-border]="i > 0" [class.border-t]="i > 0">
-        <button
-          type="button"
-          (click)="toggle(i)"
-          [attr.aria-expanded]="isOpen(i)"
-          class="flex w-full cursor-pointer items-start justify-between gap-3 py-4 text-left"
+  <div
+    class="bg-card [&_details:not(:first-child)]:border-border [&_summary]:text-body-md [&_summary]:text-on-surface [&_summary]:font-body flex flex-col rounded-md px-5 [&_details:not(:first-child)]:border-t [&_summary]:flex [&_summary]:cursor-pointer [&_summary]:list-none [&_summary]:items-start [&_summary]:justify-between [&_summary]:gap-3 [&_summary]:py-4 [&_summary::-webkit-details-marker]:hidden"
+  >
+    <details class="group" name="faq">
+      <summary>
+        <span>¿Necesito crear una cuenta?</span>
+        <!-- Heroicons: chevron-down (outline 24px) -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          class="text-muted-fg mt-0.5 h-5 w-5 shrink-0 transition-transform duration-200 group-open:rotate-180"
+          viewBox="0 0 24 24"
         >
-          <p class="font-body text-body-md text-on-surface">{{ item.question }}</p>
-          <!-- Heroicons: chevron-down (outline 24px) -->
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            class="text-muted-fg mt-0.5 h-5 w-5 shrink-0 transition-transform duration-200"
-            [class.rotate-180]="isOpen(i)"
-            viewBox="0 0 24 24"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
-          </svg>
-        </button>
-        @if (isOpen(i)) {
-          <p class="font-body text-body-md text-muted-fg pb-4">{{ item.answer }}</p>
-        }
-      </div>
-    }
+          <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+        </svg>
+      </summary>
+      <p class="font-body text-body-md text-muted-fg pb-4">
+        No. Puedes usar Align sin cuenta. La cuenta permite sincronizar tu progreso entre
+        dispositivos.
+      </p>
+    </details>
+
+    <details class="group" name="faq">
+      <summary>
+        <span>¿Qué ocurre si cambio de móvil?</span>
+        <!-- Heroicons: chevron-down (outline 24px) -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          class="text-muted-fg mt-0.5 h-5 w-5 shrink-0 transition-transform duration-200 group-open:rotate-180"
+          viewBox="0 0 24 24"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+        </svg>
+      </summary>
+      <p class="font-body text-body-md text-muted-fg pb-4">
+        Si tienes una cuenta, tu progreso se sincronizará automáticamente.
+      </p>
+    </details>
+
+    <details class="group" name="faq">
+      <summary>
+        <span>¿Cómo funcionan los recordatorios?</span>
+        <!-- Heroicons: chevron-down (outline 24px) -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          class="text-muted-fg mt-0.5 h-5 w-5 shrink-0 transition-transform duration-200 group-open:rotate-180"
+          viewBox="0 0 24 24"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+        </svg>
+      </summary>
+      <p class="font-body text-body-md text-muted-fg pb-4">
+        Puedes elegir los días y la hora desde Ajustes.
+      </p>
+    </details>
+
+    <details class="group" name="faq">
+      <summary>
+        <span>¿Necesito completar la rutina todos los días?</span>
+        <!-- Heroicons: chevron-down (outline 24px) -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          class="text-muted-fg mt-0.5 h-5 w-5 shrink-0 transition-transform duration-200 group-open:rotate-180"
+          viewBox="0 0 24 24"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+        </svg>
+      </summary>
+      <p class="font-body text-body-md text-muted-fg pb-4">
+        No. Align está diseñada para ayudarte a crear constancia sin presión.
+      </p>
+    </details>
+
+    <details class="group" name="faq">
+      <summary>
+        <span>¿Cómo elimino mis datos?</span>
+        <!-- Heroicons: chevron-down (outline 24px) -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          class="text-muted-fg mt-0.5 h-5 w-5 shrink-0 transition-transform duration-200 group-open:rotate-180"
+          viewBox="0 0 24 24"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+        </svg>
+      </summary>
+      <p class="font-body text-body-md text-muted-fg pb-4">
+        Puedes restablecer tu progreso o eliminar tu cuenta desde Ajustes.
+      </p>
+    </details>
+
+    <details class="group" name="faq">
+      <summary>
+        <span>¿Funciona sin conexión?</span>
+        <!-- Heroicons: chevron-down (outline 24px) -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          class="text-muted-fg mt-0.5 h-5 w-5 shrink-0 transition-transform duration-200 group-open:rotate-180"
+          viewBox="0 0 24 24"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+        </svg>
+      </summary>
+      <p class="font-body text-body-md text-muted-fg pb-4">
+        Sí. Las rutinas y tu progreso se guardan en tu dispositivo y puedes usarlos sin internet. La
+        sincronización en la nube y el envío de sugerencias requieren conexión.
+      </p>
+    </details>
   </div>
 </div>
