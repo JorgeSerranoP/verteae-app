@@ -61,7 +61,8 @@ export const appConfig: ApplicationConfig = {
             toFull === 'settings/feedback' ||
             toFull === 'settings/contact' ||
             toFull === 'settings/faq' ||
-            toFull === 'settings/privacy'
+            toFull === 'settings/privacy' ||
+            toFull === 'settings/terms'
           ) {
             transition.types.add('slide-up');
             return;

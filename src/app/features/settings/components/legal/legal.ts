@@ -11,4 +11,8 @@ export class SettingsLegal {
   protected goToPrivacy(): void {
     this.router.navigate(['/settings/privacy']);
   }
+
+  protected goToTerms(): void {
+    this.router.navigate(['/settings/terms']);
+  }
 }

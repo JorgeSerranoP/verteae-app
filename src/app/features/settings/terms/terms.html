@@ -1,0 +1,244 @@
+<div class="mx-auto flex max-w-sm flex-col gap-6 px-5 pt-12 pb-12">
+  <!-- Header -->
+  <div class="flex items-start gap-3">
+    <button
+      type="button"
+      (click)="goToSettings()"
+      class="text-muted-fg hover:text-on-surface active:text-on-surface -ml-1 cursor-pointer rounded-full p-1 transition-colors duration-150"
+      aria-label="Volver a ajustes"
+    >
+      <!-- Heroicons: chevron-left (outline 24px) -->
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        class="h-6 w-6"
+        viewBox="0 0 24 24"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+      </svg>
+    </button>
+    <div class="flex flex-col gap-0.5">
+      <p class="font-display text-headline-md text-on-surface tracking-display">Términos de Uso</p>
+      <p class="font-body text-body-sm text-muted-fg">Última actualización: 24/06/2026</p>
+    </div>
+  </div>
+
+  <div
+    class="bg-card [&_h2]:font-display [&_h2]:text-title [&_h2]:text-on-surface [&_h3]:font-body [&_h3]:text-body-md [&_h3]:text-on-surface [&_p]:font-body [&_p]:text-body-md [&_p]:text-muted-fg [&_li]:font-body [&_li]:text-body-md [&_li]:text-muted-fg [&_ul]:marker:text-primary flex flex-col gap-7 rounded-md px-5 py-6 [&_h3]:font-semibold [&_ul]:flex [&_ul]:list-disc [&_ul]:flex-col [&_ul]:gap-1.5 [&_ul]:pl-5"
+  >
+    <section class="flex flex-col gap-3">
+      <h2>1. Aceptación de los Términos</h2>
+      <p>Al acceder o utilizar Align, aceptas estos Términos de Uso.</p>
+      <p>Si no estás de acuerdo con ellos, no debes utilizar la aplicación.</p>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2>2. Descripción del servicio</h2>
+      <p>
+        Align es una aplicación de bienestar personal orientada a la creación de hábitos relacionados
+        con la movilidad, los estiramientos y la mejora de la postura.
+      </p>
+      <p>
+        La aplicación proporciona herramientas de seguimiento, registro de actividad y recordatorios
+        para ayudar al usuario a mantener rutinas de autocuidado.
+      </p>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2>3. Requisitos de edad y capacidad</h2>
+      <p>Align está destinada a personas mayores de 16 años.</p>
+      <p>
+        Al utilizar la aplicación, declaras que tienes al menos 16 años y la capacidad legal necesaria
+        para aceptar estos Términos. Si eres menor de dicha edad, no debes utilizar la aplicación.
+      </p>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2>4. Requisitos de uso</h2>
+      <p>Para utilizar determinadas funcionalidades es necesario crear una cuenta mediante:</p>
+      <ul>
+        <li>Google</li>
+        <li>Enlace mágico enviado por correo electrónico</li>
+      </ul>
+      <p>
+        El usuario es responsable de mantener la confidencialidad y seguridad de sus credenciales y
+        dispositivos.
+      </p>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2>5. Precio del servicio</h2>
+      <p>Actualmente, Align se ofrece de forma gratuita.</p>
+      <p>
+        Align podrá incorporar en el futuro funcionalidades o servicios de pago. En tal caso, sus
+        condiciones, precios y términos se informarán de forma clara antes de su contratación, y su
+        contratación será siempre voluntaria.
+      </p>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2>6. Uso permitido</h2>
+      <p>
+        El usuario se compromete a utilizar Align de forma lícita, adecuada y conforme a estos
+        Términos.
+      </p>
+      <p>No está permitido:</p>
+      <ul>
+        <li>Acceder o intentar acceder a sistemas, datos o cuentas sin autorización.</li>
+        <li>Interferir, dañar o afectar al funcionamiento de la aplicación.</li>
+        <li>Utilizar la aplicación para fines ilícitos o no autorizados.</li>
+        <li>
+          Realizar ingeniería inversa o descompilar la aplicación cuando la legislación aplicable no
+          lo permita.
+        </li>
+      </ul>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2>7. Propiedad intelectual</h2>
+      <p>
+        Todos los derechos de propiedad intelectual sobre la aplicación, incluyendo su diseño, código,
+        interfaz, textos, imágenes, vídeos, ejercicios y demás contenidos, pertenecen a Align o a sus
+        respectivos titulares.
+      </p>
+      <p>
+        El uso de la aplicación no concede al usuario ningún derecho de propiedad sobre dichos
+        elementos.
+      </p>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2>8. Protección de datos y privacidad</h2>
+      <p>
+        El tratamiento de los datos personales del usuario se rige por la Política de Privacidad de
+        Align, que forma parte integrante de estos Términos.
+      </p>
+      <p>
+        Te recomendamos revisarla para conocer qué datos recopilamos, con qué finalidad y qué derechos
+        tienes sobre ellos.
+      </p>
+      <button
+        type="button"
+        (click)="goToPrivacy()"
+        class="font-body text-body-md text-primary hover:text-primary-hover w-fit cursor-pointer font-semibold transition-colors"
+      >
+        Ver la Política de Privacidad
+      </button>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2>9. Disponibilidad del servicio</h2>
+      <p>
+        Aunque se procura mantener la aplicación disponible de forma continua, no se garantiza que esté
+        libre de interrupciones, errores o fallos técnicos.
+      </p>
+      <p>
+        Align se reserva el derecho a modificar, actualizar, suspender o descontinuar total o
+        parcialmente la aplicación en cualquier momento.
+      </p>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2>10. Exención de responsabilidad médica</h2>
+      <p>Align es una herramienta de bienestar y creación de hábitos.</p>
+      <p>
+        La aplicación no constituye un producto sanitario ni proporciona asesoramiento médico,
+        diagnóstico, tratamiento ni servicios de fisioterapia u otros servicios profesionales de
+        salud.
+      </p>
+      <p>Los ejercicios y contenidos tienen carácter general e informativo.</p>
+      <p>
+        El usuario es responsable de evaluar su condición física antes de realizar cualquier actividad
+        y, en caso de duda, consultar con un profesional sanitario cualificado.
+      </p>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2>11. Uso bajo responsabilidad del usuario</h2>
+      <p>
+        El uso de la aplicación y la realización de los ejercicios se realizan bajo la exclusiva
+        responsabilidad del usuario.
+      </p>
+      <p>
+        El usuario debe adaptar los ejercicios y rutinas a su condición física, limitaciones y estado
+        de salud.
+      </p>
+      <p>
+        Align no será responsable de lesiones, daños o perjuicios derivados de una ejecución
+        inadecuada de los ejercicios o del uso incorrecto de la aplicación.
+      </p>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2>12. Limitación de responsabilidad</h2>
+      <p>En la medida permitida por la legislación aplicable:</p>
+      <ul>
+        <li>No se garantizan resultados específicos derivados del uso de la aplicación.</li>
+        <li>No se responde por interrupciones temporales del servicio.</li>
+        <li>No se responde por daños derivados del uso incorrecto de la aplicación.</li>
+        <li>
+          No se responde por decisiones tomadas por el usuario basadas en la información disponible en
+          la aplicación.
+        </li>
+      </ul>
+      <p>
+        Nada de lo dispuesto en estos Términos excluye o limita la responsabilidad que no pueda
+        excluirse o limitarse conforme a la legislación aplicable, en especial frente a consumidores.
+      </p>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2>13. Eliminación y suspensión de cuentas</h2>
+      <p>El usuario puede eliminar su cuenta en cualquier momento desde la propia aplicación.</p>
+      <p>
+        La eliminación de la cuenta implicará la pérdida de acceso al servicio y la eliminación de los
+        datos asociados, salvo aquellos que deban conservarse por obligación legal o técnica.
+      </p>
+      <p>Align podrá suspender o cancelar cuentas en caso de incumplimiento de estos Términos.</p>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2>14. Modificaciones</h2>
+      <p>
+        Align podrá actualizar estos Términos de Uso cuando sea necesario por motivos legales, técnicos
+        o de funcionamiento del servicio.
+      </p>
+      <p>La versión vigente estará siempre disponible dentro de la aplicación.</p>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2>15. Legislación aplicable y jurisdicción</h2>
+      <p>Estos Términos se regirán por la legislación española.</p>
+      <p>
+        En caso de conflicto, las partes se someterán a los juzgados y tribunales del domicilio del
+        usuario cuando este tenga la condición de consumidor, o a los tribunales de España en los
+        demás casos.
+      </p>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2>16. Disposiciones generales</h2>
+      <p>
+        Si alguna disposición de estos Términos fuera considerada nula o inaplicable, el resto de
+        disposiciones seguirá siendo plenamente válida y aplicable.
+      </p>
+      <p>
+        Estos Términos de Uso, junto con la Política de Privacidad, constituyen el acuerdo completo
+        entre el usuario y Align en relación con el uso de la aplicación.
+      </p>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2>17. Contacto</h2>
+      <p>Para cualquier consulta relacionada con estos Términos de Uso:</p>
+      <a
+        href="mailto:hola@align.app"
+        class="font-body text-body-md text-primary hover:text-primary-hover font-semibold transition-colors"
+      >
+        Email: hola&#64;align.app
+      </a>
+    </section>
+  </div>
+</div>
