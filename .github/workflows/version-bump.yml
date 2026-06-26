@@ -28,7 +28,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Bump patch version
-        run: npm version patch -m "chore(release): bump version to %s"
+        run: 'npm version patch -m "chore(release): bump version to %s"'
 
       - name: Push version bump
         run: git push
