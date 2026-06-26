@@ -16,7 +16,7 @@ Posture & mobility wellness app built with Angular 21 (standalone, signals-first
 
 - **Standalone components only** — never use NgModules
 - **Angular Signals** for state (`signal`, `computed`, `effect` from `@angular/core`)
-- **Routing** declared in `src/app/app.routes.ts` — all routes use lazy `loadComponent`; provided via `provideRouter` in `src/app/app.config.ts`
+- **Routing** declared in `src/app/app.routes.ts` — all routes use lazy `loadComponent`; provided via `provideRouter` in `src/app/app.config.ts`. Settings routes are colocated in [`src/app/features/settings/settings.routes.ts`](./src/app/features/settings/settings.routes.ts) and spread into `app.routes.ts` with `requiresOnboarding` applied.
 - Routes (except `/onboarding`) are protected by a `requiresOnboarding` guard that reads `UserService.onboardingCompleted()` and redirects to `/onboarding` when false. `/onboarding` has a `redirectIfOnboarded` guard that redirects to `/home` if already done.
 - Guards are **inline arrow functions** (not classes) defined in `app.routes.ts`, using `inject()` inside the function body — e.g. `const requiresOnboarding = () => { const ok = inject(UserService).onboardingCompleted(); return ok ? true : inject(Router).createUrlTree(['/onboarding']); };`
 - **Tailwind CSS v4** for all styling (imported via `@import 'tailwindcss'` in `src/styles.css`)
@@ -37,20 +37,59 @@ Each feature page is decomposed into focused child components, colocated under a
 ```
 features/
   <feature>/
-    <feature>.ts       ← page shell: imports & declares child components only
+    <feature>.ts       ← tab page shell: imports & declares child components only
     <feature>.html     ← layout wrapper + child component selectors
     components/
       <section>/
         <section>.ts
         <section>.html
+    <deep-route>/      ← optional; sibling folder for lazy sub-routes (see below)
+      <deep-route>.ts
+      <deep-route>.html
 ```
 
-- The page component (`<feature>.ts`) contains **no logic** — only imports and declares its children
+- The tab page component (`<feature>.ts`) contains **no logic** — only imports and declares its children
 - Each child component owns its own signals, computed values, and template
 - Shared/reusable components live in `src/app/shared/components/`
 - Feature-specific child components live in `src/app/features/<feature>/components/`
 - Name child components with the feature prefix: e.g. `HomeGreeting`, `HomeRoutineCard`, `HomeWeekInsight`
 - Selector convention: `app-<feature>-<section>`, e.g. `app-home-greeting`
+
+### Deep routes within a feature
+
+Some features expose lazy sub-routes as **sibling folders** at the feature root (not inside `components/`):
+
+| Feature   | Tab route   | Deep routes (folder → class)                                                                 |
+| --------- | ----------- | -------------------------------------------------------------------------------------------- |
+| `routine` | `/routine`  | `session/` → `RoutineSession` (`app-routine-session`)                                        |
+| `settings`| `/settings` | `account-link/`, `faq/`, `contact/`, `feedback/`, `privacy/`, `terms/` → `Settings*` classes |
+
+Rules for deep routes:
+
+- Class and selector use the **feature prefix** (`SettingsAccountLink`, `app-settings-account-link`) — same as tab sections
+- Deep-route folders use a **distinct name** from any `components/` section (e.g. `profile/` for the tab section vs `account-link/` for `/settings/account`)
+- Deep-route page components **may contain logic** (forms, navigation, service calls) — unlike the tab shell
+- New settings deep routes: add to `settings.routes.ts` (`settingsRoutes` + `SETTINGS_DEEP_PATHS`), SEO in `seo.constants.ts`, and view transitions pick them up via `SETTINGS_DEEP_PATHS`
+
+### Settings feature layout
+
+```
+settings/
+  settings.ts / settings.html     ← tab shell (no logic)
+  settings.routes.ts              ← settingsRoutes + SETTINGS_DEEP_PATHS
+  components/                     ← sections embedded in /settings only
+    profile/                      ← SettingsProfile (name, email summary)
+    routine/, appearance/, about/
+    help/                         ← hub: links to faq, contact, feedback
+    legal/                        ← hub: links to privacy, terms
+    account-danger/
+      danger-row/                 ← SettingsDangerRow (colocated with consumer)
+    subpage-shell/                ← SettingsSubpageShell (back + title for deep pages)
+  account-link/                   ← SettingsAccountLink (/settings/account)
+  faq/, contact/, feedback/, privacy/, terms/
+```
+
+Use `app-settings-subpage-shell` (`title`, optional `subtitle`) to wrap deep-page content — it provides the back link to `/settings` and the shared layout. Hub sections (`help`, `legal`) stay in `components/`; leaf content lives in sibling deep-route folders.
 
 ### Shared components available
 
@@ -107,7 +146,7 @@ Inject services in components with `inject(MyService)` (not constructor injectio
 Configured in [`src/app/app.config.ts`](./src/app/app.config.ts) via `withViewTransitions`:
 
 - **Tab routes** (`/home`, `/routine`, `/history`, `/settings`): `slide-right` or `slide-left` based on tab index order
-- **Deep routes** (`routine/session`, `settings/account`): `slide-up` (scale-fade)
+- **Deep routes** (`routine/session`, all paths in `SETTINGS_DEEP_PATHS`: `settings/account`, `settings/feedback`, `settings/contact`, `settings/faq`, `settings/privacy`, `settings/terms`): `slide-up` (scale-fade)
 - Nav bar stays static via `view-transition-name: nav-bar` in `animations.css`
 - `ThemeService.apply()` uses `document.startViewTransition()` for dark-mode S-curve sweep
 
