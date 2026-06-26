@@ -33,6 +33,6 @@ export const environment = {
 };
 `;
 
-const outPath = join(root, 'environment.prod.ts');
+const outPath = join(root, 'environment.ts');
 writeFileSync(outPath, content, 'utf8');
 console.log(`generate-environment: escrito ${outPath}`);

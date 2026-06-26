@@ -43,6 +43,5 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 
-# Environment secrets (local dev + generated prod build)
+# Environment secrets (local dev; generated on Vercel/CI build)
 src/environments/environment.ts
-src/environments/environment.prod.ts
