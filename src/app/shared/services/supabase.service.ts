@@ -75,7 +75,7 @@ export class SupabaseService {
   async linkWithGoogle(): Promise<{ error: string | null }> {
     const { error } = await this.client.auth.linkIdentity({
       provider: 'google',
-      options: { redirectTo: `${window.location.origin}/account` },
+      options: { redirectTo: `${window.location.origin}/settings/account` },
     });
     return { error: error?.message ?? null };
   }
