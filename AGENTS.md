@@ -274,6 +274,35 @@ Local `ng serve` uses gitignored `environment.ts` only — no env vars needed. L
 
 **Tables used by the app:** `profiles`, `sessions`, `suggestions`, `push_subscriptions` (all RLS-protected).
 
+### Push notifications (Web Push)
+
+End-to-end flow:
+
+```
+Settings (reminders on) → PushService → push_subscriptions (Supabase)
+pg_cron (every minute) → send-push-notifications Edge Function → web-push → device
+```
+
+| Piece | Location |
+| ----- | -------- |
+| Client subscription | [`src/app/shared/services/push.service.ts`](./src/app/shared/services/push.service.ts) |
+| Persist subscription | `SupabaseService.savePushSubscription()` → `push_subscriptions` |
+| Edge Function | [`supabase/functions/send-push-notifications/index.ts`](./supabase/functions/send-push-notifications/index.ts) |
+| Cron job | `align-send-push-notifications` (`* * * * *`) — migration `20260603190826_pg_cron_send_push_notifications.sql` |
+| Migrations | `20260603185808_push_subscriptions.sql`, `20260603190631_push_subscriptions_add_active_days_timezone.sql` |
+
+**Secrets (Supabase Dashboard → Edge Functions → send-push-notifications → Secrets):**
+
+| Secret | Also needed in |
+| ------ | -------------- |
+| `VAPID_PUBLIC_KEY` | Vercel env `VAPID_PUBLIC_KEY` (client subscription) |
+| `VAPID_PRIVATE_KEY` | Edge Function only |
+| `CRON_SECRET` | Must match `x-cron-secret` header in the pg_cron job |
+
+The function is invoked **only** by pg_cron (`verify_jwt = false` in [`supabase/config.toml`](./supabase/config.toml)); it checks `x-cron-secret` manually. Sends when local `reminder_time` (user timezone) matches the current minute and `active_days[dayIndex]` is true.
+
+Push requires **HTTPS + production build** (service worker). Not available on `ng serve`.
+
 ### Auth (external configuration)
 
 Configured in Supabase Dashboard, not in repo:
@@ -299,10 +328,10 @@ Google OAuth is free (credentials only). `linkWithGoogle()` redirects to `/setti
 
 | Item | Status |
 | ---- | ------ |
-| Web Push delivery | Subscriptions saved in `push_subscriptions`; **no Edge Function + cron** to send reminders |
 | Supabase local dev | CLI + Docker — separate from production (Phase 6) |
 | Supabase Branching | Pro plan — isolated DB preview per PR |
 | Custom domain | Optional; currently `*.vercel.app` |
+| Older base migrations in repo | `profiles` / `sessions` exist on remote but predate repo-tracked migrations — pull with `supabase db pull` when setting up local |
 
 ### Deployment troubleshooting
 
@@ -314,3 +343,6 @@ Google OAuth is free (credentials only). `linkWithGoogle()` redirects to `/setti
 | OAuth works locally but not on Vercel | Redirect URLs / Site URL not set for production domain in Supabase Auth |
 | 404 on deep route refresh | Missing SPA rewrite in `vercel.json` |
 | Stale PWA after deploy | `index.html` / service worker cached — check `vercel.json` cache headers |
+| Push subscription fails on Vercel | `VAPID_PUBLIC_KEY` missing or mismatched vs Edge Function secret |
+| No push received at reminder time | Check `push_subscriptions` row, active day, exact minute match; cron/Edge Function logs in Supabase Dashboard |
+| Edge Function 401 | `CRON_SECRET` mismatch between cron job header and function secret |
