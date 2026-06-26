@@ -1,14 +1,14 @@
 import { Component, computed, input, output } from '@angular/core';
 import { Exercise, TileState } from '../../../../../shared/models/exercise.model';
-import { ExerciseTimer } from '../exercise-timer/exercise-timer';
+import { RoutineSessionExerciseTimer } from '../exercise-timer/exercise-timer';
 import { AppButton } from '../../../../../shared/components/button/button';
 
 @Component({
-  selector: 'app-exercise-tile',
-  imports: [ExerciseTimer, AppButton],
+  selector: 'app-routine-session-exercise-tile',
+  imports: [RoutineSessionExerciseTimer, AppButton],
   templateUrl: './exercise-tile.html',
 })
-export class ExerciseTile {
+export class RoutineSessionExerciseTile {
   readonly exercise = input.required<Exercise>();
   readonly state = input.required<TileState>();
 

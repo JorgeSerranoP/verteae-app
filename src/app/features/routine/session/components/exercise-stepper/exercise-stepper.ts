@@ -1,14 +1,14 @@
 import { Component, computed, input, output, signal } from '@angular/core';
 import { Exercise, TileState } from '../../../../../shared/models/exercise.model';
-import { ExerciseTile } from '../exercise-tile/exercise-tile';
-import { InstructionsSheet } from '../instructions-sheet/instructions-sheet';
+import { RoutineSessionExerciseTile } from '../exercise-tile/exercise-tile';
+import { RoutineSessionInstructionsSheet } from '../instructions-sheet/instructions-sheet';
 
 @Component({
-  selector: 'app-exercise-stepper',
-  imports: [ExerciseTile, InstructionsSheet],
+  selector: 'app-routine-session-exercise-stepper',
+  imports: [RoutineSessionExerciseTile, RoutineSessionInstructionsSheet],
   templateUrl: './exercise-stepper.html',
 })
-export class ExerciseStepper {
+export class RoutineSessionExerciseStepper {
   readonly exercises = input.required<Exercise[]>();
 
   readonly allCompleted = output<void>();

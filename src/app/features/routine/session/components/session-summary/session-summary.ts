@@ -4,11 +4,11 @@ import { AppButtonSecondary } from '../../../../../shared/components/button-seco
 import { StatCard } from '../../../../../shared/components/stat-card/stat-card';
 
 @Component({
-  selector: 'app-session-summary',
+  selector: 'app-routine-session-summary',
   imports: [AppButton, AppButtonSecondary, StatCard],
   templateUrl: './session-summary.html',
 })
-export class SessionSummary {
+export class RoutineSessionSummary {
   readonly totalSeconds = input.required<number>();
   readonly exercisesCount = input.required<number>();
   readonly weekCount = input.required<number>();

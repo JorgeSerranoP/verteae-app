@@ -5,12 +5,12 @@ import { RoutineService } from '../../../shared/services/routine.service';
 import { SupabaseService } from '../../../shared/services/supabase.service';
 import { toDateKey } from '../../../shared/utils/calendar.utils';
 import { getEstimatedMinutes } from '../../../shared/utils/exercise.utils';
-import { ExerciseStepper } from './components/exercise-stepper/exercise-stepper';
-import { SessionSummary } from './components/session-summary/session-summary';
+import { RoutineSessionExerciseStepper } from './components/exercise-stepper/exercise-stepper';
+import { RoutineSessionSummary } from './components/session-summary/session-summary';
 
 @Component({
   selector: 'app-routine-session',
-  imports: [ExerciseStepper, SessionSummary],
+  imports: [RoutineSessionExerciseStepper, RoutineSessionSummary],
   templateUrl: './session.html',
 })
 export class RoutineSession {

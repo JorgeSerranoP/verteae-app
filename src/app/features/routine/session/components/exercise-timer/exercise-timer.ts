@@ -2,10 +2,10 @@ import { Component, computed, effect, input, output, signal } from '@angular/cor
 import { ExerciseType } from '../../../../../shared/models/exercise.model';
 
 @Component({
-  selector: 'app-exercise-timer',
+  selector: 'app-routine-session-exercise-timer',
   templateUrl: './exercise-timer.html',
 })
-export class ExerciseTimer {
+export class RoutineSessionExerciseTimer {
   readonly type = input.required<ExerciseType>();
   readonly durationSeconds = input<number>(30);
   readonly reps = input<number>(10);

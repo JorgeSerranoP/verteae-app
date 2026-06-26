@@ -14,7 +14,7 @@
 
   <!-- Exercise tiles -->
   @for (exercise of exercises(); track exercise.id; let i = $index) {
-    <app-exercise-tile
+    <app-routine-session-exercise-tile
       [exercise]="exercise"
       [state]="getState(i)"
       (completed)="markComplete(exercise.id)"
@@ -26,7 +26,7 @@
 </div>
 
 <!-- Instructions bottom sheet (fixed overlay, unaffected by scroll) -->
-<app-instructions-sheet
+<app-routine-session-instructions-sheet
   [exercise]="sheetExercise()"
   [open]="sheetExercise() !== null"
   (closed)="closeInstructions()"

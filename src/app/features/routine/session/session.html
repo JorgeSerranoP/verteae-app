@@ -1,7 +1,7 @@
 <div class="mx-auto flex max-w-sm flex-col px-5 pt-12 pb-28">
   @if (showSummary()) {
     <!-- ─── SUMMARY ─── -->
-    <app-session-summary
+    <app-routine-session-summary
       [totalSeconds]="totalSeconds()"
       [exercisesCount]="routine().exercises.length"
       [weekCount]="weekCount()"
@@ -43,7 +43,10 @@
       </div>
 
       <!-- Stepper -->
-      <app-exercise-stepper [exercises]="routine().exercises" (allCompleted)="onAllCompleted()" />
+      <app-routine-session-exercise-stepper
+        [exercises]="routine().exercises"
+        (allCompleted)="onAllCompleted()"
+      />
     </div>
   }
 </div>

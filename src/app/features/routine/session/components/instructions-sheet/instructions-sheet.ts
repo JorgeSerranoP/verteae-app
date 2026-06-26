@@ -15,11 +15,11 @@ import {
 } from '../../../../../shared/utils/dialog.utils';
 
 @Component({
-  selector: 'app-instructions-sheet',
+  selector: 'app-routine-session-instructions-sheet',
   imports: [AppButton],
   templateUrl: './instructions-sheet.html',
 })
-export class InstructionsSheet {
+export class RoutineSessionInstructionsSheet {
   readonly exercise = input<Exercise | null>(null);
   readonly open = input<boolean>(false);
 
