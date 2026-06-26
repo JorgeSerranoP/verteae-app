@@ -258,8 +258,50 @@ Local `ng serve` uses gitignored `environment.ts` only — no env vars needed. L
 
 1. [`scripts/generate-environment.mjs`](./scripts/generate-environment.mjs) → `src/environments/environment.ts`
 2. [`scripts/generate-ngsw-config.mjs`](./scripts/generate-ngsw-config.mjs) → `ngsw-config.json` (Supabase dataGroup URL from `SUPABASE_URL`)
-3. [`scripts/generate-sitemap.mjs`](./scripts/generate-sitemap.mjs) → `public/sitemap.xml` (uses [`scripts/resolve-site-url.mjs`](./scripts/resolve-site-url.mjs): `SITE_URL` or `VERCEL_URL`; skips if neither set)
-4. `ng build` (production config, service worker enabled)
+3. [`scripts/generate-version.mjs`](./scripts/generate-version.mjs) → [`src/app/shared/constants/version.ts`](./src/app/shared/constants/version.ts) (reads `version` from `package.json`)
+4. [`scripts/generate-sitemap.mjs`](./scripts/generate-sitemap.mjs) → `public/sitemap.xml` (uses [`scripts/resolve-site-url.mjs`](./scripts/resolve-site-url.mjs): `SITE_URL` or `VERCEL_URL`; skips if neither set)
+5. `ng build` (production config, service worker enabled)
+
+Settings → Acerca de shows `APP_VERSION` from the generated file (not hardcoded in templates).
+
+### App versioning (SemVer)
+
+**Source of truth:** `version` in [`package.json`](./package.json).
+
+**Production patch bump (automatic):** [`.github/workflows/version-bump.yml`](./.github/workflows/version-bump.yml) runs on every push to `main` whose commit message does **not** start with `chore(release):`. It runs `npm version patch`, commits `chore(release): bump version to X.Y.Z`, and pushes. Vercel then builds with the updated version. Commits whose message starts with `chore(release):` are skipped (including the bot’s own bump commits and manual minor/major bumps).
+
+**Manual minor or major bump** (rare):
+
+```bash
+npm version minor -m "chore(release): bump version to %s"
+# or
+npm version major -m "chore(release): bump version to %s"
+git push origin main
+```
+
+The next ordinary feature/fix merge to `main` resumes automatic **patch** bumps from that new base (e.g. `1.1.0` → `1.1.1`).
+
+**Local dev:** committed stub in `version.ts` (`1.0.0`); run `npm run generate:version` after changing `package.json` locally, or rely on `npm run build` to regenerate.
+
+**Changing the mechanism later:** swap the GitHub workflow (e.g. semantic-release for commit-based patch/minor/major) and keep `generate-version.mjs` + `APP_VERSION` unchanged in the app.
+
+### Commit messages
+
+Use [Conventional Commits](https://www.conventionalcommits.org/) in **English** for clarity in git history (UI copy stays Spanish):
+
+| Prefix | Use for | Example |
+| ------ | ------- | ------- |
+| `feat:` | New user-facing capability | `feat: add push reminder toggle` |
+| `fix:` | Bug fix | `fix: prevent double session save` |
+| `refactor:` | Code change, same behaviour | `refactor: extract calendar utils` |
+| `chore:` | Tooling, deps, CI (not release bumps) | `chore: update tailwind` |
+| `docs:` | Documentation only | `docs: expand deployment section` |
+
+**Do not** use `chore(release):` except for version bumps (`npm version … -m "chore(release): bump version to %s"`). That prefix tells the version workflow to skip auto patch.
+
+Optional scope: `feat(settings): …`, `fix(routine): …`.
+
+Body: explain *why* when the subject alone is not enough. Keep the first line ≤ 72 characters.
 
 ### Supabase (backend)
 

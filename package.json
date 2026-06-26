@@ -1,10 +1,11 @@
 {
   "name": "app-correccion-postural",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "node scripts/generate-environment.mjs && node scripts/generate-ngsw-config.mjs && node scripts/generate-sitemap.mjs && ng build",
+    "build": "node scripts/generate-environment.mjs && node scripts/generate-ngsw-config.mjs && node scripts/generate-version.mjs && node scripts/generate-sitemap.mjs && ng build",
+    "generate:version": "node scripts/generate-version.mjs",
     "generate:sitemap": "node scripts/generate-sitemap.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
