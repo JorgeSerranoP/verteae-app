@@ -7,7 +7,7 @@ Posture & mobility wellness app built with Angular 21 (standalone, signals-first
 | Task         | Command                             |
 | ------------ | ----------------------------------- |
 | Dev server   | `npm start` (http://localhost:4200) |
-| Build        | `npm run build`                     |
+| Build        | `npm run build` (requires `SUPABASE_URL`, `SUPABASE_ANON_KEY`; see [Deployment](#deployment)) |
 | Test         | `npm test` (Vitest via `ng test`)   |
 | Format       | `npm run format` (Prettier)         |
 | Format check | `npm run format:check`              |
@@ -201,5 +201,116 @@ Operational rules for agents:
 
 - Service Worker configured via `@angular/service-worker` + [`ngsw-config.json`](./ngsw-config.json)
 - App shell is **prefetch**; fonts/images are **lazy**; Supabase API uses **freshness** strategy (network-first, 1h cache, 10s timeout)
+- `ngsw-config.json` is **generated at build time** from `SUPABASE_URL` (see [Build pipeline](#build-pipeline)); do not hardcode the Supabase origin in committed config
 - `App` constructor subscribes to `SwUpdate.versionUpdates` and prompts on `VERSION_READY`
 - Service Worker is only active in production builds (`npm run build`)
+- [`vercel.json`](./vercel.json) sets `no-cache` headers on `index.html`, `ngsw-worker.js`, and `ngsw.json`
+
+## Deployment
+
+The app is a **static Angular SPA** deployed on **Vercel**. There is no custom backend server — **Supabase** (Auth + Postgres + RLS) is the only remote backend. Production: **https://app-correccion-postural.vercel.app**
+
+### Architecture
+
+```
+GitHub (main + PR branches)
+  ├─► Vercel          → static Angular build (Production + Preview per PR)
+  └─► Supabase GitHub → migrations / Edge Functions on merge to main (free plan; no Branching)
+```
+
+Browser talks **directly** to Supabase via `@supabase/supabase-js` and the **anon/publishable key**. Security relies on **RLS**, not hiding the anon key.
+
+### Vercel project settings
+
+| Setting            | Value                                  |
+| ------------------ | -------------------------------------- |
+| Framework          | Angular                                |
+| Build Command      | `npm run build`                        |
+| Output Directory   | `dist/app-correccion-postural/browser` |
+| Install Command    | `npm ci`                               |
+| Production Branch  | `main`                                 |
+
+[`vercel.json`](./vercel.json): SPA rewrite (`/(.*)` → `/index.html`) + PWA cache headers.
+
+### Environment configuration
+
+| File | Purpose |
+| ---- | ------- |
+| [`src/environments/environment.example.ts`](./src/environments/environment.example.ts) | Template — copy to `environment.ts` for local dev |
+| `src/environments/environment.ts` | **Gitignored.** Local: copy from example. CI/Vercel: **generated** by `scripts/generate-environment.mjs` before build |
+
+All services import `environment` from `src/environments/environment.ts`. Imports must stay on that path — the build script writes the file; do **not** use `fileReplacements` to swap in a separate prod file (TypeScript resolves the module before replacement).
+
+**Vercel environment variables:**
+
+| Variable | Required | Scope | Maps to |
+| -------- | -------- | ----- | ------- |
+| `SUPABASE_URL` | yes | Production + Preview | `environment.supabaseUrl` |
+| `SUPABASE_ANON_KEY` | yes | Production + Preview | `environment.supabaseKey` (anon/publishable key — **never** `service_role`) |
+| `VAPID_PUBLIC_KEY` | no | Production + Preview | `environment.vapidPublicKey` |
+| `SITE_URL` | no | Production recommended | `environment.siteUrl`; previews fall back to `https://${VERCEL_URL}` |
+
+Local `ng serve` uses gitignored `environment.ts` only — no env vars needed. Local `npm run build` requires the same vars as Vercel.
+
+### Build pipeline
+
+`npm run build` runs, in order:
+
+1. [`scripts/generate-environment.mjs`](./scripts/generate-environment.mjs) → `src/environments/environment.ts`
+2. [`scripts/generate-ngsw-config.mjs`](./scripts/generate-ngsw-config.mjs) → `ngsw-config.json` (Supabase dataGroup URL from `SUPABASE_URL`)
+3. [`scripts/generate-sitemap.mjs`](./scripts/generate-sitemap.mjs) → `public/sitemap.xml` (uses [`scripts/resolve-site-url.mjs`](./scripts/resolve-site-url.mjs): `SITE_URL` or `VERCEL_URL`; skips if neither set)
+4. `ng build` (production config, service worker enabled)
+
+### Supabase (backend)
+
+**Database migrations** live in [`supabase/migrations/`](./supabase/migrations/). Minimal CLI config: [`supabase/config.toml`](./supabase/config.toml).
+
+**GitHub integration** (Supabase Dashboard → Project Settings → Integrations):
+
+- Working directory: `.`
+- **Deploy to production** on `main` — applies new migrations; deploys Edge Functions / Storage buckets declared in `config.toml`
+- **Supabase Branching** (preview DB per PR) is **not** used — requires Pro plan
+- Auth/API settings in the dashboard are **not** deployed from Git — configure manually
+
+**Tables used by the app:** `profiles`, `sessions`, `suggestions`, `push_subscriptions` (all RLS-protected).
+
+### Auth (external configuration)
+
+Configured in Supabase Dashboard, not in repo:
+
+| Setting | Location | Production values |
+| ------- | -------- | ----------------- |
+| Site URL | Authentication → URL Configuration | `https://app-correccion-postural.vercel.app` |
+| Redirect URLs | same | `https://app-correccion-postural.vercel.app/**`, `https://*.vercel.app/**` |
+| Google OAuth | Authentication → Providers → Google | Enable + Client ID/Secret from [Google Cloud Console](https://console.cloud.google.com) |
+| Google redirect URI | Google Cloud → OAuth client (Web) | `https://<project-ref>.supabase.co/auth/v1/callback` |
+| Email / Magic Link | Authentication → Providers → Email | Enable if using `linkWithMagicLink()` |
+
+Google OAuth is free (credentials only). `linkWithGoogle()` redirects to `/settings/account` after link (`SupabaseService.linkWithGoogle()`).
+
+### Git workflow
+
+- **`main`** = production (Vercel + Supabase migrations on merge)
+- Feature work on **short-lived branches** + **Pull Request** → Vercel **Preview** URL per PR
+- Previews use the **same Supabase project** as production (acceptable for solo MVP)
+- Frontend rollback: Vercel → previous deployment. **Database migrations are not auto-rollback** — test locally before merging schema changes
+
+### Not yet deployed / future
+
+| Item | Status |
+| ---- | ------ |
+| Web Push delivery | Subscriptions saved in `push_subscriptions`; **no Edge Function + cron** to send reminders |
+| Supabase local dev | CLI + Docker — separate from production (Phase 6) |
+| Supabase Branching | Pro plan — isolated DB preview per PR |
+| Custom domain | Optional; currently `*.vercel.app` |
+
+### Deployment troubleshooting
+
+| Symptom | Likely cause |
+| ------- | ------------ |
+| `Could not resolve .../environment` on Vercel | Build script did not run or env vars missing; ensure `npm run build` generates `environment.ts` (not a separate gitignored prod file with `fileReplacements`) |
+| `Unsupported provider: provider is not enabled` | Google (or Email) provider disabled in Supabase → Providers |
+| Google `redirect_uri_mismatch` | Missing `https://<ref>.supabase.co/auth/v1/callback` in Google Cloud OAuth client |
+| OAuth works locally but not on Vercel | Redirect URLs / Site URL not set for production domain in Supabase Auth |
+| 404 on deep route refresh | Missing SPA rewrite in `vercel.json` |
+| Stale PWA after deploy | `index.html` / service worker cached — check `vercel.json` cache headers |
