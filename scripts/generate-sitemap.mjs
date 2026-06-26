@@ -2,7 +2,9 @@ import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const siteUrl = (process.env.SITE_URL ?? process.argv[2] ?? '').replace(/\/$/, '');
+import { resolveSiteUrl } from './resolve-site-url.mjs';
+
+const siteUrl = resolveSiteUrl();
 
 if (!siteUrl) {
   console.warn('generate-sitemap: omitido (define SITE_URL o pasa la URL como argumento).');
