@@ -1,16 +1,11 @@
-import { Component, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component } from '@angular/core';
+import { SettingsSubpageShell } from '../components/subpage-shell/subpage-shell';
 
 @Component({
-  selector: 'app-contact',
+  selector: 'app-settings-contact',
+  imports: [SettingsSubpageShell],
   templateUrl: './contact.html',
 })
-export class Contact {
-  private readonly router = inject(Router);
-
+export class SettingsContact {
   protected readonly email = 'hola@align.app';
-
-  protected goToSettings(): void {
-    this.router.navigate(['/settings']);
-  }
 }

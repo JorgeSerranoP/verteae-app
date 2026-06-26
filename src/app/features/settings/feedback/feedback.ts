@@ -2,15 +2,16 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { AppButton } from '../../../shared/components/button/button';
 import { SupabaseService } from '../../../shared/services/supabase.service';
+import { SettingsSubpageShell } from '../components/subpage-shell/subpage-shell';
 
 type Step = 'form' | 'success';
 
 @Component({
-  selector: 'app-feedback',
-  imports: [AppButton],
+  selector: 'app-settings-feedback',
+  imports: [AppButton, SettingsSubpageShell],
   templateUrl: './feedback.html',
 })
-export class Feedback {
+export class SettingsFeedback {
   private readonly router = inject(Router);
   private readonly supabase = inject(SupabaseService);
 

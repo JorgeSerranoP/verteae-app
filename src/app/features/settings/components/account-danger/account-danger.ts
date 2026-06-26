@@ -5,7 +5,7 @@ import { PushService } from '../../../../shared/services/push.service';
 import { SettingsService } from '../../../../shared/services/settings.service';
 import { SupabaseService } from '../../../../shared/services/supabase.service';
 import { UserService } from '../../../../shared/services/user.service';
-import { SettingsDangerRow } from '../account/danger-row/danger-row';
+import { SettingsDangerRow } from './danger-row/danger-row';
 
 @Component({
   selector: 'app-settings-account-danger',

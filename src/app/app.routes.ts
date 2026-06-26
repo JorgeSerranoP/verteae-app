@@ -2,6 +2,7 @@ import { inject } from '@angular/core';
 import { Routes } from '@angular/router';
 import { Router } from '@angular/router';
 import { UserService } from './shared/services/user.service';
+import { settingsRoutes } from './features/settings/settings.routes';
 
 const requiresOnboarding = () => {
   const completed = inject(UserService).onboardingCompleted();
@@ -39,41 +40,7 @@ export const routes: Routes = [
     canActivate: [requiresOnboarding],
     loadComponent: () => import('./features/history/history').then((m) => m.History),
   },
-  {
-    path: 'settings',
-    canActivate: [requiresOnboarding],
-    loadComponent: () => import('./features/settings/settings').then((m) => m.Settings),
-  },
-  {
-    path: 'settings/account',
-    canActivate: [requiresOnboarding],
-    loadComponent: () => import('./features/settings/account/account').then((m) => m.Account),
-  },
-  {
-    path: 'settings/feedback',
-    canActivate: [requiresOnboarding],
-    loadComponent: () => import('./features/settings/feedback/feedback').then((m) => m.Feedback),
-  },
-  {
-    path: 'settings/contact',
-    canActivate: [requiresOnboarding],
-    loadComponent: () => import('./features/settings/contact/contact').then((m) => m.Contact),
-  },
-  {
-    path: 'settings/faq',
-    canActivate: [requiresOnboarding],
-    loadComponent: () => import('./features/settings/faq/faq').then((m) => m.Faq),
-  },
-  {
-    path: 'settings/privacy',
-    canActivate: [requiresOnboarding],
-    loadComponent: () => import('./features/settings/privacy/privacy').then((m) => m.Privacy),
-  },
-  {
-    path: 'settings/terms',
-    canActivate: [requiresOnboarding],
-    loadComponent: () => import('./features/settings/terms/terms').then((m) => m.Terms),
-  },
+  ...settingsRoutes.map((route) => ({ ...route, canActivate: [requiresOnboarding] })),
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: '**', redirectTo: 'home' },
 ];

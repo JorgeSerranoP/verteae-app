@@ -3,15 +3,16 @@ import { Router } from '@angular/router';
 import { AppButton } from '../../../shared/components/button/button';
 import { AppButtonSecondary } from '../../../shared/components/button-secondary/button-secondary';
 import { SupabaseService } from '../../../shared/services/supabase.service';
+import { SettingsSubpageShell } from '../components/subpage-shell/subpage-shell';
 
 type Step = 'form' | 'pending';
 
 @Component({
-  selector: 'app-account',
-  imports: [AppButton, AppButtonSecondary],
-  templateUrl: './account.html',
+  selector: 'app-settings-account-link',
+  imports: [AppButton, AppButtonSecondary, SettingsSubpageShell],
+  templateUrl: './account-link.html',
 })
-export class Account {
+export class SettingsAccountLink {
   private readonly router = inject(Router);
   private readonly supabase = inject(SupabaseService);
 
@@ -32,12 +33,10 @@ export class Account {
     this.isLoading.set(true);
     this.errorMsg.set(null);
     const { error } = await this.supabase.linkWithGoogle();
-    // Si hay error la redirección no ocurre, mostramos el mensaje
     if (error) {
       this.errorMsg.set(error);
       this.isLoading.set(false);
     }
-    // Si no hay error, la redirección OAuth está en curso — no hacemos nada más
   }
 
   protected async sendMagicLink(): Promise<void> {

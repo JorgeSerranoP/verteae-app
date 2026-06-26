@@ -74,4 +74,14 @@ export const SEO_ROUTE_CONFIG: Record<string, RouteSeoConfig> = {
     description: 'Respuestas sobre cuenta, recordatorios, progreso y uso sin conexión en Align.',
     robots: 'noindex, nofollow',
   },
+  'settings/privacy': {
+    title: 'Política de Privacidad | Align',
+    description: 'Información sobre cómo Align recopila, usa y protege tus datos personales.',
+    robots: 'noindex, nofollow',
+  },
+  'settings/terms': {
+    title: 'Términos de Uso | Align',
+    description: 'Condiciones de uso de la aplicación Align.',
+    robots: 'noindex, nofollow',
+  },
 };

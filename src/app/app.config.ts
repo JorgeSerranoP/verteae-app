@@ -9,6 +9,7 @@ import { provideRouter, withInMemoryScrolling, withViewTransitions } from '@angu
 import { provideServiceWorker } from '@angular/service-worker';
 
 import { routes, TAB_PATHS } from './app.routes';
+import { SETTINGS_DEEP_PATHS } from './features/settings/settings.routes';
 import { ProgressService } from './shared/services/progress.service';
 import { SupabaseService } from './shared/services/supabase.service';
 import { UserService } from './shared/services/user.service';
@@ -57,12 +58,7 @@ export const appConfig: ApplicationConfig = {
 
           if (
             toFull === 'routine/session' ||
-            toFull === 'settings/account' ||
-            toFull === 'settings/feedback' ||
-            toFull === 'settings/contact' ||
-            toFull === 'settings/faq' ||
-            toFull === 'settings/privacy' ||
-            toFull === 'settings/terms'
+            (SETTINGS_DEEP_PATHS as readonly string[]).includes(toFull)
           ) {
             transition.types.add('slide-up');
             return;

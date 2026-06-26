@@ -5,11 +5,11 @@ import { SupabaseService } from '../../../../shared/services/supabase.service';
 import { UserService } from '../../../../shared/services/user.service';
 
 @Component({
-  selector: 'app-settings-account',
-  templateUrl: './account.html',
+  selector: 'app-settings-profile',
+  templateUrl: './profile.html',
   imports: [AppButton],
 })
-export class SettingsAccount {
+export class SettingsProfile {
   private readonly router = inject(Router);
   private readonly supabase = inject(SupabaseService);
   protected readonly user = inject(UserService);
@@ -28,7 +28,7 @@ export class SettingsAccount {
     this.user.setName(value);
   }
 
-  protected goToAccount(): void {
+  protected goToAccountLink(): void {
     this.router.navigate(['/settings/account']);
   }
 }

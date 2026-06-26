@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { PageHeader } from '../../shared/components/page-header/page-header';
-import { SettingsAccount } from './components/account/account';
+import { SettingsProfile } from './components/profile/profile';
 import { SettingsRoutine } from './components/routine/routine';
 import { SettingsAppearance } from './components/appearance/appearance';
 import { SettingsHelp } from './components/help/help';
@@ -12,7 +12,7 @@ import { SettingsAccountDanger } from './components/account-danger/account-dange
   selector: 'app-settings',
   imports: [
     PageHeader,
-    SettingsAccount,
+    SettingsProfile,
     SettingsRoutine,
     SettingsAppearance,
     SettingsHelp,

@@ -1,14 +1,9 @@
-import { Component, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component } from '@angular/core';
+import { SettingsSubpageShell } from '../components/subpage-shell/subpage-shell';
 
 @Component({
-  selector: 'app-faq',
+  selector: 'app-settings-faq',
+  imports: [SettingsSubpageShell],
   templateUrl: './faq.html',
 })
-export class Faq {
-  private readonly router = inject(Router);
-
-  protected goToSettings(): void {
-    this.router.navigate(['/settings']);
-  }
-}
+export class SettingsFaq {}

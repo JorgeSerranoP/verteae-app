@@ -1,32 +1,7 @@
-<div class="mx-auto flex max-w-sm flex-col gap-6 px-5 pt-12 pb-12">
-  <!-- Header -->
-  <div class="flex items-start gap-3">
-    <button
-      type="button"
-      (click)="goToSettings()"
-      class="text-muted-fg hover:text-on-surface active:text-on-surface -ml-1 cursor-pointer rounded-full p-1 transition-colors duration-150"
-      aria-label="Volver a ajustes"
-    >
-      <!-- Heroicons: chevron-left (outline 24px) -->
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        class="h-6 w-6"
-        viewBox="0 0 24 24"
-      >
-        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
-      </svg>
-    </button>
-    <div class="flex flex-col gap-0.5">
-      <p class="font-display text-headline-md text-on-surface tracking-display">
-        Política de Privacidad
-      </p>
-      <p class="font-body text-body-sm text-muted-fg">Última actualización: 24/06/2026</p>
-    </div>
-  </div>
-
+<app-settings-subpage-shell
+  title="Política de Privacidad"
+  subtitle="Última actualización: 24/06/2026"
+>
   <div
     class="bg-card [&_h2]:font-display [&_h2]:text-title [&_h2]:text-on-surface [&_h3]:font-body [&_h3]:text-body-md [&_h3]:text-on-surface [&_p]:font-body [&_p]:text-body-md [&_p]:text-muted-fg [&_li]:font-body [&_li]:text-body-md [&_li]:text-muted-fg [&_ul]:marker:text-primary flex flex-col gap-7 rounded-md px-5 py-6 [&_h3]:font-semibold [&_ul]:flex [&_ul]:list-disc [&_ul]:flex-col [&_ul]:gap-1.5 [&_ul]:pl-5"
   >
@@ -305,4 +280,4 @@
       </a>
     </section>
   </div>
-</div>
+</app-settings-subpage-shell>
