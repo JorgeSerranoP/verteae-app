@@ -22,8 +22,9 @@ export class SettingsAccountDanger {
 
   protected readonly isAnonymous = computed(() => this.supabase.isAnonymous());
 
-  protected signOut(): void {
-    // TODO: implementar cierre de sesión
+  protected async signOut(): Promise<void> {
+    await this.push.unsubscribe();
+    await this.supabase.signOut();
   }
 
   protected async confirmDelete(): Promise<void> {

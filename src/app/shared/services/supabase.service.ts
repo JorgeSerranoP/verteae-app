@@ -85,6 +85,12 @@ export class SupabaseService {
     return { error: error?.message ?? null };
   }
 
+  /** Signs out the linked account and starts a fresh anonymous session. */
+  async signOut(): Promise<void> {
+    await this.client.auth.signOut().catch(() => undefined);
+    await this.signInAnonymously().catch(() => undefined);
+  }
+
   // ─── Profile ─────────────────────────────────────────────────────────────────
 
   async loadProfile(): Promise<ProfileData | null> {
@@ -266,8 +272,7 @@ export class SupabaseService {
       this.resetProfile(),
     ]).catch(() => undefined);
 
-    await this.client.auth.signOut().catch(() => undefined);
-    await this.signInAnonymously().catch(() => undefined);
+    await this.signOut();
   }
 }
 
