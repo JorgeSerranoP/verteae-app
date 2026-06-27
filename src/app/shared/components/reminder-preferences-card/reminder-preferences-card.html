@@ -48,7 +48,9 @@
           <button
             type="button"
             (click)="dayToggle.emit($index)"
-            [attr.aria-label]="dayNames[$index] + (activeDays()[$index] ? ', activo' : ', inactivo')"
+            [attr.aria-label]="
+              dayNames[$index] + (activeDays()[$index] ? ', activo' : ', inactivo')
+            "
             [attr.aria-pressed]="activeDays()[$index]"
             class="font-body text-label flex h-9 w-9 cursor-pointer items-center justify-center rounded-full font-semibold transition-all duration-150 active:opacity-60"
             [class.bg-primary]="activeDays()[$index]"
