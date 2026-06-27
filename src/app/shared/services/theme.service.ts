@@ -19,9 +19,11 @@ export class ThemeService {
   }
 
   apply(enabled: boolean): void {
+    const root = document.documentElement;
+    const transitionClass = enabled ? 'theme-transition-to-dark' : 'theme-transition-to-light';
     const doChange = () => {
       this.settings.setDarkMode(enabled);
-      document.documentElement.classList.toggle('dark', enabled);
+      root.classList.toggle('dark', enabled);
     };
 
     if (!document.startViewTransition || this.settings.reduceAnimations()) {
@@ -34,8 +36,12 @@ export class ThemeService {
     const navEl = document.querySelector<HTMLElement>('nav');
     if (navEl) navEl.style.removeProperty('view-transition-name');
 
+    root.classList.remove('theme-transition-to-dark', 'theme-transition-to-light');
+    root.classList.add(transitionClass);
+
     const vt = document.startViewTransition(doChange);
     vt.finished.finally(() => {
+      root.classList.remove(transitionClass);
       if (navEl) navEl.style.setProperty('view-transition-name', 'nav-bar');
     });
   }

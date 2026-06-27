@@ -130,20 +130,26 @@
   }
 }
 
-::view-transition-group(root) {
+:root.theme-transition-to-dark::view-transition-group(root),
+:root.theme-transition-to-light::view-transition-group(root) {
   animation-timing-function: var(--expo-out);
 }
 
-::view-transition-new(root) {
-  animation: vt-spine var(--vt-duration) ease-in-out both;
+:root.theme-transition-to-dark::view-transition-new(root) {
+  animation: vt-spine-left-to-right var(--vt-duration) ease-in-out both;
 }
 
-::view-transition-old(root) {
+:root.theme-transition-to-light::view-transition-new(root) {
+  animation: vt-spine-right-to-left var(--vt-duration) ease-in-out both;
+}
+
+:root.theme-transition-to-dark::view-transition-old(root),
+:root.theme-transition-to-light::view-transition-old(root) {
   animation: none;
   z-index: -1;
 }
 
-@keyframes vt-spine {
+@keyframes vt-spine-left-to-right {
   /*
    * FROM: S-curve center at x=-70px (rightmost bulge at -10px, off-screen left).
    * TO:   S-curve center at x=2000px (leftmost dip at 1940px, past any laptop/FHD edge).
@@ -158,6 +164,23 @@
   to {
     clip-path: path(
       'M 2000 0 C 2080 150, 2080 300, 2000 450 C 1920 600, 1920 750, 2000 900 L 0 9999 L 0 0 Z'
+    );
+  }
+}
+
+@keyframes vt-spine-right-to-left {
+  /*
+   * Same S-curve as vt-spine-left-to-right, moving in reverse and clipping
+   * the opposite side so the light theme is revealed from right to left.
+   */
+  from {
+    clip-path: path(
+      'M 2000 0 C 2080 150, 2080 300, 2000 450 C 1920 600, 1920 750, 2000 900 L 9999 9999 L 9999 0 Z'
+    );
+  }
+  to {
+    clip-path: path(
+      'M -70 0 C 10 150, 10 300, -70 450 C -150 600, -150 750, -70 900 L 9999 9999 L 9999 0 Z'
     );
   }
 }
