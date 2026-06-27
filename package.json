@@ -7,6 +7,7 @@
     "build": "node scripts/generate-environment.mjs && node scripts/generate-ngsw-config.mjs && node scripts/generate-version.mjs && node scripts/generate-sitemap.mjs && ng build",
     "generate:version": "node scripts/generate-version.mjs",
     "generate:sitemap": "node scripts/generate-sitemap.mjs",
+    "generate:icons": "node scripts/generate-icons.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "format": "prettier --write .",
@@ -50,7 +51,9 @@
     "jsdom": "^27.1.0",
     "postcss": "^8.5.3",
     "prettier": "^3.8.3",
+    "png-to-ico": "^2.1.8",
     "prettier-plugin-tailwindcss": "^0.8.0",
+    "sharp": "^0.34.5",
     "tailwindcss": "^4.1.12",
     "typescript": "~5.9.2",
     "vitest": "^4.0.8"
