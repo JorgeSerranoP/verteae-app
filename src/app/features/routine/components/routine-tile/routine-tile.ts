@@ -1,5 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
-import { Routine } from '../../../../shared/models/exercise.model';
+import { Routine } from '../../../../shared/models/routine.model';
 import { getEstimatedMinutes } from '../../../../shared/utils/exercise.utils';
 
 @Component({

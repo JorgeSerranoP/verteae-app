@@ -1,9 +1,7 @@
 import { effect, Injectable, signal } from '@angular/core';
-import type { Goal } from '../models/exercise.model';
+import { GOAL_VALUES, type Goal } from '../models/user.model';
 
-export type { Goal } from '../models/exercise.model';
-
-const VALID_GOALS: Goal[] = ['posture', 'mobility', 'stress', 'habits'];
+const VALID_GOALS: readonly Goal[] = GOAL_VALUES;
 
 const STORAGE_KEY = 'align.user';
 

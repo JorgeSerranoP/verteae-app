@@ -1,10 +1,9 @@
 import { effect, inject, Injectable, Signal, signal } from '@angular/core';
 import { SwPush } from '@angular/service-worker';
 import { environment } from '../../../environments/environment';
+import { PushPermissionState } from '../models/push.model';
 import { SettingsService } from './settings.service';
 import { SupabaseService } from './supabase.service';
-
-export type PushPermissionState = NotificationPermission | 'unsupported';
 
 @Injectable({ providedIn: 'root' })
 export class PushService {

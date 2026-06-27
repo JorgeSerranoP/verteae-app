@@ -1,4 +1,4 @@
-import { Routine } from '../models/exercise.model';
+import { Routine } from '../models/routine.model';
 import { getExercises } from './exercises.data';
 
 export const ROUTINES: Routine[] = [

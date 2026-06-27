@@ -1,8 +1,7 @@
 import { effect, Injectable, signal } from '@angular/core';
+import { DIFFICULTY_VALUES, type Difficulty } from '../models/settings.model';
 
-export type Difficulty = 'easy' | 'medium' | 'hard';
-
-const VALID_DIFFICULTIES: Difficulty[] = ['easy', 'medium', 'hard'];
+const VALID_DIFFICULTIES: readonly Difficulty[] = DIFFICULTY_VALUES;
 const DEFAULT_ACTIVE_DAYS = [true, true, true, true, true, false, false] as const;
 
 const STORAGE_KEY = 'align.settings';

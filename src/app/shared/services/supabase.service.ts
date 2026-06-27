@@ -1,7 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 import { createClient, Session, SupabaseClient, User } from '@supabase/supabase-js';
 import { environment } from '../../../environments/environment';
-import type { Goal } from './user.service';
+import type { Goal } from '../models/user.model';
 
 export interface ProfileData {
   name: string | null;

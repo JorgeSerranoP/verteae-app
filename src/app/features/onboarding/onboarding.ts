@@ -1,8 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { Goal, UserService } from '../../shared/services/user.service';
+import { Goal } from '../../shared/models/user.model';
 import { SettingsService } from '../../shared/services/settings.service';
 import { SupabaseService } from '../../shared/services/supabase.service';
+import { UserService } from '../../shared/services/user.service';
 import { OnboardingStepIntro } from './components/step-intro/step-intro';
 import { OnboardingStepGoal } from './components/step-goal/step-goal';
 import { OnboardingStepTimeOfDay } from './components/step-time-of-day/step-time-of-day';

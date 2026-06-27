@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { PageHeader } from '../../shared/components/page-header/page-header';
-import { Routine as RoutineModel } from '../../shared/models/exercise.model';
+import { Routine as RoutineModel } from '../../shared/models/routine.model';
 import { RoutineService } from '../../shared/services/routine.service';
 import { RoutineTile } from './components/routine-tile/routine-tile';
 

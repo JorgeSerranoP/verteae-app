@@ -1,21 +1,15 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
+import { type Goal } from '../models/user.model';
 import {
-  Goal,
   ROUTINE_FOCUS_LABELS,
   ROUTINE_FOCUS_ORDER,
   Routine,
-  RoutineFocus,
+  RoutineFocusGroup,
   RoutineTimeOfDay,
-} from '../models/exercise.model';
+} from '../models/routine.model';
 import { RoutineDataService } from './routine-data.service';
 import { SettingsService } from './settings.service';
 import { UserService } from './user.service';
-
-export interface RoutineFocusGroup {
-  focus: RoutineFocus;
-  label: string;
-  routines: Routine[];
-}
 
 @Injectable({ providedIn: 'root' })
 export class RoutineService {
