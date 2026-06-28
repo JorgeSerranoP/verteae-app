@@ -7,12 +7,7 @@
       "installMode": "prefetch",
       "updateMode": "prefetch",
       "resources": {
-        "files": [
-          "/favicon.ico",
-          "/index.html",
-          "/*.css",
-          "/*.js"
-        ]
+        "files": ["/favicon.ico", "/index.html", "/*.css", "/*.js"]
       }
     },
     {
@@ -27,7 +22,7 @@
           "/site.webmanifest",
           "/robots.txt",
           "/sitemap.xml",
-          "/fonts/*.ttf"
+          "/fonts/*.woff2"
         ]
       }
     }
@@ -35,9 +30,7 @@
   "dataGroups": [
     {
       "name": "supabase-api",
-      "urls": [
-        "https://example.supabase.co/**"
-      ],
+      "urls": ["https://example.supabase.co/**"],
       "cacheConfig": {
         "strategy": "freshness",
         "maxSize": 100,

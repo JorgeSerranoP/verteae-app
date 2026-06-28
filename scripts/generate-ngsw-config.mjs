@@ -37,7 +37,7 @@ const config = {
           '/site.webmanifest',
           '/robots.txt',
           '/sitemap.xml',
-          '/fonts/*.ttf',
+          '/fonts/*.woff2',
         ],
       },
     },
