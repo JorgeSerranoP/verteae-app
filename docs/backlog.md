@@ -32,19 +32,21 @@
 
 ## 1. Infraestructura y proceso
 
-### INFRA-01 — Configurar ESLint (`@angular-eslint` + `typescript-eslint`)
+### INFRA-01 — Configurar ESLint (`@angular-eslint` + `typescript-eslint`) ✅
 
-- **Descripción.** No existe configuración de lint (`rg eslint` no devuelve nada, `angular.json` no declara `lint`, `package.json` no incluye `@angular-eslint/*`).
+- **Estado.** Hecho (2026-06-28).
+- **Descripción.** Configuración flat en `eslint.config.js`: `@eslint/js` recommended, `typescript-eslint` (recommended + stylistic), `angular-eslint` (`tsRecommended`, `templateRecommended`, `templateAccessibility`), `eslint-config-prettier`, reglas de selectores `app-*`, `@angular-eslint/sort-lifecycle-methods`. Target `lint` en `angular.json`; script `npm run lint`. Errores iniciales corregidos; helper `parseStoredJson` en `shared/utils/storage.utils.ts`.
 - **Evidencia.** Arch §6.3.
-- **Impacto.** Detecta automáticamente muchos de los problemas listados (selectores duplicados, `any`, dead code, accesibilidad básica de plantillas). Es la pieza más esperable en una codebase profesional.
-- **Esfuerzo.** Bajo · **Prioridad.** P0.
+- **Impacto.** Detecta automáticamente muchos de los problemas listados (selectores, outputs nativos, accesibilidad básica de plantillas, lifecycle hooks).
+- **Esfuerzo.** Bajo · **Prioridad.** ~~P0~~ cerrado.
 
-### INFRA-02 — Pipeline mínima de CI (`format:check`, `lint`, `test`, `build`)
+### INFRA-02 — Pipeline mínima de CI (`format:check`, `lint`, `build`) ✅
 
-- **Descripción.** El único workflow visible (`.github/workflows/version-bump.yml`) solo bumpea versión. Las convenciones documentadas en `AGENTS.md` no se verifican en PR.
+- **Estado.** Hecho (2026-06-28). Tests omitidos de forma explícita hasta **INFRA-03**.
+- **Descripción.** Workflow `.github/workflows/ci.yml`: dispara en `push` y `pull_request` a `main`; job único `verify` con `npm ci` → `format:check` → `lint` → `build`. Secrets de repositorio `SUPABASE_URL` y `SUPABASE_ANON_KEY`. Flujo actual del proyecto: push directo a `main` (solo dev); CI como red de seguridad paralela a Vercel.
 - **Evidencia.** Arch §6.5.
-- **Impacto.** Sin CI, las normas se erosionan en cada PR. Una matriz `npm ci && npm run format:check && npm test && npm run build` evita regresiones por <30 min de configuración.
-- **Esfuerzo.** Bajo · **Prioridad.** P0.
+- **Impacto.** Las convenciones de `AGENTS.md` (formato, lint, build) se verifican en cada push a `main`. Añadir `npm test` cuando **INFRA-03** deje la suite en verde.
+- **Esfuerzo.** Bajo · **Prioridad.** ~~P0~~ cerrado (pendiente incluir tests).
 
 ### INFRA-03 — Resucitar tests (Vitest) — spec único roto, cobertura cero
 
@@ -615,14 +617,14 @@ Ordenados combinando **impacto en el usuario** + **riesgo técnico** + **quick w
 |---|---|---|---|---|---|
 | 1 | **ARCH-01** — Fire-and-forget + bug del `name` no persistido | Arquitectura | Bajo | P0 | Pérdida silenciosa de datos del usuario (bug real, no hipótesis). Quick win. |
 | 2 | **UX-01** — Toast/snackbar global + `ErrorHandler` | UX/UI | Medio | P0 | Cierra el bucle de errores que hoy se pierden; pieza mandatoria. |
-| 3 | **INFRA-01 + INFRA-02** — ESLint + CI mínima | Infraestructura | Bajo | P0 | Detecta automáticamente decenas de hallazgos y previene regresiones futuras. |
-| 4 | **INFRA-03** — Resucitar tests (spec roto, cobertura cero) | Infraestructura | Medio | P0 | Sin red de seguridad cualquier refactor es arriesgado; las utilidades son trivialmente testeables. |
-| 5 | **PERF-01** — Migrar fuentes a WOFF2 + subset Latin | Rendimiento | Bajo | P0 | Mejor ROI para LCP/CLS en mobile. |
-| 6 | **SEC-01** — Cabeceras de seguridad (CSP, etc.) en `vercel.json` | Seguridad | Bajo–Medio | P1 | Postura de seguridad y Lighthouse, coste runtime cero. |
-| 7 | **ARCH-02** — Romper `SupabaseService` en repositorios | Arquitectura | Medio | P1 | Habilita testing, observabilidad y tipado generado (BACK-01). Decisión arquitectónica que desbloquea el resto del refactor. |
-| 8 | **FE-01** — `nav-bar` componente data-driven | Frontend | Bajo | P1 | Mayor concentración de duplicación visible; previene divergencias (`routerLinkActiveOptions`). |
-| 9 | **PERF-02 + PERF-03 + PERF-04** — `preload` fuentes + `preconnect` Supabase + `withPreloading(PreloadAllModules)` | Rendimiento | Bajo | P1 | Tres líneas, ganancia clara en TTI / navegación. |
-| 10 | **A11Y-01** — Skip link + `tabindex="-1"` en `<main>` + focus management post-navegación | Accesibilidad | Bajo | P1 | Falla WCAG 2.4.1 y patrón APG; trivial de aplicar. |
+| 3 | **INFRA-03** — Resucitar tests (spec roto, cobertura cero) | Infraestructura | Medio | P0 | Sin red de seguridad cualquier refactor es arriesgado; desbloquea `npm test` en CI. |
+| 4 | **PERF-01** — Migrar fuentes a WOFF2 + subset Latin | Rendimiento | Bajo | P0 | Mejor ROI para LCP/CLS en mobile. |
+| 5 | **SEC-01** — Cabeceras de seguridad (CSP, etc.) en `vercel.json` | Seguridad | Bajo–Medio | P1 | Postura de seguridad y Lighthouse, coste runtime cero. |
+| 6 | **ARCH-02** — Romper `SupabaseService` en repositorios | Arquitectura | Medio | P1 | Habilita testing, observabilidad y tipado generado (BACK-01). Decisión arquitectónica que desbloquea el resto del refactor. |
+| 7 | **FE-01** — `nav-bar` componente data-driven | Frontend | Bajo | P1 | Mayor concentración de duplicación visible; previene divergencias (`routerLinkActiveOptions`). |
+| 8 | **PERF-02 + PERF-03 + PERF-04** — `preload` fuentes + `preconnect` Supabase + `withPreloading(PreloadAllModules)` | Rendimiento | Bajo | P1 | Tres líneas, ganancia clara en TTI / navegación. |
+| 9 | **A11Y-01** — Skip link + `tabindex="-1"` en `<main>` + focus management post-navegación | Accesibilidad | Bajo | P1 | Falla WCAG 2.4.1 y patrón APG; trivial de aplicar. |
+| 10 | **INFRA-05** — Limpiar dependencias y assets sin uso (`Icon.png`, `heroicons`) | Infraestructura | Bajo | P1 | ~2 MB innecesarios en cada deploy; quick win de peso. |
 
 ### 10.2 Quick wins (alto impacto, bajo esfuerzo)
 
@@ -638,9 +640,7 @@ Ejecutar antes de cualquier refactor estructural:
 - **ARCH-04** — Banner de update SW en vez de `reload()` automático.
 - **ARCH-01** — Persistir el `name` y reemplazar fire-and-forget por `await` + manejo de error.
 - **INFRA-05** — Borrar `public/Icon.png` (2 MB) y/o eliminar `heroicons` si no se usa.
-- **INFRA-03 (parcial)** — Borrar el `app.spec.ts` roto y añadir tests a `calendar.utils` / `exercise.utils` / `progress.service`.
-- **INFRA-01** — `npm i -D @angular-eslint/* typescript-eslint` + `eslint.config.js` base.
-- **INFRA-02** — Workflow `ci.yml` con `format:check`, `lint`, `test`, `build`.
+- **INFRA-03 (parcial)** — Arreglar `app.spec.ts` (mock `matchMedia`), añadir tests a `calendar.utils` / `exercise.utils` / `progress.service`; luego activar `npm test` en `ci.yml`.
 - **FE-01** — Refactor `nav-bar` a `@for` sobre array de tabs.
 - **FE-06** — `TimeService.now` compartido y actualizado por minuto.
 - **FE-09 (parcial)** — Envolver `feedback` y `account-link` en `<form>` con `type="submit"`.
