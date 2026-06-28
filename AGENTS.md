@@ -4,13 +4,13 @@ Posture & mobility wellness app built with Angular 21 (standalone, signals-first
 
 ## Commands
 
-| Task         | Command                             |
-| ------------ | ----------------------------------- |
-| Dev server   | `npm start` (http://localhost:4200) |
+| Task         | Command                                                                                       |
+| ------------ | --------------------------------------------------------------------------------------------- |
+| Dev server   | `npm start` (http://localhost:4200)                                                           |
 | Build        | `npm run build` (requires `SUPABASE_URL`, `SUPABASE_ANON_KEY`; see [Deployment](#deployment)) |
-| Test         | `npm test` (Vitest via `ng test`)   |
-| Format       | `npm run format` (Prettier)         |
-| Format check | `npm run format:check`              |
+| Test         | `npm test` (Vitest via `ng test`)                                                             |
+| Format       | `npm run format` (Prettier)                                                                   |
+| Format check | `npm run format:check`                                                                        |
 
 ## Architecture
 
@@ -59,10 +59,10 @@ features/
 
 Some features expose lazy sub-routes as **sibling folders** at the feature root (not inside `components/`):
 
-| Feature   | Tab route   | Deep routes (folder → class)                                                                 |
-| --------- | ----------- | -------------------------------------------------------------------------------------------- |
-| `routine` | `/routine`  | `session/` → `RoutineSession` (`app-routine-session`)                                        |
-| `settings`| `/settings` | `account-link/`, `faq/`, `contact/`, `feedback/`, `privacy/`, `terms/` → `Settings*` classes |
+| Feature    | Tab route   | Deep routes (folder → class)                                                                 |
+| ---------- | ----------- | -------------------------------------------------------------------------------------------- |
+| `routine`  | `/routine`  | `session/` → `RoutineSession` (`app-routine-session`)                                        |
+| `settings` | `/settings` | `account-link/`, `faq/`, `contact/`, `feedback/`, `privacy/`, `terms/` → `Settings*` classes |
 
 Rules for deep routes:
 
@@ -222,33 +222,33 @@ Browser talks **directly** to Supabase via `@supabase/supabase-js` and the **ano
 
 ### Vercel project settings
 
-| Setting            | Value                                  |
-| ------------------ | -------------------------------------- |
-| Framework          | Angular                                |
-| Build Command      | `npm run build`                        |
-| Output Directory   | `dist/app-correccion-postural/browser` |
-| Install Command    | `npm ci`                               |
-| Production Branch  | `main`                                 |
+| Setting           | Value                                  |
+| ----------------- | -------------------------------------- |
+| Framework         | Angular                                |
+| Build Command     | `npm run build`                        |
+| Output Directory  | `dist/app-correccion-postural/browser` |
+| Install Command   | `npm ci`                               |
+| Production Branch | `main`                                 |
 
 [`vercel.json`](./vercel.json): SPA rewrite (`/(.*)` → `/index.html`) + PWA cache headers.
 
 ### Environment configuration
 
-| File | Purpose |
-| ---- | ------- |
-| [`src/environments/environment.example.ts`](./src/environments/environment.example.ts) | Template — copy to `environment.ts` for local dev |
-| `src/environments/environment.ts` | **Gitignored.** Local: copy from example. CI/Vercel: **generated** by `scripts/generate-environment.mjs` before build |
+| File                                                                                   | Purpose                                                                                                               |
+| -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| [`src/environments/environment.example.ts`](./src/environments/environment.example.ts) | Template — copy to `environment.ts` for local dev                                                                     |
+| `src/environments/environment.ts`                                                      | **Gitignored.** Local: copy from example. CI/Vercel: **generated** by `scripts/generate-environment.mjs` before build |
 
 All services import `environment` from `src/environments/environment.ts`. Imports must stay on that path — the build script writes the file; do **not** use `fileReplacements` to swap in a separate prod file (TypeScript resolves the module before replacement).
 
 **Vercel environment variables:**
 
-| Variable | Required | Scope | Maps to |
-| -------- | -------- | ----- | ------- |
-| `SUPABASE_URL` | yes | Production + Preview | `environment.supabaseUrl` |
-| `SUPABASE_ANON_KEY` | yes | Production + Preview | `environment.supabaseKey` (anon/publishable key — **never** `service_role`) |
-| `VAPID_PUBLIC_KEY` | no | Production + Preview | `environment.vapidPublicKey` |
-| `SITE_URL` | no | Production recommended | `environment.siteUrl`; previews fall back to `https://${VERCEL_URL}` |
+| Variable            | Required | Scope                  | Maps to                                                                     |
+| ------------------- | -------- | ---------------------- | --------------------------------------------------------------------------- |
+| `SUPABASE_URL`      | yes      | Production + Preview   | `environment.supabaseUrl`                                                   |
+| `SUPABASE_ANON_KEY` | yes      | Production + Preview   | `environment.supabaseKey` (anon/publishable key — **never** `service_role`) |
+| `VAPID_PUBLIC_KEY`  | no       | Production + Preview   | `environment.vapidPublicKey`                                                |
+| `SITE_URL`          | no       | Production recommended | `environment.siteUrl`; previews fall back to `https://${VERCEL_URL}`        |
 
 Local `ng serve` uses gitignored `environment.ts` only — no env vars needed. Local `npm run build` requires the same vars as Vercel.
 
@@ -289,19 +289,19 @@ The next ordinary feature/fix merge to `main` resumes automatic **patch** bumps 
 
 Use [Conventional Commits](https://www.conventionalcommits.org/) in **English** for clarity in git history (UI copy stays Spanish):
 
-| Prefix | Use for | Example |
-| ------ | ------- | ------- |
-| `feat:` | New user-facing capability | `feat: add push reminder toggle` |
-| `fix:` | Bug fix | `fix: prevent double session save` |
-| `refactor:` | Code change, same behaviour | `refactor: extract calendar utils` |
-| `chore:` | Tooling, deps, CI (not release bumps) | `chore: update tailwind` |
-| `docs:` | Documentation only | `docs: expand deployment section` |
+| Prefix      | Use for                               | Example                            |
+| ----------- | ------------------------------------- | ---------------------------------- |
+| `feat:`     | New user-facing capability            | `feat: add push reminder toggle`   |
+| `fix:`      | Bug fix                               | `fix: prevent double session save` |
+| `refactor:` | Code change, same behaviour           | `refactor: extract calendar utils` |
+| `chore:`    | Tooling, deps, CI (not release bumps) | `chore: update tailwind`           |
+| `docs:`     | Documentation only                    | `docs: expand deployment section`  |
 
 **Do not** use `chore(release):` except for version bumps (`npm version … -m "chore(release): bump version to %s"`). That prefix tells the version workflow to skip auto patch.
 
 Optional scope: `feat(settings): …`, `fix(routine): …`.
 
-Body: explain *why* when the subject alone is not enough. Keep the first line ≤ 72 characters.
+Body: explain _why_ when the subject alone is not enough. Keep the first line ≤ 72 characters.
 
 ### Supabase (backend)
 
@@ -325,21 +325,21 @@ Settings (reminders on) → PushService → push_subscriptions (Supabase)
 pg_cron (every minute) → send-push-notifications Edge Function → web-push → device
 ```
 
-| Piece | Location |
-| ----- | -------- |
-| Client subscription | [`src/app/shared/services/push.service.ts`](./src/app/shared/services/push.service.ts) |
-| Persist subscription | `SupabaseService.savePushSubscription()` → `push_subscriptions` |
-| Edge Function | [`supabase/functions/send-push-notifications/index.ts`](./supabase/functions/send-push-notifications/index.ts) |
-| Cron job | `align-send-push-notifications` (`* * * * *`) — migration `20260603190826_pg_cron_send_push_notifications.sql` |
-| Migrations | `20260603185808_push_subscriptions.sql`, `20260603190631_push_subscriptions_add_active_days_timezone.sql` |
+| Piece                | Location                                                                                                       |
+| -------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Client subscription  | [`src/app/shared/services/push.service.ts`](./src/app/shared/services/push.service.ts)                         |
+| Persist subscription | `SupabaseService.savePushSubscription()` → `push_subscriptions`                                                |
+| Edge Function        | [`supabase/functions/send-push-notifications/index.ts`](./supabase/functions/send-push-notifications/index.ts) |
+| Cron job             | `align-send-push-notifications` (`* * * * *`) — migration `20260603190826_pg_cron_send_push_notifications.sql` |
+| Migrations           | `20260603185808_push_subscriptions.sql`, `20260603190631_push_subscriptions_add_active_days_timezone.sql`      |
 
 **Secrets (Supabase Dashboard → Edge Functions → send-push-notifications → Secrets):**
 
-| Secret | Also needed in |
-| ------ | -------------- |
-| `VAPID_PUBLIC_KEY` | Vercel env `VAPID_PUBLIC_KEY` (client subscription) |
-| `VAPID_PRIVATE_KEY` | Edge Function only |
-| `CRON_SECRET` | Must match `x-cron-secret` header in the pg_cron job |
+| Secret              | Also needed in                                       |
+| ------------------- | ---------------------------------------------------- |
+| `VAPID_PUBLIC_KEY`  | Vercel env `VAPID_PUBLIC_KEY` (client subscription)  |
+| `VAPID_PRIVATE_KEY` | Edge Function only                                   |
+| `CRON_SECRET`       | Must match `x-cron-secret` header in the pg_cron job |
 
 The function is invoked **only** by pg_cron (`verify_jwt = false` in [`supabase/config.toml`](./supabase/config.toml)); it checks `x-cron-secret` manually. Sends when local `reminder_time` (user timezone) matches the current minute and `active_days[dayIndex]` is true.
 
@@ -349,13 +349,13 @@ Push requires **HTTPS + production build** (service worker). Not available on `n
 
 Configured in Supabase Dashboard, not in repo:
 
-| Setting | Location | Production values |
-| ------- | -------- | ----------------- |
-| Site URL | Authentication → URL Configuration | `https://app-correccion-postural.vercel.app` |
-| Redirect URLs | same | `https://app-correccion-postural.vercel.app/**`, `https://*.vercel.app/**` |
-| Google OAuth | Authentication → Providers → Google | Enable + Client ID/Secret from [Google Cloud Console](https://console.cloud.google.com) |
-| Google redirect URI | Google Cloud → OAuth client (Web) | `https://<project-ref>.supabase.co/auth/v1/callback` |
-| Email / Magic Link | Authentication → Providers → Email | Enable if using `linkWithMagicLink()` |
+| Setting             | Location                            | Production values                                                                       |
+| ------------------- | ----------------------------------- | --------------------------------------------------------------------------------------- |
+| Site URL            | Authentication → URL Configuration  | `https://app-correccion-postural.vercel.app`                                            |
+| Redirect URLs       | same                                | `https://app-correccion-postural.vercel.app/**`, `https://*.vercel.app/**`              |
+| Google OAuth        | Authentication → Providers → Google | Enable + Client ID/Secret from [Google Cloud Console](https://console.cloud.google.com) |
+| Google redirect URI | Google Cloud → OAuth client (Web)   | `https://<project-ref>.supabase.co/auth/v1/callback`                                    |
+| Email / Magic Link  | Authentication → Providers → Email  | Enable if using `linkWithMagicLink()`                                                   |
 
 Google OAuth is free (credentials only). `linkWithGoogle()` redirects to `/settings/account` after link (`SupabaseService.linkWithGoogle()`).
 
@@ -368,23 +368,23 @@ Google OAuth is free (credentials only). `linkWithGoogle()` redirects to `/setti
 
 ### Not yet deployed / future
 
-| Item | Status |
-| ---- | ------ |
-| Supabase local dev | CLI + Docker — separate from production (Phase 6) |
-| Supabase Branching | Pro plan — isolated DB preview per PR |
-| Custom domain | Optional; currently `*.vercel.app` |
+| Item                          | Status                                                                                                                           |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Supabase local dev            | CLI + Docker — separate from production (Phase 6)                                                                                |
+| Supabase Branching            | Pro plan — isolated DB preview per PR                                                                                            |
+| Custom domain                 | Optional; currently `*.vercel.app`                                                                                               |
 | Older base migrations in repo | `profiles` / `sessions` exist on remote but predate repo-tracked migrations — pull with `supabase db pull` when setting up local |
 
 ### Deployment troubleshooting
 
-| Symptom | Likely cause |
-| ------- | ------------ |
-| `Could not resolve .../environment` on Vercel | Build script did not run or env vars missing; ensure `npm run build` generates `environment.ts` (not a separate gitignored prod file with `fileReplacements`) |
-| `Unsupported provider: provider is not enabled` | Google (or Email) provider disabled in Supabase → Providers |
-| Google `redirect_uri_mismatch` | Missing `https://<ref>.supabase.co/auth/v1/callback` in Google Cloud OAuth client |
-| OAuth works locally but not on Vercel | Redirect URLs / Site URL not set for production domain in Supabase Auth |
-| 404 on deep route refresh | Missing SPA rewrite in `vercel.json` |
-| Stale PWA after deploy | `index.html` / service worker cached — check `vercel.json` cache headers |
-| Push subscription fails on Vercel | `VAPID_PUBLIC_KEY` missing or mismatched vs Edge Function secret |
-| No push received at reminder time | Check `push_subscriptions` row, active day, exact minute match; cron/Edge Function logs in Supabase Dashboard |
-| Edge Function 401 | `CRON_SECRET` mismatch between cron job header and function secret |
+| Symptom                                         | Likely cause                                                                                                                                                  |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Could not resolve .../environment` on Vercel   | Build script did not run or env vars missing; ensure `npm run build` generates `environment.ts` (not a separate gitignored prod file with `fileReplacements`) |
+| `Unsupported provider: provider is not enabled` | Google (or Email) provider disabled in Supabase → Providers                                                                                                   |
+| Google `redirect_uri_mismatch`                  | Missing `https://<ref>.supabase.co/auth/v1/callback` in Google Cloud OAuth client                                                                             |
+| OAuth works locally but not on Vercel           | Redirect URLs / Site URL not set for production domain in Supabase Auth                                                                                       |
+| 404 on deep route refresh                       | Missing SPA rewrite in `vercel.json`                                                                                                                          |
+| Stale PWA after deploy                          | `index.html` / service worker cached — check `vercel.json` cache headers                                                                                      |
+| Push subscription fails on Vercel               | `VAPID_PUBLIC_KEY` missing or mismatched vs Edge Function secret                                                                                              |
+| No push received at reminder time               | Check `push_subscriptions` row, active day, exact minute match; cron/Edge Function logs in Supabase Dashboard                                                 |
+| Edge Function 401                               | `CRON_SECRET` mismatch between cron job header and function secret                                                                                            |

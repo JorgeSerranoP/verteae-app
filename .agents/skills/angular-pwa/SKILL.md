@@ -1,6 +1,6 @@
 ---
 name: angular-pwa
-description: "ALWAYS use when working with Angular PWA, service workers, offline support, manifest, or web app installation in Angular applications."
+description: 'ALWAYS use when working with Angular PWA, service workers, offline support, manifest, or web app installation in Angular applications.'
 metadata:
   version: 21.0.0
   generated_by: oguzhancart
@@ -43,12 +43,7 @@ ng add @angular/pwa
       "name": "app",
       "installMode": "prefetch",
       "resources": {
-        "files": [
-          "/favicon.ico",
-          "/index.html",
-          "/*.css",
-          "/*.js"
-        ]
+        "files": ["/favicon.ico", "/index.html", "/*.css", "/*.js"]
       }
     },
     {
@@ -56,10 +51,7 @@ ng add @angular/pwa
       "installMode": "lazy",
       "updateMode": "prefetch",
       "resources": {
-        "files": [
-          "/assets/**",
-          "/*.(svg|cur|jpg|jpeg|png)"
-        ]
+        "files": ["/assets/**", "/*.(svg|cur|jpg|jpeg|png)"]
       }
     }
   ],

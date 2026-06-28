@@ -31,12 +31,14 @@ export const SEO_ROUTE_CONFIG: Record<string, RouteSeoConfig> = {
   },
   home: {
     title: 'Inicio | Align',
-    description: 'Tu rutina de postura y movilidad de hoy. Sigue tu progreso semanal y mantén la constancia.',
+    description:
+      'Tu rutina de postura y movilidad de hoy. Sigue tu progreso semanal y mantén la constancia.',
     robots: 'noindex, nofollow',
   },
   routine: {
     title: 'Elige tu rutina | Align',
-    description: 'Selecciona la sesión de movilidad y corrección postural que mejor encaje con tu día.',
+    description:
+      'Selecciona la sesión de movilidad y corrección postural que mejor encaje con tu día.',
     robots: 'noindex, nofollow',
   },
   'routine/session': {

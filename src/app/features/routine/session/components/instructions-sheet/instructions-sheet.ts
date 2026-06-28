@@ -1,18 +1,7 @@
-import {
-  Component,
-  computed,
-  effect,
-  ElementRef,
-  input,
-  output,
-  viewChild,
-} from '@angular/core';
+import { Component, computed, effect, ElementRef, input, output, viewChild } from '@angular/core';
 import { Exercise } from '../../../../../shared/models/exercise.model';
 import { AppButton } from '../../../../../shared/components/button/button';
-import {
-  focusFirstElement,
-  handleDialogKeydown,
-} from '../../../../../shared/utils/dialog.utils';
+import { focusFirstElement, handleDialogKeydown } from '../../../../../shared/utils/dialog.utils';
 
 @Component({
   selector: 'app-routine-session-instructions-sheet',

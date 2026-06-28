@@ -16,8 +16,7 @@ export const settingsRoutes: Routes = [
   },
   {
     path: 'settings/account',
-    loadComponent: () =>
-      import('./account-link/account-link').then((m) => m.SettingsAccountLink),
+    loadComponent: () => import('./account-link/account-link').then((m) => m.SettingsAccountLink),
   },
   {
     path: 'settings/feedback',

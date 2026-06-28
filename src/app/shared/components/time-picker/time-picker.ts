@@ -8,10 +8,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import {
-  focusFirstElement,
-  handleDialogKeydown,
-} from '../../utils/dialog.utils';
+import { focusFirstElement, handleDialogKeydown } from '../../utils/dialog.utils';
 
 @Component({
   selector: 'app-time-picker',

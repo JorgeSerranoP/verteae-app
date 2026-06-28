@@ -31,10 +31,7 @@ const pngSizes = [
 ];
 
 for (const { name, size } of pngSizes) {
-  await sharp(squareSvg, { density: 300 })
-    .resize(size, size)
-    .png()
-    .toFile(join(publicDir, name));
+  await sharp(squareSvg, { density: 300 }).resize(size, size).png().toFile(join(publicDir, name));
   console.log(`Wrote ${name}`);
 }
 
