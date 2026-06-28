@@ -12,7 +12,9 @@
     "test": "ng test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "lint": "ng lint"
+    "lint": "ng lint",
+    "verify": "npm run format:check && npm run lint",
+    "prepare": "git config core.hooksPath .githooks"
   },
   "prettier": {
     "printWidth": 100,

@@ -1,0 +1,14 @@
+#!/usr/bin/env sh
+set -e
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ -z "$remote_ref" ] && continue
+
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "→ Verificando formato y lint antes de push a main..."
+    npm run format:check
+    npm run lint
+  fi
+done
+
+exit 0

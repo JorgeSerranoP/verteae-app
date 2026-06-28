@@ -1,0 +1,11 @@
+#!/usr/bin/env sh
+set -e
+
+files=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$files" ] && exit 0
+
+echo "→ Prettier (archivos en staging)..."
+echo "$files" | xargs npx prettier --write --ignore-unknown
+echo "$files" | xargs git add --
+
+exit 0
