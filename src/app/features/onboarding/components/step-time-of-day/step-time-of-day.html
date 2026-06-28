@@ -16,7 +16,7 @@
           [description]="option.sublabel"
           [badge]="option.time"
           [selected]="localValue() === option.time"
-          (select)="select(option.time)"
+          (optionSelect)="select(option.time)"
         >
           <ng-container icon>
             @if (option.icon === 'morning') {

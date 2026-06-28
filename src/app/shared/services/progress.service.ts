@@ -1,6 +1,7 @@
 import { computed, effect, Injectable, signal } from '@angular/core';
 import { DayState } from '../models/progress.model';
 import { getDaysInMonth, getMondayOf, toDateKey } from '../utils/calendar.utils';
+import { parseStoredJson } from '../utils/storage.utils';
 
 const STORAGE_KEY = 'align.progress';
 
@@ -22,27 +23,21 @@ export class ProgressService {
   readonly completedDates = this._completedDates.asReadonly();
 
   constructor() {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const data = JSON.parse(saved) as string[] | ProgressStorage;
-        if (Array.isArray(data)) {
-          this._completedDates.set(new Set(data));
-        } else {
-          if (Array.isArray(data.dates)) this._completedDates.set(new Set(data.dates));
-          if (data.durations && typeof data.durations === 'object') {
-            this._sessionDurations.set(
-              new Map(
-                Object.entries(data.durations).map(([date, seconds]) => [
-                  date,
-                  Number(seconds),
-                ]),
-              ),
-            );
-          }
+    const data = parseStoredJson<string[] | ProgressStorage>(localStorage.getItem(STORAGE_KEY));
+    if (data) {
+      if (Array.isArray(data)) {
+        this._completedDates.set(new Set(data));
+      } else {
+        if (Array.isArray(data.dates)) this._completedDates.set(new Set(data.dates));
+        if (data.durations && typeof data.durations === 'object') {
+          this._sessionDurations.set(
+            new Map(
+              Object.entries(data.durations).map(([date, seconds]) => [date, Number(seconds)]),
+            ),
+          );
         }
       }
-    } catch {}
+    }
 
     effect(() => {
       const payload: ProgressStorage = {

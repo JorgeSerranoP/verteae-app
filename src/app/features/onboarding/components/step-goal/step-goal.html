@@ -15,7 +15,7 @@
           [label]="option.label"
           [description]="option.description"
           [selected]="localValue() === option.value"
-          (select)="select(option.value)"
+          (optionSelect)="select(option.value)"
         >
           <ng-container icon>
             @if (option.icon === 'posture') {

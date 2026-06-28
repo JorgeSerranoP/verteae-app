@@ -10,5 +10,5 @@ export class OnboardingOptionCard {
   readonly badge = input<string>('');
   readonly selected = input.required<boolean>();
 
-  readonly select = output<void>();
+  readonly optionSelect = output<void>();
 }

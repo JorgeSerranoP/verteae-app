@@ -1,5 +1,6 @@
 import { effect, Injectable, signal } from '@angular/core';
 import { GOAL_VALUES, type Goal } from '../models/user.model';
+import { parseStoredJson } from '../utils/storage.utils';
 
 const VALID_GOALS: readonly Goal[] = GOAL_VALUES;
 
@@ -16,17 +17,18 @@ export class UserService {
   readonly onboardingCompleted = this._onboardingCompleted.asReadonly();
 
   constructor() {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const data = JSON.parse(saved);
-        if (data.name) this._name.set(data.name);
-        if (VALID_GOALS.includes(data.goal)) this._goal.set(data.goal);
-        if (typeof data.onboardingCompleted === 'boolean') {
-          this._onboardingCompleted.set(data.onboardingCompleted);
-        }
+    const data = parseStoredJson<{
+      name?: string;
+      goal?: Goal;
+      onboardingCompleted?: boolean;
+    }>(localStorage.getItem(STORAGE_KEY));
+    if (data) {
+      if (data.name) this._name.set(data.name);
+      if (data.goal && VALID_GOALS.includes(data.goal)) this._goal.set(data.goal);
+      if (typeof data.onboardingCompleted === 'boolean') {
+        this._onboardingCompleted.set(data.onboardingCompleted);
       }
-    } catch {}
+    }
 
     effect(() => {
       localStorage.setItem(
