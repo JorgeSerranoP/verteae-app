@@ -381,12 +381,13 @@
 
 ## 4. Rendimiento
 
-### PERF-01 — Migrar fuentes de TTF a WOFF2 (+ subset Latin)
+### PERF-01 — Migrar fuentes de TTF a WOFF2 (+ subset Latin) ✅
 
-- **Descripción.** `public/fonts/` contiene 6 archivos `.ttf` (~285 KB); `styles.css` declara `format('truetype')`. WOFF2 reduce el peso un 60–70 % y es soportado por todos los navegadores modernos. Subdividir por `unicode-range` Latin (la app es solo es-ES) ahorra aún más.
+- **Estado.** Hecho (2026-06-28).
+- **Descripción.** `public/fonts/` servía 6 `.ttf` (~286 KB); `styles.css` usaba `format('truetype')`. Sustituidos por 6 `.woff2` con subset Latin (`pyftsubset`, rango Google Fonts latin) → ~71 KB en disco (**−75 %**). `@font-face` en `styles.css` con `format('woff2')` y `unicode-range` Latin; `generate-ngsw-config.mjs` / `ngsw-config.json` cachean `/fonts/*.woff2`. TTF eliminados.
 - **Evidencia.** Front §6.1, §11.1.
 - **Impacto.** **El cambio con mejor ROI para LCP/CLS.** Mejora directa de Core Web Vitals y menos transferencia.
-- **Esfuerzo.** Bajo · **Prioridad.** P0.
+- **Esfuerzo.** Bajo · **Prioridad.** ~~P0~~ cerrado.
 
 ### PERF-02 — `<link rel="preload">` para fuentes críticas
 
@@ -618,19 +619,17 @@ Ordenados combinando **impacto en el usuario** + **riesgo técnico** + **quick w
 | 1   | **ARCH-01** — Fire-and-forget + bug del `name` no persistido                                                      | Arquitectura    | Bajo       | P0        | Pérdida silenciosa de datos del usuario (bug real, no hipótesis). Quick win.                                                |
 | 2   | **UX-01** — Toast/snackbar global + `ErrorHandler`                                                                | UX/UI           | Medio      | P0        | Cierra el bucle de errores que hoy se pierden; pieza mandatoria.                                                            |
 | 3   | **INFRA-03** — Resucitar tests (spec roto, cobertura cero)                                                        | Infraestructura | Medio      | P0        | Sin red de seguridad cualquier refactor es arriesgado; desbloquea `npm test` en CI.                                         |
-| 4   | **PERF-01** — Migrar fuentes a WOFF2 + subset Latin                                                               | Rendimiento     | Bajo       | P0        | Mejor ROI para LCP/CLS en mobile.                                                                                           |
-| 5   | **SEC-01** — Cabeceras de seguridad (CSP, etc.) en `vercel.json`                                                  | Seguridad       | Bajo–Medio | P1        | Postura de seguridad y Lighthouse, coste runtime cero.                                                                      |
-| 6   | **ARCH-02** — Romper `SupabaseService` en repositorios                                                            | Arquitectura    | Medio      | P1        | Habilita testing, observabilidad y tipado generado (BACK-01). Decisión arquitectónica que desbloquea el resto del refactor. |
-| 7   | **FE-01** — `nav-bar` componente data-driven                                                                      | Frontend        | Bajo       | P1        | Mayor concentración de duplicación visible; previene divergencias (`routerLinkActiveOptions`).                              |
-| 8   | **PERF-02 + PERF-03 + PERF-04** — `preload` fuentes + `preconnect` Supabase + `withPreloading(PreloadAllModules)` | Rendimiento     | Bajo       | P1        | Tres líneas, ganancia clara en TTI / navegación.                                                                            |
-| 9   | **A11Y-01** — Skip link + `tabindex="-1"` en `<main>` + focus management post-navegación                          | Accesibilidad   | Bajo       | P1        | Falla WCAG 2.4.1 y patrón APG; trivial de aplicar.                                                                          |
-| 10  | **INFRA-05** — Limpiar dependencias y assets sin uso (`Icon.png`, `heroicons`)                                    | Infraestructura | Bajo       | P1        | ~2 MB innecesarios en cada deploy; quick win de peso.                                                                       |
+| 4   | **SEC-01** — Cabeceras de seguridad (CSP, etc.) en `vercel.json`                                                  | Seguridad       | Bajo–Medio | P1        | Postura de seguridad y Lighthouse, coste runtime cero.                                                                      |
+| 5   | **ARCH-02** — Romper `SupabaseService` en repositorios                                                            | Arquitectura    | Medio      | P1        | Habilita testing, observabilidad y tipado generado (BACK-01). Decisión arquitectónica que desbloquea el resto del refactor. |
+| 6   | **FE-01** — `nav-bar` componente data-driven                                                                      | Frontend        | Bajo       | P1        | Mayor concentración de duplicación visible; previene divergencias (`routerLinkActiveOptions`).                              |
+| 7   | **PERF-02 + PERF-03 + PERF-04** — `preload` fuentes + `preconnect` Supabase + `withPreloading(PreloadAllModules)` | Rendimiento     | Bajo       | P1        | Tres líneas, ganancia clara en TTI / navegación.                                                                            |
+| 8   | **A11Y-01** — Skip link + `tabindex="-1"` en `<main>` + focus management post-navegación                          | Accesibilidad   | Bajo       | P1        | Falla WCAG 2.4.1 y patrón APG; trivial de aplicar.                                                                          |
+| 9   | **INFRA-05** — Limpiar dependencias y assets sin uso (`Icon.png`, `heroicons`)                                    | Infraestructura | Bajo       | P1        | ~2 MB innecesarios en cada deploy; quick win de peso.                                                                       |
 
 ### 10.2 Quick wins (alto impacto, bajo esfuerzo)
 
 Ejecutar antes de cualquier refactor estructural:
 
-- **PERF-01** — Fuentes a WOFF2 + subset Latin.
 - **PERF-02** — `<link rel="preload">` de Outfit/Figtree.
 - **PERF-03** — `<link rel="preconnect">` a Supabase.
 - **PERF-04** — `withPreloading(PreloadAllModules)`.
