@@ -169,23 +169,27 @@
 - **Impacto.** A medida que el dominio crezca, `shared/services/` se vuelve un cajón de sastre.
 - **Esfuerzo.** Medio · **Prioridad.** P3.
 
-### ARCH-11 — Definición de tabs duplicada entre `app.routes.ts` y `nav-bar.html`
+### ARCH-11 — Definición de tabs duplicada entre `app.routes.ts` y `nav-bar.html` ✅
 
-- **Descripción.** `nav-bar.html` repite 4 veces el bloque `routerLink="/home" … /routine … /history … /settings`. `app.routes.ts:48-55` deriva `TAB_PATHS` de las rutas pero el HTML no lo usa. Añadir/quitar un tab obliga a tocar dos sitios sin garantía estática (relacionado con FE-01).
+- **Estado.** Cerrado (2026-07-02).
+- **Descripción.** `nav-bar.html` repetía 4 bloques idénticos; `app.routes.ts` derivaba `TAB_PATHS` con un filtro frágil (`canActivate?.includes(requiresOnboarding)`) desacoplado del nav (relacionado con FE-01).
+- **Hecho.** `shared/constants/nav-tabs.constants.ts` como fuente única: `NAV_TABS`, `TAB_PATHS`, `buildTabRoutes()`. Rutas tab generadas en `app.routes.ts`; ruta `/settings` movida desde `settings.routes.ts` (solo deep routes allí). Nav-bar consume `NAV_TABS` vía `<app-nav-tab>`.
 - **Evidencia.** Arch §2.4, Front §7.2.
-- **Impacto.** DRY + Single Source of Truth. `TAB_PATHS` además se calcula con un filtro frágil (`r.canActivate?.includes(requiresOnboarding)`) que se rompe en silencio si se introducen `children`.
-- **Esfuerzo.** Bajo · **Prioridad.** P2.
+- **Impacto.** DRY + Single Source of Truth; añadir un tab = una entrada en `nav-tabs.constants.ts`.
+- **Esfuerzo.** Bajo · **Prioridad.** ~~P2~~ cerrado.
 
 ---
 
 ## 3. Frontend (Angular)
 
-### FE-01 — `nav-bar.html` repite 4 bloques casi idénticos (≈ 150 LOC)
+### FE-01 — `nav-bar.html` repite 4 bloques casi idénticos (≈ 150 LOC) ✅
 
-- **Descripción.** Cuatro `<a routerLink>` con la misma estructura (contenedor + span de fondo activo + SVG + `routerLinkActive`). Variables locales (`#homeRla="routerLinkActive"` etc.). Solo cambian path, label y SVG. Adicionalmente, la pestaña _Home_ usa `[routerLinkActiveOptions]="{ exact: true }"` y las otras no, lo que activa "Rutina" cuando se está en `/routine/session` (bug latente — la barra está oculta ahí, pero queda mal si se cambia esa visibilidad).
+- **Estado.** Cerrado (2026-07-02).
+- **Descripción.** Cuatro `<a routerLink>` con la misma estructura (contenedor + span de fondo activo + SVG + `routerLinkActive`). Variables locales (`#homeRla="routerLinkActive"` etc.). Solo cambian path, label y SVG. Adicionalmente, la pestaña _Home_ usaba `[routerLinkActiveOptions]="{ exact: true }"` y las otras no, lo que activaba "Rutina" en `/routine/session`.
+- **Hecho.** Componente `<app-nav-tab>` data-driven con `@for` sobre `NAV_TABS` (~75 % menos LOC en nav-bar). Rutina con `exact: true`. Host `display: contents` para preservar bounce y flex layout. Ver **ARCH-11** para la fuente única de tabs/rutas.
 - **Evidencia.** Arch §4.1, §8.2, Front §2.1.
-- **Impacto.** Concentración máxima de duplicación visible. Un `<app-nav-tab [config]>` data-driven sobre un `@for` reduce ~75 % el archivo y previene divergencias.
-- **Esfuerzo.** Bajo · **Prioridad.** P1.
+- **Impacto.** Elimina la mayor concentración de duplicación visible en la UI.
+- **Esfuerzo.** Bajo · **Prioridad.** ~~P1~~ cerrado.
 
 ### FE-02 — `AppButton` / `AppButtonSecondary` duplicados y sin proyección de contenido
 
@@ -633,42 +637,34 @@
 
 ### 10.1 Top 10 problemas más importantes del sistema
 
-Ordenados combinando **impacto en el usuario** + **riesgo técnico** + **quick wins primero**:
+Ordenados combinando **impacto en el usuario** + **riesgo técnico** + **quick wins primero** (solo ítems abiertos):
 
-| #   | Ítem                                                                                              | Categoría       | Esfuerzo   | Prioridad | Por qué                                                       |
-| --- | ------------------------------------------------------------------------------------------------- | --------------- | ---------- | --------- | ------------------------------------------------------------- |
-| 1   | **INFRA-03** — Resucitar tests (spec roto, ampliar cobertura)                                     | Infraestructura | Medio      | P0        | `app.spec.ts` roto; sin red de seguridad en CI.               |
-| 2   | **SEC-01** — Cabeceras de seguridad (CSP, etc.) en `vercel.json`                                  | Seguridad       | Bajo–Medio | P1        | Postura de seguridad y Lighthouse, coste runtime cero.        |
-| 3   | **ARCH-02** — Romper `SupabaseService` en repositorios                                            | Arquitectura    | Medio      | P1        | Habilita testing, observabilidad y tipado generado (BACK-01). |
-| 4   | **FE-01** — `nav-bar` componente data-driven                                                      | Frontend        | Bajo       | P1        | Mayor concentración de duplicación visible.                   |
-| 5   | ~~**PERF-02 + PERF-03 + PERF-04**~~ — preload fuentes + preconnect Supabase + `PreloadAllModules` | Rendimiento     | Bajo       | —         | **Cerrado 2026-07-01**.                                       |
-| 6   | **A11Y-01** — Skip link + `tabindex="-1"` en `<main>` + focus management post-navegación          | Accesibilidad   | Bajo       | P1        | Falla WCAG 2.4.1; trivial de aplicar.                         |
-| 7   | ~~**INFRA-05**~~ — Limpiar dependencias y assets sin uso (`Icon.png`, `heroicons`)                | Infraestructura | Bajo       | —         | **Cerrado 2026-07-02**.                                       |
-| 8   | **ARCH-04** — Banner de update SW en vez de `reload()` automático                                 | Arquitectura    | Bajo       | P1        | Evita perder input in-flight al desplegar.                    |
-| 9   | **ARCH-01 (resto)** — Cola offline / retry sesiones + parseo localStorage robusto                 | Arquitectura    | Medio      | P2        | Complemento post-toasts.                                      |
-| —   | ~~**UX-01**~~ / ~~**ARCH-01** (crítico)~~                                                         | UX / Arch       | —          | —         | **Cerrado 2026-07-01** → v1.1.0.                              |
+| #   | Ítem                                                                                     | Categoría       | Esfuerzo   | Prioridad | Por qué                                                       |
+| --- | ---------------------------------------------------------------------------------------- | --------------- | ---------- | --------- | ------------------------------------------------------------- |
+| 1   | **INFRA-03** — Resucitar tests (spec roto, ampliar cobertura, activar CI)                | Infraestructura | Medio      | P0        | `app.spec.ts` roto; sin red de seguridad en CI.               |
+| 2   | **SEC-01** — Cabeceras de seguridad (CSP, etc.) en `vercel.json`                         | Seguridad       | Bajo–Medio | P1        | Postura de seguridad y Lighthouse, coste runtime cero.        |
+| 3   | **ARCH-02** — Romper `SupabaseService` en repositorios                                   | Arquitectura    | Medio      | P1        | Habilita testing, observabilidad y tipado generado (BACK-01). |
+| 4   | **A11Y-01** — Skip link + `tabindex="-1"` en `<main>` + focus management post-navegación | Accesibilidad   | Bajo       | P1        | Falla WCAG 2.4.1; trivial de aplicar.                         |
+| 5   | **ARCH-04** — Banner de update SW en vez de `reload()` automático                        | Arquitectura    | Bajo       | P1        | Evita perder input in-flight al desplegar.                    |
+| 6   | **BACK-01** — Generar tipos `Database` con Supabase CLI                                  | Backend         | Bajo       | P1        | Tipado E2E; elimina casts `as ProfileData`.                   |
+| 7   | **FE-09** — Reactive Forms o Signal Forms en inputs                                      | Frontend        | Medio      | P1        | Validación, ARIA y submit nativo en formularios.              |
+| 8   | **FE-07** — `OnPush` por defecto y planificar Zoneless                                   | Frontend        | Medio      | P1        | Rendimiento; prerequisito tras FE-08 (timers).                |
+| 9   | **A11Y-02** — Estados que solo se distinguen por color                                   | Accesibilidad   | Bajo       | P1        | WCAG 1.4.1; calendarios y rutina recomendada.                 |
+| 10  | **A11Y-03** — `aria-hidden="true"` uniforme en SVGs decorativos                          | Accesibilidad   | Bajo       | P1        | Consistencia a11y en toda la app.                             |
 
 ### 10.2 Quick wins (alto impacto, bajo esfuerzo)
 
 Ejecutar antes de cualquier refactor estructural:
 
-- ~~**PERF-02**~~ — `<link rel="preload">` de Outfit/Figtree (hecho 2026-07-01).
-- ~~**PERF-03**~~ — Preconnect a Supabase vía `main.ts` + `environment.supabaseUrl` (hecho 2026-07-01).
-- ~~**PERF-04**~~ — `withPreloading(PreloadAllModules)` (hecho 2026-07-01).
 - **A11Y-01** — Skip link + focus management.
 - **A11Y-03** — `aria-hidden="true"` uniforme en SVGs decorativos.
 - **A11Y-04** — Inicializar `reduceAnimations` con `prefers-reduced-motion`.
 - **ARCH-04** — Banner de update SW en vez de `reload()` automático.
-- ~~**ARCH-01**~~ — Persistencia con `await` + feedback (hecho v1.1.0); pendiente cola offline.
-- ~~**UX-01**~~ — Toasts + `ErrorHandler` (hecho v1.1.0).
-- ~~**INFRA-05**~~ — Borrar `public/Icon.png` (2 MB) y eliminar `heroicons` (hecho 2026-07-02).
-- ~~**PERF-05**~~ — Budget 450/500 kB + split modular Supabase (`auth-js` + `postgrest-js`; hecho 2026-07-02).
 - **INFRA-03 (parcial)** — Arreglar `app.spec.ts` (mock `matchMedia`), añadir tests a `calendar.utils` / `exercise.utils` / `progress.service`; luego activar `npm test` en `ci.yml`.
-- **FE-01** — Refactor `nav-bar` a `@for` sobre array de tabs.
 - **FE-06** — `TimeService.now` compartido y actualizado por minuto.
+- **FE-03** — `SettingsLinkRow` para filas con chevron en ajustes.
 - **FE-09 (parcial)** — Envolver `feedback` y `account-link` en `<form>` con `type="submit"`.
 - **SEO-02** — Página 404 dedicada en vez de redirect.
-- **SEO-04** — Eliminar JSON-LD duplicado.
 - **TYPE-03** — Centralizar storage keys, rutas, regex de email y day labels.
 
 ### 10.3 Deuda técnica estructural (importante a medio plazo, no urgente)
@@ -679,7 +675,7 @@ Inversiones grandes que cambian la trayectoria del proyecto:
 2. **ARCH-03 + ARCH-05 — Capa Repository + `persistentSignal`** con política _write-through_ / cola offline. Elimina la duplicación de los 3 servicios persistidos y abre la puerta a comportamiento offline real.
 3. **FE-09 — Adoptar Reactive Forms o Signal Forms (Angular 21)** en todos los inputs, con validadores reutilizables, ARIA y submit nativo. Hoy el patrón ad-hoc genera deuda en cada nueva pantalla.
 4. **FE-07 — Roadmap a Zoneless + OnPush universal** + uso de `resource()` / `linkedSignal` (STATE-04) para estado remoto. Mejora rendimiento y madurez técnica; orden seguro: timers → OnPush → zoneless.
-5. **Sistema de componentes presentacionales reutilizables**: `<app-calendar-day>` (FE-04), `<app-button>` con projection (FE-02), `[appDialog]` (FE-05), `<app-nav-tab>` (FE-01), `<app-settings-link-row>` (FE-03). Reduce duplicación y deja una base "Align" sólida.
+5. **Sistema de componentes presentacionales reutilizables**: `<app-calendar-day>` (FE-04), `<app-button>` con projection (FE-02), `[appDialog]` (FE-05), `<app-settings-link-row>` (FE-03). (`<app-nav-tab>` cerrado en FE-01.)
 6. **TYPE-01 + TYPE-02 + BACK-01 — Tipado E2E**: tipos `Database` generados por CLI + validación runtime con Zod/Valibot (o equivalente) en payloads de Supabase y blobs de `localStorage`.
 7. **ARCH-09 + ARCH-10 — Capa de dominio explícita y reorganización de `shared/` por contexto**. Solo si el roadmap contempla multi-tenant / social / equipo.
 8. **SEO-01 — SSR / prerender de landing + `/onboarding`** con `@angular/ssr`. Solo si captar tráfico desde Google es prioridad de negocio.
