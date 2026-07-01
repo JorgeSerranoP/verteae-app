@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { ReminderPreferencesCard } from '../../../../shared/components/reminder-preferences-card/reminder-preferences-card';
-import { SettingsService } from '../../../../shared/services/settings.service';
 import { PushService } from '../../../../shared/services/push.service';
+import { SettingsService } from '../../../../shared/services/settings.service';
 
 @Component({
   selector: 'app-settings-routine',
@@ -12,12 +12,16 @@ export class SettingsRoutine {
   protected readonly settings = inject(SettingsService);
   protected readonly push = inject(PushService);
 
-  protected onRemindersToggle(enabled: boolean): void {
-    this.settings.setRemindersEnabled(enabled);
+  protected async onRemindersToggle(enabled: boolean): Promise<void> {
     if (enabled) {
-      this.push.requestAndSubscribe();
+      this.settings.setRemindersEnabled(true);
+      const result = await this.push.requestAndSubscribe();
+      if (result !== 'granted') {
+        this.settings.setRemindersEnabled(false);
+      }
     } else {
-      this.push.unsubscribe();
+      this.settings.setRemindersEnabled(false);
+      await this.push.unsubscribe();
     }
   }
 

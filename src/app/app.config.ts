@@ -1,5 +1,6 @@
 import {
   ApplicationConfig,
+  ErrorHandler,
   inject,
   isDevMode,
   provideAppInitializer,
@@ -10,9 +11,13 @@ import { provideServiceWorker } from '@angular/service-worker';
 
 import { routes, TAB_PATHS } from './app.routes';
 import { SETTINGS_DEEP_PATHS } from './features/settings/settings.routes';
+import { GlobalErrorHandler } from './shared/error/global-error-handler';
+import { LoggerService } from './shared/services/logger.service';
+import { NotificationService } from './shared/services/notification.service';
 import { ProgressService } from './shared/services/progress.service';
 import { SupabaseService } from './shared/services/supabase.service';
 import { UserService } from './shared/services/user.service';
+import { toUserFacingSupabaseError } from './shared/utils/supabase-error.utils';
 
 const TAB_ORDER: Record<string, number> = Object.fromEntries(TAB_PATHS.map((p, i) => [p, i]));
 
@@ -22,28 +27,53 @@ const getTabPath = (root: import('@angular/router').ActivatedRouteSnapshot): str
 const getFullPath = (root: import('@angular/router').ActivatedRouteSnapshot): string =>
   root.firstChild?.url.map((s) => s.path).join('/') ?? '';
 
+const CLOUD_SYNC_ERROR =
+  'No se pudo sincronizar con la nube. Tus datos locales siguen disponibles.';
+
+const PARTIAL_LOAD_ERROR =
+  'No se pudieron cargar algunos datos de la nube. Tus datos locales siguen disponibles.';
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideAppInitializer(() => {
+    { provide: ErrorHandler, useClass: GlobalErrorHandler },
+    provideAppInitializer(async () => {
       const supabase = inject(SupabaseService);
       const progress = inject(ProgressService);
       const user = inject(UserService);
-      return supabase
-        .signInAnonymously()
-        .then(() =>
-          Promise.all([
-            supabase.loadCompletedDates(),
-            supabase.loadSessionDurations(),
-            supabase.loadProfile(),
-          ]),
-        )
-        .then(([dates, sessions, profile]) => {
-          progress.mergeCompletedDates(dates);
-          progress.mergeSessionDurations(sessions);
-          if (profile) user.hydrate(profile);
-        })
-        .catch(() => undefined);
+      const logger = inject(LoggerService);
+      const notifications = inject(NotificationService);
+
+      try {
+        const authResult = await supabase.signInAnonymously();
+        if (authResult.error) {
+          logger.error('Anonymous sign-in failed', authResult.error);
+          notifications.error(toUserFacingSupabaseError(authResult.error) ?? CLOUD_SYNC_ERROR);
+          return;
+        }
+
+        const [datesResult, sessionsResult, profileResult] = await Promise.all([
+          supabase.loadCompletedDates(),
+          supabase.loadSessionDurations(),
+          supabase.loadProfile(),
+        ]);
+
+        progress.mergeCompletedDates(datesResult.data);
+        progress.mergeSessionDurations(sessionsResult.data);
+        if (profileResult.data) user.hydrate(profileResult.data);
+
+        const loadErrors = [datesResult.error, sessionsResult.error, profileResult.error].filter(
+          (error) => error !== null,
+        );
+
+        if (loadErrors.length > 0) {
+          logger.error('Partial bootstrap load failed', loadErrors);
+          notifications.error(PARTIAL_LOAD_ERROR);
+        }
+      } catch (error) {
+        logger.error('Bootstrap failed', error);
+        notifications.error(CLOUD_SYNC_ERROR);
+      }
     }),
     provideRouter(
       routes,

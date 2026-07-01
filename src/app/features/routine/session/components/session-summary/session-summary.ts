@@ -13,6 +13,7 @@ export class RoutineSessionSummary {
   readonly exercisesCount = input.required<number>();
   readonly weekCount = input.required<number>();
   readonly monthCount = input.required<number>();
+  readonly syncFailed = input<boolean>(false);
 
   readonly goBack = output<void>();
   readonly viewProgress = output<void>();

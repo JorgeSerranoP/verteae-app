@@ -126,15 +126,10 @@
         </div>
       </div>
 
-      <!-- Error -->
-      @if (errorMsg()) {
-        <p class="font-body text-body-sm text-error px-1">{{ errorMsg() }}</p>
-      }
-
       <app-button
         class="block w-full"
         label="Enviar enlace mágico"
-        [disabled]="isLoading()"
+        [disabled]="!canSendMagicLink()"
         (clicked)="sendMagicLink()"
       />
 

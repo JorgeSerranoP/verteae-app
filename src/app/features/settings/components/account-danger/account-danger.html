@@ -1,5 +1,9 @@
-@if (!isAnonymous()) {
-  <section class="flex flex-col gap-2">
+<section class="flex flex-col gap-2">
+  <p class="font-body text-label-caps tracking-caps text-muted-fg px-1 font-semibold uppercase">
+    Datos
+  </p>
+
+  @if (!isAnonymous()) {
     <app-settings-danger-row
       label="Cerrar sesión"
       triggerLabel="Cerrar sesión"
@@ -14,5 +18,13 @@
       confirmLabel="Sí, eliminar todo"
       (confirmed)="confirmDelete()"
     />
-  </section>
-}
+  } @else {
+    <app-settings-danger-row
+      label="Eliminar datos locales"
+      triggerLabel="Eliminar"
+      confirmationText="¿Seguro que quieres borrar tu perfil, ajustes e historial de este dispositivo? Esta acción no se puede deshacer."
+      confirmLabel="Sí, eliminar todo"
+      (confirmed)="confirmDeleteLocal()"
+    />
+  }
+</section>

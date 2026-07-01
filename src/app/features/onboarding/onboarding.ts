@@ -1,6 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { Goal } from '../../shared/models/user.model';
+import { NotificationService } from '../../shared/services/notification.service';
+import { PushService } from '../../shared/services/push.service';
 import { SettingsService } from '../../shared/services/settings.service';
 import { SupabaseService } from '../../shared/services/supabase.service';
 import { UserService } from '../../shared/services/user.service';
@@ -26,8 +28,12 @@ export class Onboarding {
   private readonly userService = inject(UserService);
   private readonly settings = inject(SettingsService);
   private readonly supabase = inject(SupabaseService);
+  private readonly notifications = inject(NotificationService);
+  private readonly push = inject(PushService);
 
   protected readonly currentStep = signal<number>(0);
+  protected readonly cloudSaveFailed = signal<boolean>(false);
+  protected readonly isConfirming = signal<boolean>(false);
 
   // Collected data — committed to services only on confirm()
   protected readonly selectedGoal = signal<Goal | null>(null);
@@ -65,7 +71,47 @@ export class Onboarding {
     this.activeDays.update((days) => days.map((day, i) => (i === index ? !day : day)));
   }
 
-  protected confirm(): void {
+  protected async confirm(): Promise<void> {
+    if (this.isConfirming()) return;
+
+    this.isConfirming.set(true);
+
+    try {
+      this.commitLocalOnboardingState();
+
+      const goal = this.selectedGoal();
+      const { error } = await this.supabase.saveProfile({
+        name: this.userService.name() || null,
+        goal: goal ?? null,
+        onboarding_completed: true,
+      });
+
+      if (error) {
+        this.cloudSaveFailed.set(true);
+        this.notifications.supabaseError(error);
+        return;
+      }
+
+      this.cloudSaveFailed.set(false);
+      await this.finishOnboarding();
+    } finally {
+      this.isConfirming.set(false);
+    }
+  }
+
+  protected async continueLocal(): Promise<void> {
+    if (this.isConfirming()) return;
+
+    this.isConfirming.set(true);
+
+    try {
+      await this.finishOnboarding();
+    } finally {
+      this.isConfirming.set(false);
+    }
+  }
+
+  private commitLocalOnboardingState(): void {
     const goal = this.selectedGoal();
     if (goal) {
       this.userService.setGoal(goal);
@@ -74,9 +120,16 @@ export class Onboarding {
     this.settings.setReminderTime(this.reminderTime());
     this.settings.setActiveDays(this.activeDays());
     this.userService.completeOnboarding();
+  }
 
-    this.supabase.saveProfile({ goal: goal ?? null, onboarding_completed: true });
+  private async finishOnboarding(): Promise<void> {
+    if (this.remindersEnabled()) {
+      const result = await this.push.requestAndSubscribe();
+      if (result !== 'granted') {
+        this.settings.setRemindersEnabled(false);
+      }
+    }
 
-    this.router.navigateByUrl('/home');
+    await this.router.navigateByUrl('/home');
   }
 }

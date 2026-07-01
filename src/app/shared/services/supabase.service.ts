@@ -1,7 +1,15 @@
 import { Injectable, signal } from '@angular/core';
-import { createClient, Session, SupabaseClient, User } from '@supabase/supabase-js';
+import {
+  AuthError,
+  createClient,
+  PostgrestError,
+  Session,
+  SupabaseClient,
+  User,
+} from '@supabase/supabase-js';
 import { environment } from '../../../environments/environment';
 import type { Goal } from '../models/user.model';
+import { SUPABASE_ERROR_NO_SESSION, type SupabaseFailure } from '../utils/supabase-error.utils';
 
 export interface ProfileData {
   name: string | null;
@@ -25,6 +33,15 @@ export interface PushSubscriptionData {
   remindersEnabled: boolean;
   activeDays: boolean[]; // [Mon, Tue, Wed, Thu, Fri, Sat, Sun]
   timezone: string; // IANA, e.g. 'Europe/Madrid'
+}
+
+export interface LoadResult<T> {
+  data: T;
+  error: SupabaseFailure | null;
+}
+
+export interface MutationResult {
+  error: SupabaseFailure | null;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -58,10 +75,12 @@ export class SupabaseService {
 
   // ─── Auth ────────────────────────────────────────────────────────────────────
 
-  async signInAnonymously(): Promise<void> {
+  async signInAnonymously(): Promise<MutationResult> {
     const { data } = await this.client.auth.getSession();
-    if (data.session) return; // ya hay sesión activa
-    await this.client.auth.signInAnonymously();
+    if (data.session) return { error: null };
+
+    const { error } = await this.client.auth.signInAnonymously();
+    return { error: mapAuthError(error) };
   }
 
   getSession(): Promise<Session | null> {
@@ -72,30 +91,40 @@ export class SupabaseService {
     this.client.auth.onAuthStateChange((_event, session) => callback(session));
   }
 
-  async linkWithGoogle(): Promise<{ error: string | null }> {
+  async linkWithGoogle(): Promise<MutationResult> {
     const { error } = await this.client.auth.linkIdentity({
       provider: 'google',
       options: { redirectTo: `${window.location.origin}/settings/account` },
     });
-    return { error: error?.message ?? null };
+    return { error: mapAuthError(error) };
   }
 
-  async linkWithMagicLink(email: string): Promise<{ error: string | null }> {
+  async linkWithMagicLink(email: string): Promise<MutationResult> {
     const { error } = await this.client.auth.updateUser({ email });
-    return { error: error?.message ?? null };
+    return { error: mapAuthError(error) };
   }
 
   /** Signs out the linked account and starts a fresh anonymous session. */
-  async signOut(): Promise<void> {
-    await this.client.auth.signOut().catch(() => undefined);
-    await this.signInAnonymously().catch(() => undefined);
+  async signOut(): Promise<MutationResult> {
+    try {
+      const { error: signOutError } = await this.client.auth.signOut();
+      if (signOutError) return { error: mapAuthError(signOutError) };
+
+      const anonResult = await this.signInAnonymously();
+      if (anonResult.error) {
+        return { error: anonResult.error };
+      }
+      return { error: null };
+    } catch {
+      return { error: { message: 'No se pudo cerrar sesión.', code: 'sign_out_failed' } };
+    }
   }
 
   // ─── Profile ─────────────────────────────────────────────────────────────────
 
-  async loadProfile(): Promise<ProfileData | null> {
+  async loadProfile(): Promise<LoadResult<ProfileData | null>> {
     const userId = (await this.getSession())?.user.id;
-    if (!userId) return null;
+    if (!userId) return { data: null, error: null };
 
     const { data, error } = await this.client
       .from('profiles')
@@ -103,13 +132,17 @@ export class SupabaseService {
       .eq('id', userId)
       .single();
 
-    if (error || !data) return null;
-    return data as ProfileData;
+    if (error) {
+      if (error.code === 'PGRST116') return { data: null, error: null };
+      return { data: null, error: mapPostgrestError(error) };
+    }
+
+    return { data: data as ProfileData, error: null };
   }
 
-  async saveProfile(profile: Partial<ProfileData>): Promise<{ error: string | null }> {
+  async saveProfile(profile: Partial<ProfileData>): Promise<MutationResult> {
     const userId = (await this.getSession())?.user.id;
-    if (!userId) return { error: 'No active session' };
+    if (!userId) return { error: noSessionFailure() };
 
     const { error } = await this.client
       .from('profiles')
@@ -118,14 +151,14 @@ export class SupabaseService {
         { onConflict: 'id' },
       );
 
-    return { error: error?.message ?? null };
+    return { error: mapPostgrestError(error) };
   }
 
   // ─── Sessions ────────────────────────────────────────────────────────────────
 
-  async saveSession(data: SaveSessionData): Promise<{ error: string | null }> {
+  async saveSession(data: SaveSessionData): Promise<MutationResult> {
     const userId = (await this.getSession())?.user.id;
-    if (!userId) return { error: 'No active session' };
+    if (!userId) return { error: noSessionFailure() };
 
     const { error } = await this.client.from('sessions').upsert(
       {
@@ -138,12 +171,12 @@ export class SupabaseService {
       { onConflict: 'user_id,date' },
     );
 
-    return { error: error?.message ?? null };
+    return { error: mapPostgrestError(error) };
   }
 
-  async loadCompletedDates(): Promise<string[]> {
+  async loadCompletedDates(): Promise<LoadResult<string[]>> {
     const userId = (await this.getSession())?.user.id;
-    if (!userId) return [];
+    if (!userId) return { data: [], error: null };
 
     const { data, error } = await this.client
       .from('sessions')
@@ -151,13 +184,13 @@ export class SupabaseService {
       .eq('user_id', userId)
       .order('date', { ascending: false });
 
-    if (error || !data) return [];
-    return data.map((row: { date: string }) => row.date);
+    if (error || !data) return { data: [], error: mapPostgrestError(error) };
+    return { data: data.map((row: { date: string }) => row.date), error: null };
   }
 
-  async loadSessionDurations(): Promise<SaveSessionData[]> {
+  async loadSessionDurations(): Promise<LoadResult<SaveSessionData[]>> {
     const userId = (await this.getSession())?.user.id;
-    if (!userId) return [];
+    if (!userId) return { data: [], error: null };
 
     const { data, error } = await this.client
       .from('sessions')
@@ -165,27 +198,30 @@ export class SupabaseService {
       .eq('user_id', userId)
       .order('date', { ascending: false });
 
-    if (error || !data) return [];
-    return data.map(
-      (row: { date: string; routine_id: string; duration_seconds: number | null }) => ({
-        date: row.date,
-        routineId: row.routine_id,
-        durationSeconds: row.duration_seconds ?? 0,
-      }),
-    );
+    if (error || !data) return { data: [], error: mapPostgrestError(error) };
+    return {
+      data: data.map(
+        (row: { date: string; routine_id: string; duration_seconds: number | null }) => ({
+          date: row.date,
+          routineId: row.routine_id,
+          durationSeconds: row.duration_seconds ?? 0,
+        }),
+      ),
+      error: null,
+    };
   }
 
-  async deleteAllSessions(): Promise<{ error: string | null }> {
+  async deleteAllSessions(): Promise<MutationResult> {
     const userId = (await this.getSession())?.user.id;
-    if (!userId) return { error: 'No active session' };
+    if (!userId) return { error: noSessionFailure() };
 
     const { error } = await this.client.from('sessions').delete().eq('user_id', userId);
-    return { error: error?.message ?? null };
+    return { error: mapPostgrestError(error) };
   }
 
-  async resetProfile(): Promise<{ error: string | null }> {
+  async resetProfile(): Promise<MutationResult> {
     const userId = (await this.getSession())?.user.id;
-    if (!userId) return { error: 'No active session' };
+    if (!userId) return { error: noSessionFailure() };
 
     const { error } = await this.client.from('profiles').upsert(
       {
@@ -197,28 +233,28 @@ export class SupabaseService {
       },
       { onConflict: 'id' },
     );
-    return { error: error?.message ?? null };
+    return { error: mapPostgrestError(error) };
   }
 
   // ─── Suggestions ─────────────────────────────────────────────────────────────
 
-  async submitSuggestion(message: string): Promise<{ error: string | null }> {
+  async submitSuggestion(message: string): Promise<MutationResult> {
     const userId = (await this.getSession())?.user.id;
-    if (!userId) return { error: 'No active session' };
+    if (!userId) return { error: noSessionFailure() };
 
     const { error } = await this.client.from('suggestions').insert({
       user_id: userId,
       message,
     });
 
-    return { error: error?.message ?? null };
+    return { error: mapPostgrestError(error) };
   }
 
   // ─── Push subscriptions ───────────────────────────────────────────────────────
 
-  async savePushSubscription(data: PushSubscriptionData): Promise<{ error: string | null }> {
+  async savePushSubscription(data: PushSubscriptionData): Promise<MutationResult> {
     const userId = (await this.getSession())?.user.id;
-    if (!userId) return { error: 'No active session' };
+    if (!userId) return { error: noSessionFailure() };
 
     const { error } = await this.client.from('push_subscriptions').upsert(
       {
@@ -234,14 +270,14 @@ export class SupabaseService {
       { onConflict: 'user_id,endpoint' },
     );
 
-    return { error: error?.message ?? null };
+    return { error: mapPostgrestError(error) };
   }
 
   async updatePushSubscriptionSettings(
     settings: Pick<PushSubscriptionData, 'reminderTime' | 'remindersEnabled' | 'activeDays'>,
-  ): Promise<{ error: string | null }> {
+  ): Promise<MutationResult> {
     const userId = (await this.getSession())?.user.id;
-    if (!userId) return { error: 'No active session' };
+    if (!userId) return { error: noSessionFailure() };
 
     const { error } = await this.client
       .from('push_subscriptions')
@@ -252,28 +288,47 @@ export class SupabaseService {
       })
       .eq('user_id', userId);
 
-    return { error: error?.message ?? null };
+    return { error: mapPostgrestError(error) };
   }
 
-  async deletePushSubscriptions(): Promise<{ error: string | null }> {
+  async deletePushSubscriptions(): Promise<MutationResult> {
     const userId = (await this.getSession())?.user.id;
-    if (!userId) return { error: 'No active session' };
+    if (!userId) return { error: noSessionFailure() };
 
     const { error } = await this.client.from('push_subscriptions').delete().eq('user_id', userId);
 
-    return { error: error?.message ?? null };
+    return { error: mapPostgrestError(error) };
   }
 
   /** Deletes all cloud user data, signs out, and starts a fresh anonymous session. */
-  async resetAllUserData(): Promise<void> {
-    await Promise.all([
+  async resetAllUserData(): Promise<MutationResult> {
+    const [sessionsResult, pushResult, profileResult] = await Promise.all([
       this.deleteAllSessions(),
       this.deletePushSubscriptions(),
       this.resetProfile(),
-    ]).catch(() => undefined);
+    ]);
 
-    await this.signOut();
+    const error = sessionsResult.error ?? pushResult.error ?? profileResult.error ?? null;
+    if (error) {
+      return { error };
+    }
+
+    return this.signOut();
   }
+}
+
+function noSessionFailure(): SupabaseFailure {
+  return { message: SUPABASE_ERROR_NO_SESSION, code: 'no_session' };
+}
+
+function mapAuthError(error: AuthError | null): SupabaseFailure | null {
+  if (!error) return null;
+  return { message: error.message, code: error.code ?? undefined };
+}
+
+function mapPostgrestError(error: PostgrestError | null): SupabaseFailure | null {
+  if (!error) return null;
+  return { message: error.message, code: error.code };
 }
 
 function resolveAuthProvider(user: User | null): AuthProvider | null {

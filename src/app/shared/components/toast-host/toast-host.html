@@ -1,0 +1,33 @@
+<div
+  class="pointer-events-none fixed inset-x-0 top-5 z-50 flex flex-col items-center gap-2 px-5"
+  aria-live="polite"
+  role="status"
+>
+  @for (toast of notifications.toasts(); track toast.id) {
+    <div
+      class="pointer-events-auto w-full max-w-sm opacity-100 motion-reduce:transition-none"
+      [class]="toastClasses(toast)"
+      [attr.role]="toast.type === 'error' ? 'alert' : 'status'"
+    >
+      <p class="min-w-0 flex-1">{{ toast.message }}</p>
+      <button
+        type="button"
+        class="hover:bg-primary-fg/10 -mr-1 shrink-0 cursor-pointer rounded-md p-1 transition-opacity active:opacity-60"
+        aria-label="Cerrar"
+        (click)="dismiss(toast.id)"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          class="h-5 w-5"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  }
+</div>

@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { NotificationService } from '../../../shared/services/notification.service';
 import { ProgressService } from '../../../shared/services/progress.service';
 import { RoutineService } from '../../../shared/services/routine.service';
 import { SupabaseService } from '../../../shared/services/supabase.service';
@@ -18,6 +19,7 @@ export class RoutineSession {
   private readonly progress = inject(ProgressService);
   private readonly routineService = inject(RoutineService);
   private readonly supabase = inject(SupabaseService);
+  private readonly notifications = inject(NotificationService);
 
   protected readonly routine = this.routineService.routine;
   protected readonly weekCount = this.progress.completedThisWeek;
@@ -25,6 +27,7 @@ export class RoutineSession {
 
   protected readonly showSummary = signal(false);
   protected readonly totalSeconds = signal(0);
+  protected readonly syncFailed = signal(false);
 
   private readonly sessionStart = new Date();
 
@@ -32,17 +35,25 @@ export class RoutineSession {
     getEstimatedMinutes(this.routine().exercises),
   );
 
-  protected onAllCompleted(): void {
+  protected async onAllCompleted(): Promise<void> {
     const elapsed = Math.floor((new Date().getTime() - this.sessionStart.getTime()) / 1000);
     this.totalSeconds.set(elapsed);
 
     const today = toDateKey(new Date());
     this.progress.markSession(today, elapsed);
-    this.supabase.saveSession({
+
+    const { error } = await this.supabase.saveSession({
       date: today,
       routineId: this.routine().id,
       durationSeconds: elapsed,
     });
+
+    if (error) {
+      this.syncFailed.set(true);
+      this.notifications.supabaseError(error);
+    } else {
+      this.syncFailed.set(false);
+    }
 
     this.showSummary.set(true);
   }

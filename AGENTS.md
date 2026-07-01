@@ -28,7 +28,8 @@ Posture & mobility wellness app built with Angular 21 (standalone, signals-first
 - `<router-outlet />` inside `<main class="flex-1 overflow-y-auto" [class.pb-12]="showNav()">`
 - `<app-nav-bar />` rendered conditionally (hidden on `/onboarding` and `/routine/session`)
 - Nav visibility is controlled by `showNav()` computed signal in `app.ts` — built with `toSignal()` from `@angular/core/rxjs-interop` wrapping a `Router.events` stream
-- Two `effect()` calls in `app.ts` sync CSS classes to `<html>`: `dark` (from `settings.darkMode()`) and `reduce-animations` (from `settings.reduceAnimations()`)
+- `<app-toast-host />` is always mounted (including `/onboarding` and `/routine/session`) for global feedback
+- `ThemeService` (injected in `App` constructor) syncs CSS classes to `<html>`: `dark` (from `settings.darkMode()`) and `reduce-animations` (from `settings.reduceAnimations()`) via `effect()` calls inside the service
 
 ## Component Structure
 
@@ -82,8 +83,7 @@ settings/
     routine/, appearance/, about/
     help/                         ← hub: links to faq, contact, feedback
     legal/                        ← hub: links to privacy, terms
-    account-danger/
-      danger-row/                 ← SettingsDangerRow (colocated with consumer)
+    account-danger/                 ← SettingsAccountDanger (sign out + delete; local-only delete when anonymous)
     subpage-shell/                ← SettingsSubpageShell (back + title for deep pages)
   account-link/                   ← SettingsAccountLink (/settings/account)
   faq/, contact/, feedback/, privacy/, terms/
@@ -93,15 +93,42 @@ Use `app-settings-subpage-shell` (`title`, optional `subtitle`) to wrap deep-pag
 
 ### Shared components available
 
-| Selector               | Inputs / Outputs                                                             | Use for                       |
-| ---------------------- | ---------------------------------------------------------------------------- | ----------------------------- |
-| `app-page-header`      | `title` (required), `subtitle`                                               | Page top section with title   |
-| `app-nav-bar`          | —                                                                            | Bottom tab navigation (fixed) |
-| `app-button`           | `label` (required), `disabled`; host `class="block w-full"`                  | Primary full-width CTA        |
-| `app-button-secondary` | `label` (required), `disabled`; emits `clicked`                              | Secondary / ghost action      |
-| `app-toggle`           | `checked` (required), `disabled`; emits `toggled`                            | On/off toggle switch          |
-| `app-time-picker`      | `time` (required, `"HH:MM"`); emits `timeChange`                             | Hour/minute drum selector     |
-| `app-stat-card`        | `label` (required), `value` (required), `previousValue`, `total`, `subtitle` | Metric / statistics display   |
+| Selector               | Inputs / Outputs                                                             | Use for                                          |
+| ---------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------ |
+| `app-page-header`      | `title` (required), `subtitle`                                               | Page top section with title                      |
+| `app-nav-bar`          | —                                                                            | Bottom tab navigation (fixed)                    |
+| `app-button`           | `label` (required), `disabled`; host `class="block w-full"`                  | Primary full-width CTA                           |
+| `app-button-secondary` | `label` (required), `disabled`; emits `clicked`                              | Secondary / ghost action                         |
+| `app-toggle`           | `checked` (required), `disabled`; emits `toggled`                            | On/off toggle switch                             |
+| `app-time-picker`      | `time` (required, `"HH:MM"`); emits `timeChange`                             | Hour/minute drum selector                        |
+| `app-stat-card`        | `label` (required), `value` (required), `previousValue`, `total`, `subtitle` | Metric / statistics display                      |
+| `app-toast-host`       | —                                                                            | Fixed top stack; driven by `NotificationService` |
+
+## User feedback (toasts)
+
+`NotificationService` (`src/app/shared/services/notification.service.ts`) is the single entry point for transient UI feedback:
+
+| Method                   | Use for                                                                           |
+| ------------------------ | --------------------------------------------------------------------------------- |
+| `success(message)`       | Confirmed async actions (e.g. name saved, reminders enabled, sign out)            |
+| `error(message)`         | Generic failures                                                                  |
+| `info(message)`          | Non-blocking context (e.g. push unavailable in dev)                               |
+| `supabaseError(failure)` | Maps `SupabaseFailure` / legacy strings via `toUserFacingSupabaseError()` (es-ES) |
+
+`GlobalErrorHandler` shows a generic error toast for uncaught exceptions. Bootstrap errors in `app.config.ts` toast on auth/load failures.
+
+**When to toast vs inline UI**
+
+| Pattern          | Example                                                                                                                            |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Toast on error   | Supabase mutations, push subscribe/unsubscribe, bootstrap partial load                                                             |
+| Toast on success | Short async confirms (name, sign out, reminders on)                                                                                |
+| Dedicated screen | Feedback sent, magic link pending, account linked                                                                                  |
+| Inline copy      | Session summary sync failure (`syncFailed` on `RoutineSessionSummary`); push permission denied banner in `ReminderPreferencesCard` |
+
+**Supabase errors:** mutations return `{ error: SupabaseFailure \| null }` where `SupabaseFailure = { message, code? }`. Map codes in [`supabase-error.utils.ts`](./src/app/shared/utils/supabase-error.utils.ts); never show raw PostgREST/GoTrue English strings to users.
+
+**Destructive data flows:** linked-account delete calls `resetAllUserData()` first; local `resetAll()` runs only after cloud success. Anonymous users use **Eliminar datos locales** (local only). Onboarding stays on step _ready_ if `saveProfile` fails; user can retry or **Continuar sin sincronizar**.
 
 ## Services Pattern
 
@@ -121,13 +148,17 @@ Inject services in components with `inject(MyService)` (not constructor injectio
 
 ### Available services
 
-| Service           | Key signals                                                                                                | Key methods                                                                                                                                              |
-| ----------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `UserService`     | `name`, `goal`, `onboardingCompleted`                                                                      | `setName()`, `setGoal()`, `completeOnboarding()`                                                                                                         |
-| `SettingsService` | `activeDays`, `duration`, `difficulty`, `remindersEnabled`, `reminderTime`, `darkMode`, `reduceAnimations` | `toggleDay(i)`, `setDuration()`, `setDifficulty()`, `setRemindersEnabled()`, `setReminderTime()`, `setDarkMode()`, `setReduceAnimations()`, `resetAll()` |
-| `ThemeService`    | —                                                                                                          | `apply(boolean)` — toggles dark mode with view transition                                                                                                |
-| `ProgressService` | `completedDates`, `completedThisWeek`, `completedThisMonth`, `minutesThisWeek`                             | `markSession(date, durationSeconds)`, `mergeCompletedDates()`, `mergeSessionDurations()`, `resetProgress()`, `isDayComplete(date)`, `getDayState(date)`  |
-| `RoutineService`  | `routines`, `routine` (selected), `recommendedRoutine` (auto: morning/evening based on reminderTime)       | `selectRoutine(id)`                                                                                                                                      |
+| Service               | Key signals                                                                                                | Key methods                                                                                                                                              |
+| --------------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `UserService`         | `name`, `goal`, `onboardingCompleted`                                                                      | `setName()`, `setGoal()`, `completeOnboarding()`                                                                                                         |
+| `SettingsService`     | `activeDays`, `duration`, `difficulty`, `remindersEnabled`, `reminderTime`, `darkMode`, `reduceAnimations` | `toggleDay(i)`, `setDuration()`, `setDifficulty()`, `setRemindersEnabled()`, `setReminderTime()`, `setDarkMode()`, `setReduceAnimations()`, `resetAll()` |
+| `ThemeService`        | —                                                                                                          | `apply(boolean)` — toggles dark mode with view transition                                                                                                |
+| `ProgressService`     | `completedDates`, `completedThisWeek`, `completedThisMonth`, `minutesThisWeek`                             | `markSession(date, durationSeconds)`, `mergeCompletedDates()`, `mergeSessionDurations()`, `resetProgress()`, `isDayComplete(date)`, `getDayState(date)`  |
+| `RoutineService`      | `routines`, `routine` (selected), `recommendedRoutine` (auto: morning/evening based on reminderTime)       | `selectRoutine(id)`                                                                                                                                      |
+| `NotificationService` | `toasts` (readonly)                                                                                        | `success()`, `error()`, `info()`, `supabaseError()`, `dismiss()`                                                                                         |
+| `PushService`         | `permissionState`, `isSupported`                                                                           | `requestAndSubscribe()`, `unsubscribe()` — toasts on activate/deactivate/sync failure (debounced)                                                        |
+| `SupabaseService`     | `isAnonymous`, `userEmail`, `authProvider`                                                                 | Auth, profile, sessions, suggestions, push subscriptions; returns `MutationResult` / `LoadResult` with structured errors                                 |
+| `LoggerService`       | —                                                                                                          | `error()`, `warn()`, `info()` — console in dev; use instead of raw `console.*` in services                                                               |
 
 ## Code Conventions
 
@@ -202,7 +233,7 @@ Operational rules for agents:
 - Service Worker configured via `@angular/service-worker` + [`ngsw-config.json`](./ngsw-config.json)
 - App shell is **prefetch**; fonts/images are **lazy**; Supabase API uses **freshness** strategy (network-first, 1h cache, 10s timeout)
 - `ngsw-config.json` is **generated at build time** from `SUPABASE_URL` (see [Build pipeline](#build-pipeline)); do not hardcode the Supabase origin in committed config
-- `App` constructor subscribes to `SwUpdate.versionUpdates` and prompts on `VERSION_READY`
+- `App` constructor reloads on `SwUpdate.versionUpdates` when `VERSION_READY` (silent reload; user-facing update banner is backlog **ARCH-04** / **UX-02**)
 - Service Worker is only active in production builds (`npm run build`)
 - [`vercel.json`](./vercel.json) sets `no-cache` headers on `index.html`, `ngsw-worker.js`, and `ngsw.json`
 
@@ -270,7 +301,7 @@ Settings → Acerca de shows `APP_VERSION` from the generated file (not hardcode
 
 **Production patch bump (automatic):** [`.github/workflows/version-bump.yml`](./.github/workflows/version-bump.yml) runs on every push to `main` whose commit message does **not** start with `chore(release):`. It runs `npm version patch`, commits `chore(release): bump version to X.Y.Z`, and pushes. Vercel then builds with the updated version. Commits whose message starts with `chore(release):` are skipped (including the bot’s own bump commits and manual minor/major bumps).
 
-**Manual minor or major bump** (rare):
+**Manual minor or major bump** (user-facing feature sets, breaking changes):
 
 ```bash
 npm version minor -m "chore(release): bump version to %s"
@@ -279,7 +310,9 @@ npm version major -m "chore(release): bump version to %s"
 git push origin main
 ```
 
-The next ordinary feature/fix merge to `main` resumes automatic **patch** bumps from that new base (e.g. `1.1.0` → `1.1.1`).
+SemVer recap: `MAJOR.MINOR.PATCH`. A **minor** bump increments MINOR and **resets PATCH to 0** (e.g. `1.0.11` → `1.1.0`, not `1.1.11`). A **major** bump resets MINOR and PATCH (e.g. `1.1.5` → `2.0.0`).
+
+The next ordinary feature/fix merge to `main` resumes automatic **patch** bumps from that new base (e.g. `1.1.0` → `1.1.1` → `1.1.2`).
 
 **Local dev:** committed stub in `version.ts` (`1.0.0`); run `npm run generate:version` after changing `package.json` locally, or rely on `npm run build` to regenerate.
 

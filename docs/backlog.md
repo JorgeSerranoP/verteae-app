@@ -48,9 +48,10 @@
 - **Impacto.** Las convenciones de `AGENTS.md` (formato, lint, build) se verifican en cada push a `main`. Añadir `npm test` cuando **INFRA-03** deje la suite en verde.
 - **Esfuerzo.** Bajo · **Prioridad.** ~~P0~~ cerrado (pendiente incluir tests).
 
-### INFRA-03 — Resucitar tests (Vitest) — spec único roto, cobertura cero
+### INFRA-03 — Resucitar tests (Vitest) — spec único roto, cobertura mínima
 
-- **Descripción.** `src/app/app.spec.ts` espera `'Hello, app-correccion-postural'` (texto inexistente) ⇒ falla seguro. No hay ningún otro `*.spec.ts`, pese a que Vitest ya está configurado.
+- **Estado.** Parcial (2026-07-01): añadido `supabase-error.utils.spec.ts` (7 tests). `app.spec.ts` sigue roto (`matchMedia`); no está en CI.
+- **Descripción.** `src/app/app.spec.ts` espera `'Hello, app-correccion-postural'` (texto inexistente) ⇒ falla seguro. Vitest configurado; falta suite amplia y activar `npm test` en CI.
 - **Evidencia.** Arch §6.4, Front §16.1.
 - **Impacto.** Cero red de seguridad para refactors. Las utilidades puras (`calendar.utils`, `exercise.utils`) y los servicios signal-first (`progress`, `routine`, `settings`) son trivialmente testeables ⇒ 30 tests bien elegidos cambian la confianza del proyecto.
 - **Esfuerzo.** Medio · **Prioridad.** P0.
@@ -71,7 +72,8 @@
 
 ### INFRA-06 — Sincronizar `AGENTS.md` con el código real
 
-- **Descripción.** `AGENTS.md` afirma que `app.ts` contiene dos `effect()` para `dark` y `reduce-animations`; en realidad viven en `ThemeService`. Similar deriva en el flujo de versión y en Push.
+- **Estado.** Parcial (2026-07-01): corregidos `ThemeService` vs `app.ts`, PWA reload, toasts/`NotificationService`, versioning SemVer, flujos destructivos y errores Supabase.
+- **Descripción.** `AGENTS.md` tenía deriva (effects en `app.ts`, "prompt" en `VERSION_READY`, sin documentar toasts). Mantener alineado tras cambios de arquitectura.
 - **Evidencia.** Arch §6.11.
 - **Impacto.** Documentación de referencia para humanos y agentes dando seguridad falsa.
 - **Esfuerzo.** Bajo · **Prioridad.** P3.
@@ -87,17 +89,20 @@
 
 ## 2. Arquitectura
 
-### ARCH-01 — Operaciones críticas _fire-and-forget_ + bug: `name` nunca se persiste en Supabase
+### ARCH-01 — Operaciones críticas sin feedback / persistencia ✅ (parcial)
 
-- **Descripción.** Llamadas críticas se invocan sin `await` ni `.catch`:
-  - `onboarding.ts:78` → `saveProfile({...})` sin esperar; navega inmediatamente.
-  - `session.ts:41-45` → `saveSession({...})` sin esperar.
-  - `app.config.ts:46` → `.catch(() => undefined)` engulle errores de bootstrap.
-  - `settings.service.ts:55`, `user.service.ts:29` → `catch {}` vacíos.
-  - **Bug real**: `UserService.setName()` solo actualiza el signal; el único caller de `saveProfile` (`Onboarding.confirm()`) envía `{goal, onboarding_completed}` **sin** `name`. La columna `name` en `profiles` queda `null` para quien edite el nombre desde Ajustes.
+- **Estado.** Parcial (2026-07-01). Ver **UX-01** para el sistema de toasts.
+- **Hecho.**
+  - `SettingsProfile.onNameCommit()` persiste `name` en Supabase con toast éxito/error.
+  - `RoutineSession.onAllCompleted()` hace `await saveSession()` + toast/copy si falla sync.
+  - `Onboarding.confirm()` hace `await saveProfile()`; no navega si falla; opción "Continuar sin sincronizar".
+  - Bootstrap (`app.config.ts`) toastea fallos de auth/carga parcial (ya no traga errores).
+  - `SettingsAccountDanger.confirmDelete()` borra en cloud **antes** que local.
+- **Pendiente.**
+  - `settings.service.ts` / `user.service.ts` → `catch {}` vacíos en parseo localStorage.
+  - Cola/reintento offline para sesiones no sincronizadas (hoy solo copy en resumen + repetir sesión el mismo día).
 - **Evidencia.** Arch §1.4, §1.5; Front §12.1.
-- **Impacto.** **Pérdida silenciosa de datos del usuario**, depuración casi imposible en producción. Combinado con UX-01 (toast global) cierra el bucle de errores.
-- **Esfuerzo.** Bajo · **Prioridad.** P0.
+- **Esfuerzo.** Bajo (resto) · **Prioridad.** ~~P0~~ cerrado en lo crítico; pendientes → P2.
 
 ### ARCH-02 — Romper `SupabaseService` en repositorios por agregado
 
@@ -363,19 +368,19 @@
 
 ### MISC-01 — Errores menores agrupados
 
-| Sub-ítem                                                                                                                                                                                                                                                                          | Evidencia             | Esfuerzo | Prioridad |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | -------- | --------- |
-| `Promise.all([…]).catch(...)` en `resetAllUserData` (`supabase.service.ts:268-276`) es **dead code**: las funciones nunca rechazan, resuelven a `{ error }`. Si una falla parcialmente, `signOut` se ejecuta con datos a medio limpiar.                                           | Arch §8.3             | Bajo     | P2        |
-| `PushService.effect` (`push.service.ts:22-30`) actualiza la fila en Supabase solo si `permissionState === 'granted'`. Si la suscripción se pierde, la fila queda huérfana y los cambios no se propagan.                                                                           | Arch §8.4             | Medio    | P2        |
-| Bootstrap dispara 1 RTT + 3 RTT incluso para usuarios sin datos. `loadCompletedDates` es **redundante** con `loadSessionDurations` (la fecha viene en cada fila). Además, sin timeout: red muy lenta deja la app en blanco.                                                       | Arch §8.5, Front §7.4 | Bajo     | P2        |
-| `getEstimatedMinutes` se importa en 4 componentes con un `computed` propio cada uno. Pertenece al dominio Routine ⇒ exponer junto al modelo o como método del servicio.                                                                                                           | Arch §3.4             | Bajo     | P3        |
-| Suscripciones sin `takeUntilDestroyed` en `App.constructor()` y `SeoService.constructor()`. En servicios root es teórico, pero la política uniforme protege frente a tests/SSR y refactors. Además, `SeoService` usa RxJS imperativo mientras el resto usa `toSignal` ⇒ unificar. | Front §4.1, §4.2      | Bajo     | P3        |
-| `routine.service` lanza si `getExercise(id)` no encuentra el id (`exercises.data.ts`). Tipar `ExerciseId` como `keyof typeof EXERCISES_BY_ID` o validar en tests.                                                                                                                 | Front §12.2           | Bajo     | P3        |
-| `console.warn` directo en producción (`push.service.ts`). Centralizar en un logger que respete `environment.production`.                                                                                                                                                          | Front §12.3           | Bajo     | P3        |
-| Posible desincronización de hora si el navegador y el cron del Edge Function divergen (husos fraccionarios).                                                                                                                                                                      | Arch §8.7             | Medio    | P3        |
-| Migración legacy `Array.isArray(data)` en `ProgressService` desde shape v1 a v2 — viva desde hace meses. Considerar fecha de retirada (`@deprecated until vX.Y`).                                                                                                                 | Front §16.3           | Bajo     | P3        |
-| Tipos `SaveSessionData` (`supabase.service.ts`) y `SessionDurationEntry` (`progress.service.ts`) describen lo mismo con nombres distintos. Mover a `shared/models/session.model.ts` (parte de ARCH-02).                                                                           | Front §16.4           | Bajo     | P3        |
-| Toggles de clases con 6+ `[class.xxx]` en `reminder-preferences-card.html` y `toggle.html`. Reemplazar por `[class]="dayBtnClass($index)"` derivado de `computed`.                                                                                                                | Front §6.3            | Bajo     | P3        |
+| Sub-ítem                                                                                                                                                                                                                                                                                                                                               | Evidencia             | Esfuerzo | Prioridad |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- | -------- | --------- |
+| `Promise.all([…]).catch(...)` en `resetAllUserData` (`supabase.service.ts:268-276`) es **dead code**: las funciones nunca rechazan, resuelven a `{ error }`. Si una falla parcialmente, `signOut` se ejecuta con datos a medio limpiar.                                                                                                                | Arch §8.3             | Bajo     | P2        |
+| `PushService.effect` (`push.service.ts`) actualiza la fila en Supabase solo si `permissionState === 'granted'`. ~~Si la suscripción se pierde, la fila queda huérfana y los cambios no se propagan.~~ **Sync de hora/días:** toast con debounce si falla `updatePushSubscriptionSettings` (2026-07-01). Sigue pendiente detectar suscripción huérfana. | Arch §8.4             | Medio    | P2        |
+| Bootstrap dispara 1 RTT + 3 RTT incluso para usuarios sin datos. `loadCompletedDates` es **redundante** con `loadSessionDurations` (la fecha viene en cada fila). Además, sin timeout: red muy lenta deja la app en blanco.                                                                                                                            | Arch §8.5, Front §7.4 | Bajo     | P2        |
+| `getEstimatedMinutes` se importa en 4 componentes con un `computed` propio cada uno. Pertenece al dominio Routine ⇒ exponer junto al modelo o como método del servicio.                                                                                                                                                                                | Arch §3.4             | Bajo     | P3        |
+| Suscripciones sin `takeUntilDestroyed` en `App.constructor()` y `SeoService.constructor()`. En servicios root es teórico, pero la política uniforme protege frente a tests/SSR y refactors. Además, `SeoService` usa RxJS imperativo mientras el resto usa `toSignal` ⇒ unificar.                                                                      | Front §4.1, §4.2      | Bajo     | P3        |
+| `routine.service` lanza si `getExercise(id)` no encuentra el id (`exercises.data.ts`). Tipar `ExerciseId` como `keyof typeof EXERCISES_BY_ID` o validar en tests.                                                                                                                                                                                      | Front §12.2           | Bajo     | P3        |
+| `console.warn` directo en producción (`push.service.ts`). Centralizar en un logger que respete `environment.production`.                                                                                                                                                                                                                               | Front §12.3           | Bajo     | P3        |
+| Posible desincronización de hora si el navegador y el cron del Edge Function divergen (husos fraccionarios).                                                                                                                                                                                                                                           | Arch §8.7             | Medio    | P3        |
+| Migración legacy `Array.isArray(data)` en `ProgressService` desde shape v1 a v2 — viva desde hace meses. Considerar fecha de retirada (`@deprecated until vX.Y`).                                                                                                                                                                                      | Front §16.3           | Bajo     | P3        |
+| Tipos `SaveSessionData` (`supabase.service.ts`) y `SessionDurationEntry` (`progress.service.ts`) describen lo mismo con nombres distintos. Mover a `shared/models/session.model.ts` (parte de ARCH-02).                                                                                                                                                | Front §16.4           | Bajo     | P3        |
+| Toggles de clases con 6+ `[class.xxx]` en `reminder-preferences-card.html` y `toggle.html`. Reemplazar por `[class]="dayBtnClass($index)"` derivado de `computed`.                                                                                                                                                                                     | Front §6.3            | Bajo     | P3        |
 
 ---
 
@@ -455,12 +460,22 @@
 
 ## 6. UX/UI
 
-### UX-01 — Servicio global de notificaciones (toast/snackbar) + `ErrorHandler`
+### UX-01 — Servicio global de notificaciones (toast/snackbar) + `ErrorHandler` ✅
 
-- **Descripción.** Errores de Supabase se devuelven como `{ error: string | null }` y cada pantalla decide qué hacer (`feedback.ts:51`, `account-link.ts:37`). Otros casos (sesión, perfil, push) **no se muestran al usuario**. Hoy `Onboarding.confirm()` ignora el resultado de `saveProfile`; `SettingsAccountDanger.confirmDelete()` no informa si la nube falló pero ya navegó a `/onboarding`. No hay `ErrorHandler` global con telemetría.
+- **Estado.** Hecho (2026-07-01). Versión **1.1.0**.
+- **Descripción implementada.**
+  - `NotificationService` + `ToastHost` en raíz (`success` / `error` / `info`, `supabaseError()`).
+  - `GlobalErrorHandler` + toasts en bootstrap.
+  - Errores Supabase mapeados a es-ES (`supabase-error.utils.ts`, códigos Auth/PostgREST).
+  - Cobertura: perfil, cuenta, feedback, sesión, push, onboarding, sign out, delete (orden cloud→local).
+  - Usuarios anónimos: eliminar datos locales.
+  - Push: toast al activar + debounce en fallo de sync de hora/días.
+- **Pendiente / fuera de alcance de UX-01.**
+  - Banner PWA en `VERSION_READY` → **ARCH-04** / **UX-02**.
+  - Cola offline / retry automático de sesiones.
+  - Telemetría (Sentry / PostHog).
 - **Evidencia.** Arch §5.2, Front §12.1, §13.3.
-- **Impacto.** Cierra el bucle de errores que hoy se pierden y aporta pieza de UX casi mandatoria. Es **la palanca** que da valor a ARCH-01 y a SEC/UX/UI en general. Habilita política de retry/backoff en escrituras críticas y telemetría opcional (Sentry / PostHog).
-- **Esfuerzo.** Medio · **Prioridad.** P0.
+- **Esfuerzo.** ~~Medio~~ · **Prioridad.** ~~P0~~ cerrado.
 
 ### UX-02 — Banner "Hay una nueva versión" en vez de `reload()` automático
 
@@ -614,17 +629,18 @@
 
 Ordenados combinando **impacto en el usuario** + **riesgo técnico** + **quick wins primero**:
 
-| #   | Ítem                                                                                                              | Categoría       | Esfuerzo   | Prioridad | Por qué                                                                                                                     |
-| --- | ----------------------------------------------------------------------------------------------------------------- | --------------- | ---------- | --------- | --------------------------------------------------------------------------------------------------------------------------- |
-| 1   | **ARCH-01** — Fire-and-forget + bug del `name` no persistido                                                      | Arquitectura    | Bajo       | P0        | Pérdida silenciosa de datos del usuario (bug real, no hipótesis). Quick win.                                                |
-| 2   | **UX-01** — Toast/snackbar global + `ErrorHandler`                                                                | UX/UI           | Medio      | P0        | Cierra el bucle de errores que hoy se pierden; pieza mandatoria.                                                            |
-| 3   | **INFRA-03** — Resucitar tests (spec roto, cobertura cero)                                                        | Infraestructura | Medio      | P0        | Sin red de seguridad cualquier refactor es arriesgado; desbloquea `npm test` en CI.                                         |
-| 4   | **SEC-01** — Cabeceras de seguridad (CSP, etc.) en `vercel.json`                                                  | Seguridad       | Bajo–Medio | P1        | Postura de seguridad y Lighthouse, coste runtime cero.                                                                      |
-| 5   | **ARCH-02** — Romper `SupabaseService` en repositorios                                                            | Arquitectura    | Medio      | P1        | Habilita testing, observabilidad y tipado generado (BACK-01). Decisión arquitectónica que desbloquea el resto del refactor. |
-| 6   | **FE-01** — `nav-bar` componente data-driven                                                                      | Frontend        | Bajo       | P1        | Mayor concentración de duplicación visible; previene divergencias (`routerLinkActiveOptions`).                              |
-| 7   | **PERF-02 + PERF-03 + PERF-04** — `preload` fuentes + `preconnect` Supabase + `withPreloading(PreloadAllModules)` | Rendimiento     | Bajo       | P1        | Tres líneas, ganancia clara en TTI / navegación.                                                                            |
-| 8   | **A11Y-01** — Skip link + `tabindex="-1"` en `<main>` + focus management post-navegación                          | Accesibilidad   | Bajo       | P1        | Falla WCAG 2.4.1 y patrón APG; trivial de aplicar.                                                                          |
-| 9   | **INFRA-05** — Limpiar dependencias y assets sin uso (`Icon.png`, `heroicons`)                                    | Infraestructura | Bajo       | P1        | ~2 MB innecesarios en cada deploy; quick win de peso.                                                                       |
+| #   | Ítem                                                                                                              | Categoría       | Esfuerzo   | Prioridad | Por qué                                                       |
+| --- | ----------------------------------------------------------------------------------------------------------------- | --------------- | ---------- | --------- | ------------------------------------------------------------- |
+| 1   | **INFRA-03** — Resucitar tests (spec roto, ampliar cobertura)                                                     | Infraestructura | Medio      | P0        | `app.spec.ts` roto; sin red de seguridad en CI.               |
+| 2   | **SEC-01** — Cabeceras de seguridad (CSP, etc.) en `vercel.json`                                                  | Seguridad       | Bajo–Medio | P1        | Postura de seguridad y Lighthouse, coste runtime cero.        |
+| 3   | **ARCH-02** — Romper `SupabaseService` en repositorios                                                            | Arquitectura    | Medio      | P1        | Habilita testing, observabilidad y tipado generado (BACK-01). |
+| 4   | **FE-01** — `nav-bar` componente data-driven                                                                      | Frontend        | Bajo       | P1        | Mayor concentración de duplicación visible.                   |
+| 5   | **PERF-02 + PERF-03 + PERF-04** — `preload` fuentes + `preconnect` Supabase + `withPreloading(PreloadAllModules)` | Rendimiento     | Bajo       | P1        | Tres líneas, ganancia clara en TTI / navegación.              |
+| 6   | **A11Y-01** — Skip link + `tabindex="-1"` en `<main>` + focus management post-navegación                          | Accesibilidad   | Bajo       | P1        | Falla WCAG 2.4.1; trivial de aplicar.                         |
+| 7   | **INFRA-05** — Limpiar dependencias y assets sin uso (`Icon.png`, `heroicons`)                                    | Infraestructura | Bajo       | P1        | ~2 MB innecesarios en cada deploy.                            |
+| 8   | **ARCH-04** — Banner de update SW en vez de `reload()` automático                                                 | Arquitectura    | Bajo       | P1        | Evita perder input in-flight al desplegar.                    |
+| 9   | **ARCH-01 (resto)** — Cola offline / retry sesiones + parseo localStorage robusto                                 | Arquitectura    | Medio      | P2        | Complemento post-toasts.                                      |
+| —   | ~~**UX-01**~~ / ~~**ARCH-01** (crítico)~~                                                                         | UX / Arch       | —          | —         | **Cerrado 2026-07-01** → v1.1.0.                              |
 
 ### 10.2 Quick wins (alto impacto, bajo esfuerzo)
 
@@ -637,7 +653,8 @@ Ejecutar antes de cualquier refactor estructural:
 - **A11Y-03** — `aria-hidden="true"` uniforme en SVGs decorativos.
 - **A11Y-04** — Inicializar `reduceAnimations` con `prefers-reduced-motion`.
 - **ARCH-04** — Banner de update SW en vez de `reload()` automático.
-- **ARCH-01** — Persistir el `name` y reemplazar fire-and-forget por `await` + manejo de error.
+- ~~**ARCH-01**~~ — Persistencia con `await` + feedback (hecho v1.1.0); pendiente cola offline.
+- ~~**UX-01**~~ — Toasts + `ErrorHandler` (hecho v1.1.0).
 - **INFRA-05** — Borrar `public/Icon.png` (2 MB) y/o eliminar `heroicons` si no se usa.
 - **INFRA-03 (parcial)** — Arreglar `app.spec.ts` (mock `matchMedia`), añadir tests a `calendar.utils` / `exercise.utils` / `progress.service`; luego activar `npm test` en `ci.yml`.
 - **FE-01** — Refactor `nav-bar` a `@for` sobre array de tabs.

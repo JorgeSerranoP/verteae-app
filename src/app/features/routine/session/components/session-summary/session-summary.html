@@ -20,6 +20,11 @@
   <div class="flex flex-col gap-2">
     <p class="font-display text-headline-lg text-on-surface tracking-display">¡Bien hecho!</p>
     <p class="font-body text-body-md text-muted-fg">Has completado tu rutina de hoy.</p>
+    @if (syncFailed()) {
+      <p class="font-body text-body-sm text-muted-fg">
+        Progreso guardado en este dispositivo. La sincronización con la nube falló.
+      </p>
+    }
   </div>
 
   <!-- Stats -->

@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { NotificationService } from '../../../../shared/services/notification.service';
 import { ProgressService } from '../../../../shared/services/progress.service';
 import { PushService } from '../../../../shared/services/push.service';
 import { SettingsService } from '../../../../shared/services/settings.service';
@@ -19,22 +20,43 @@ export class SettingsAccountDanger {
   private readonly settings = inject(SettingsService);
   private readonly user = inject(UserService);
   private readonly push = inject(PushService);
+  private readonly notifications = inject(NotificationService);
 
   protected readonly isAnonymous = computed(() => this.supabase.isAnonymous());
 
   protected async signOut(): Promise<void> {
-    await this.push.unsubscribe();
-    await this.supabase.signOut();
+    await this.push.unsubscribe({ notify: false });
+    const { error } = await this.supabase.signOut();
+    if (error) {
+      this.notifications.supabaseError(error);
+      return;
+    }
+
+    this.notifications.success('Sesión cerrada.');
   }
 
   protected async confirmDelete(): Promise<void> {
+    await this.push.unsubscribe({ notify: false });
+
+    const { error } = await this.supabase.resetAllUserData();
+    if (error) {
+      this.notifications.supabaseError(error);
+      return;
+    }
+
+    this.clearLocalState();
+    await this.router.navigateByUrl('/onboarding');
+  }
+
+  protected async confirmDeleteLocal(): Promise<void> {
+    await this.push.unsubscribe({ notify: false });
+    this.clearLocalState();
+    await this.router.navigateByUrl('/onboarding');
+  }
+
+  private clearLocalState(): void {
     this.progress.resetProgress();
     this.settings.resetAll();
     this.user.resetAll();
-
-    await this.push.unsubscribe();
-    await this.supabase.resetAllUserData();
-
-    await this.router.navigateByUrl('/onboarding');
   }
 }

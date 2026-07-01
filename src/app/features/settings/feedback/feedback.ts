@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { AppButton } from '../../../shared/components/button/button';
+import { NotificationService } from '../../../shared/services/notification.service';
 import { SupabaseService } from '../../../shared/services/supabase.service';
 import { SettingsSubpageShell } from '../components/subpage-shell/subpage-shell';
 
@@ -14,10 +15,10 @@ type Step = 'form' | 'success';
 export class SettingsFeedback {
   private readonly router = inject(Router);
   private readonly supabase = inject(SupabaseService);
+  private readonly notifications = inject(NotificationService);
 
   protected readonly step = signal<Step>('form');
   protected readonly message = signal<string>('');
-  protected readonly errorMsg = signal<string | null>(null);
   protected readonly isLoading = signal<boolean>(false);
 
   protected readonly canSubmit = computed(() => {
@@ -27,29 +28,20 @@ export class SettingsFeedback {
 
   protected onMessageInput(event: Event): void {
     this.message.set((event.target as HTMLTextAreaElement).value);
-    this.errorMsg.set(null);
   }
 
   protected async submit(): Promise<void> {
-    const text = this.message().trim();
-    if (text.length < 10) {
-      this.errorMsg.set('Escribe al menos 10 caracteres.');
-      return;
-    }
-    if (text.length > 2000) {
-      this.errorMsg.set('La sugerencia no puede superar los 2000 caracteres.');
-      return;
-    }
+    if (!this.canSubmit()) return;
 
+    const text = this.message().trim();
     this.isLoading.set(true);
-    this.errorMsg.set(null);
 
     const { error } = await this.supabase.submitSuggestion(text);
 
     this.isLoading.set(false);
 
     if (error) {
-      this.errorMsg.set(error);
+      this.notifications.supabaseError(error);
       return;
     }
 
