@@ -43,7 +43,6 @@
     "@angular/service-worker": "^21.2.13",
     "@supabase/auth-js": "^2.106.2",
     "@supabase/postgrest-js": "^2.106.2",
-    "heroicons": "^2.2.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

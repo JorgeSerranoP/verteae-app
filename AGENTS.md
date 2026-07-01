@@ -183,7 +183,7 @@ Configured in [`src/app/app.config.ts`](./src/app/app.config.ts) via `withViewTr
 
 ## Icons
 
-Prefer inline SVG from [Heroicons](https://heroicons.com/) (package `heroicons` is installed) for UI/action icons. Stroke icons use `stroke-width="1.5"`, usually with `class="h-6 w-6"`. Do not create a generic icon component.
+Prefer inline SVG copied from [Heroicons](https://heroicons.com/) for UI/action icons. Stroke icons use `stroke-width="1.5"`, usually with `class="h-6 w-6"`. Do not create a generic icon component or add the `heroicons` npm package — paste SVG markup into templates.
 
 For brand/app artwork (logo/avatar/marketing icon), using a static asset from `public/` via `<img src="/...">` is allowed.
 

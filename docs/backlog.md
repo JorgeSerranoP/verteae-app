@@ -63,9 +63,11 @@
 - **Impacto.** Captura una clase completa de bugs de "índice asumido existente" muy aplicables a esta base (calendarios, semanas, ejercicios).
 - **Esfuerzo.** Medio (marca decenas de sitios; aplicar gradual) · **Prioridad.** P2.
 
-### INFRA-05 — Limpiar dependencias y assets sin uso
+### INFRA-05 — Limpiar dependencias y assets sin uso ✅
 
+- **Estado.** Cerrado (2026-07-02).
 - **Descripción.** (a) `heroicons` está instalado pero `rg "from 'heroicons"` no devuelve nada — todos los SVG están copiados a mano. (b) `public/Icon.png` pesa 2 077 716 bytes y no se referencia en `index.html` ni `site.webmanifest`.
+- **Hecho.** Eliminada dependencia `heroicons`, borrado `public/Icon.png` (~2 MB), actualizados `AGENTS.md` y `DESIGN.md`.
 - **Evidencia.** Arch §6.9, §6.10, Front §6.5.
 - **Impacto.** ~2 MB innecesarios en cada deploy y en cache del Service Worker; ruido en `node_modules`. Borrar o usar de verdad.
 - **Esfuerzo.** Bajo · **Prioridad.** P1.
@@ -641,7 +643,7 @@ Ordenados combinando **impacto en el usuario** + **riesgo técnico** + **quick w
 | 4   | **FE-01** — `nav-bar` componente data-driven                                                      | Frontend        | Bajo       | P1        | Mayor concentración de duplicación visible.                   |
 | 5   | ~~**PERF-02 + PERF-03 + PERF-04**~~ — preload fuentes + preconnect Supabase + `PreloadAllModules` | Rendimiento     | Bajo       | —         | **Cerrado 2026-07-01**.                                       |
 | 6   | **A11Y-01** — Skip link + `tabindex="-1"` en `<main>` + focus management post-navegación          | Accesibilidad   | Bajo       | P1        | Falla WCAG 2.4.1; trivial de aplicar.                         |
-| 7   | **INFRA-05** — Limpiar dependencias y assets sin uso (`Icon.png`, `heroicons`)                    | Infraestructura | Bajo       | P1        | ~2 MB innecesarios en cada deploy.                            |
+| 7   | ~~**INFRA-05**~~ — Limpiar dependencias y assets sin uso (`Icon.png`, `heroicons`)                | Infraestructura | Bajo       | —         | **Cerrado 2026-07-02**.                                       |
 | 8   | **ARCH-04** — Banner de update SW en vez de `reload()` automático                                 | Arquitectura    | Bajo       | P1        | Evita perder input in-flight al desplegar.                    |
 | 9   | **ARCH-01 (resto)** — Cola offline / retry sesiones + parseo localStorage robusto                 | Arquitectura    | Medio      | P2        | Complemento post-toasts.                                      |
 | —   | ~~**UX-01**~~ / ~~**ARCH-01** (crítico)~~                                                         | UX / Arch       | —          | —         | **Cerrado 2026-07-01** → v1.1.0.                              |
@@ -659,7 +661,7 @@ Ejecutar antes de cualquier refactor estructural:
 - **ARCH-04** — Banner de update SW en vez de `reload()` automático.
 - ~~**ARCH-01**~~ — Persistencia con `await` + feedback (hecho v1.1.0); pendiente cola offline.
 - ~~**UX-01**~~ — Toasts + `ErrorHandler` (hecho v1.1.0).
-- **INFRA-05** — Borrar `public/Icon.png` (2 MB) y/o eliminar `heroicons` si no se usa.
+- ~~**INFRA-05**~~ — Borrar `public/Icon.png` (2 MB) y eliminar `heroicons` (hecho 2026-07-02).
 - ~~**PERF-05**~~ — Budget 450/500 kB + split modular Supabase (`auth-js` + `postgrest-js`; hecho 2026-07-02).
 - **INFRA-03 (parcial)** — Arreglar `app.spec.ts` (mock `matchMedia`), añadir tests a `calendar.utils` / `exercise.utils` / `progress.service`; luego activar `npm test` en `ci.yml`.
 - **FE-01** — Refactor `nav-bar` a `@for` sobre array de tabs.
