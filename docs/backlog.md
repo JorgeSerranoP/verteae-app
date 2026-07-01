@@ -394,26 +394,29 @@
 - **Impacto.** **El cambio con mejor ROI para LCP/CLS.** Mejora directa de Core Web Vitals y menos transferencia.
 - **Esfuerzo.** Bajo · **Prioridad.** ~~P0~~ cerrado.
 
-### PERF-02 — `<link rel="preload">` para fuentes críticas
+### PERF-02 — `<link rel="preload">` para fuentes críticas ✅
 
-- **Descripción.** `index.html` no preloadea Outfit/Figtree (pesos 400/600). Sin preload, el navegador descubre las fuentes después de parsear el CSS.
+- **Estado.** Hecho (2026-07-01).
+- **Descripción.** `index.html` preload de Outfit Regular/SemiBold y Figtree Regular (`/fonts/*.woff2`, `crossorigin`) — pesos 400/600 más usados en display y body.
 - **Evidencia.** Front §6.2.
 - **Impacto.** Reduce FOUT/CLS de tipografía display, especialmente en `app-page-header` y `headline-lg`.
-- **Esfuerzo.** Bajo · **Prioridad.** P1.
+- **Esfuerzo.** Bajo · **Prioridad.** ~~P1~~ cerrado.
 
-### PERF-03 — `<link rel="preconnect">` al dominio Supabase
+### PERF-03 — `<link rel="preconnect">` al dominio Supabase ✅
 
-- **Descripción.** `index.html` no incluye `<link rel="preconnect" href="https://<ref>.supabase.co">`. La primera llamada (sign-in anónimo en `provideAppInitializer`) bloquea el bootstrap.
+- **Estado.** Hecho (2026-07-01).
+- **Descripción.** `preconnectSupabase()` en `shared/utils/preconnect-supabase.ts`, invocado desde `main.ts` antes de `bootstrapApplication`. Lee `environment.supabaseUrl` (no hardcodeado en `index.html`) e inserta `<link rel="preconnect">` en el `<head>`. Omite URLs stub/inválidas en local.
 - **Evidencia.** Front §11.5.
-- **Impacto.** Ahorra varios cientos de ms del primer request (DNS + TLS) en cold start.
-- **Esfuerzo.** Bajo · **Prioridad.** P1.
+- **Impacto.** Ahorra varios cientos de ms del primer request (DNS + TLS) en cold start, antes del sign-in anónimo en `provideAppInitializer`.
+- **Esfuerzo.** Bajo · **Prioridad.** ~~P1~~ cerrado.
 
-### PERF-04 — Activar `withPreloading(PreloadAllModules)`
+### PERF-04 — Activar `withPreloading(PreloadAllModules)` ✅
 
-- **Descripción.** Todas las rutas usan `loadComponent` lazy, pero no se configura preloading. Para una app de 5 tabs, prefetch en idle deja navegaciones internas instantáneas.
+- **Estado.** Hecho (2026-07-01).
+- **Descripción.** `provideRouter(..., withPreloading(PreloadAllModules))` en `app.config.ts`. Prefetch en idle de todos los chunks `loadComponent` (tabs + deep routes).
 - **Evidencia.** Front §11.6.
 - **Impacto.** UX inmediata en navegación entre tabs/deep routes.
-- **Esfuerzo.** Bajo · **Prioridad.** P1.
+- **Esfuerzo.** Bajo · **Prioridad.** ~~P1~~ cerrado.
 
 ### PERF-05 — Bajar budget de bundle y evaluar split modular de Supabase
 
@@ -629,26 +632,26 @@
 
 Ordenados combinando **impacto en el usuario** + **riesgo técnico** + **quick wins primero**:
 
-| #   | Ítem                                                                                                              | Categoría       | Esfuerzo   | Prioridad | Por qué                                                       |
-| --- | ----------------------------------------------------------------------------------------------------------------- | --------------- | ---------- | --------- | ------------------------------------------------------------- |
-| 1   | **INFRA-03** — Resucitar tests (spec roto, ampliar cobertura)                                                     | Infraestructura | Medio      | P0        | `app.spec.ts` roto; sin red de seguridad en CI.               |
-| 2   | **SEC-01** — Cabeceras de seguridad (CSP, etc.) en `vercel.json`                                                  | Seguridad       | Bajo–Medio | P1        | Postura de seguridad y Lighthouse, coste runtime cero.        |
-| 3   | **ARCH-02** — Romper `SupabaseService` en repositorios                                                            | Arquitectura    | Medio      | P1        | Habilita testing, observabilidad y tipado generado (BACK-01). |
-| 4   | **FE-01** — `nav-bar` componente data-driven                                                                      | Frontend        | Bajo       | P1        | Mayor concentración de duplicación visible.                   |
-| 5   | **PERF-02 + PERF-03 + PERF-04** — `preload` fuentes + `preconnect` Supabase + `withPreloading(PreloadAllModules)` | Rendimiento     | Bajo       | P1        | Tres líneas, ganancia clara en TTI / navegación.              |
-| 6   | **A11Y-01** — Skip link + `tabindex="-1"` en `<main>` + focus management post-navegación                          | Accesibilidad   | Bajo       | P1        | Falla WCAG 2.4.1; trivial de aplicar.                         |
-| 7   | **INFRA-05** — Limpiar dependencias y assets sin uso (`Icon.png`, `heroicons`)                                    | Infraestructura | Bajo       | P1        | ~2 MB innecesarios en cada deploy.                            |
-| 8   | **ARCH-04** — Banner de update SW en vez de `reload()` automático                                                 | Arquitectura    | Bajo       | P1        | Evita perder input in-flight al desplegar.                    |
-| 9   | **ARCH-01 (resto)** — Cola offline / retry sesiones + parseo localStorage robusto                                 | Arquitectura    | Medio      | P2        | Complemento post-toasts.                                      |
-| —   | ~~**UX-01**~~ / ~~**ARCH-01** (crítico)~~                                                                         | UX / Arch       | —          | —         | **Cerrado 2026-07-01** → v1.1.0.                              |
+| #   | Ítem                                                                                              | Categoría       | Esfuerzo   | Prioridad | Por qué                                                       |
+| --- | ------------------------------------------------------------------------------------------------- | --------------- | ---------- | --------- | ------------------------------------------------------------- |
+| 1   | **INFRA-03** — Resucitar tests (spec roto, ampliar cobertura)                                     | Infraestructura | Medio      | P0        | `app.spec.ts` roto; sin red de seguridad en CI.               |
+| 2   | **SEC-01** — Cabeceras de seguridad (CSP, etc.) en `vercel.json`                                  | Seguridad       | Bajo–Medio | P1        | Postura de seguridad y Lighthouse, coste runtime cero.        |
+| 3   | **ARCH-02** — Romper `SupabaseService` en repositorios                                            | Arquitectura    | Medio      | P1        | Habilita testing, observabilidad y tipado generado (BACK-01). |
+| 4   | **FE-01** — `nav-bar` componente data-driven                                                      | Frontend        | Bajo       | P1        | Mayor concentración de duplicación visible.                   |
+| 5   | ~~**PERF-02 + PERF-03 + PERF-04**~~ — preload fuentes + preconnect Supabase + `PreloadAllModules` | Rendimiento     | Bajo       | —         | **Cerrado 2026-07-01**.                                       |
+| 6   | **A11Y-01** — Skip link + `tabindex="-1"` en `<main>` + focus management post-navegación          | Accesibilidad   | Bajo       | P1        | Falla WCAG 2.4.1; trivial de aplicar.                         |
+| 7   | **INFRA-05** — Limpiar dependencias y assets sin uso (`Icon.png`, `heroicons`)                    | Infraestructura | Bajo       | P1        | ~2 MB innecesarios en cada deploy.                            |
+| 8   | **ARCH-04** — Banner de update SW en vez de `reload()` automático                                 | Arquitectura    | Bajo       | P1        | Evita perder input in-flight al desplegar.                    |
+| 9   | **ARCH-01 (resto)** — Cola offline / retry sesiones + parseo localStorage robusto                 | Arquitectura    | Medio      | P2        | Complemento post-toasts.                                      |
+| —   | ~~**UX-01**~~ / ~~**ARCH-01** (crítico)~~                                                         | UX / Arch       | —          | —         | **Cerrado 2026-07-01** → v1.1.0.                              |
 
 ### 10.2 Quick wins (alto impacto, bajo esfuerzo)
 
 Ejecutar antes de cualquier refactor estructural:
 
-- **PERF-02** — `<link rel="preload">` de Outfit/Figtree.
-- **PERF-03** — `<link rel="preconnect">` a Supabase.
-- **PERF-04** — `withPreloading(PreloadAllModules)`.
+- ~~**PERF-02**~~ — `<link rel="preload">` de Outfit/Figtree (hecho 2026-07-01).
+- ~~**PERF-03**~~ — Preconnect a Supabase vía `main.ts` + `environment.supabaseUrl` (hecho 2026-07-01).
+- ~~**PERF-04**~~ — `withPreloading(PreloadAllModules)` (hecho 2026-07-01).
 - **A11Y-01** — Skip link + focus management.
 - **A11Y-03** — `aria-hidden="true"` uniforme en SVGs decorativos.
 - **A11Y-04** — Inicializar `reduceAnimations` con `prefers-reduced-motion`.

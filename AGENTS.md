@@ -16,7 +16,7 @@ Posture & mobility wellness app built with Angular 21 (standalone, signals-first
 
 - **Standalone components only** — never use NgModules
 - **Angular Signals** for state (`signal`, `computed`, `effect` from `@angular/core`)
-- **Routing** declared in `src/app/app.routes.ts` — all routes use lazy `loadComponent`; provided via `provideRouter` in `src/app/app.config.ts`. Settings routes are colocated in [`src/app/features/settings/settings.routes.ts`](./src/app/features/settings/settings.routes.ts) and spread into `app.routes.ts` with `requiresOnboarding` applied.
+- **Routing** declared in `src/app/app.routes.ts` — all routes use lazy `loadComponent`; provided via `provideRouter` in `src/app/app.config.ts` with `withPreloading(PreloadAllModules)` so lazy chunks prefetch in idle after first paint. Settings routes are colocated in [`src/app/features/settings/settings.routes.ts`](./src/app/features/settings/settings.routes.ts) and spread into `app.routes.ts` with `requiresOnboarding` applied.
 - Routes (except `/onboarding`) are protected by a `requiresOnboarding` guard that reads `UserService.onboardingCompleted()` and redirects to `/onboarding` when false. `/onboarding` has a `redirectIfOnboarded` guard that redirects to `/home` if already done.
 - Guards are **inline arrow functions** (not classes) defined in `app.routes.ts`, using `inject()` inside the function body — e.g. `const requiresOnboarding = () => { const ok = inject(UserService).onboardingCompleted(); return ok ? true : inject(Router).createUrlTree(['/onboarding']); };`
 - **Tailwind CSS v4** for all styling (imported via `@import 'tailwindcss'` in `src/styles.css`)
@@ -205,12 +205,13 @@ For brand/app artwork (logo/avatar/marketing icon), using a static asset from `p
 - `loadSessionDurations()` — hydrates per-day `durationSeconds` from cloud (`sessions.duration_seconds`)
 - `deleteAllSessions()` / `resetProfile()` — used by Settings > Data
 
-**App bootstrap sequence** (in `provideAppInitializer` in `app.config.ts`): `signInAnonymously()` → `loadCompletedDates()` + `loadSessionDurations()` + `loadProfile()` in parallel → `progress.mergeCompletedDates()` + `progress.mergeSessionDurations()` + `user.hydrate()`. Anonymous session is reused if it already exists. Cloud duration merge never overwrites local values with `0` (only applies `durationSeconds > 0` and keeps the higher value).
+**App bootstrap sequence** (in `provideAppInitializer` in `app.config.ts`): `preconnectSupabase()` in `main.ts` opens TLS to Supabase first → `signInAnonymously()` → `loadCompletedDates()` + `loadSessionDurations()` + `loadProfile()` in parallel → `progress.mergeCompletedDates()` + `progress.mergeSessionDurations()` + `user.hydrate()`. Anonymous session is reused if it already exists. Cloud duration merge never overwrites local values with `0` (only applies `durationSeconds > 0` and keeps the higher value).
 
 **Utilities** (`src/app/shared/utils/`):
 
 - `calendar.utils.ts`: `getMondayOf(date)`, `getDaysInMonth(date)`, `toDateKey(date)` → `'YYYY-MM-DD'`
 - `exercise.utils.ts`: `getEstimatedMinutes(exercises)` → sum of reps×4s + durationSeconds, ceiled to minutes
+- `preconnect-supabase.ts`: `preconnectSupabase()` — inserts `<link rel="preconnect">` from `environment.supabaseUrl` (called from `main.ts`)
 
 ## Design System
 

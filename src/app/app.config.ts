@@ -6,7 +6,13 @@ import {
   provideAppInitializer,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
-import { provideRouter, withInMemoryScrolling, withViewTransitions } from '@angular/router';
+import {
+  PreloadAllModules,
+  provideRouter,
+  withInMemoryScrolling,
+  withPreloading,
+  withViewTransitions,
+} from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 
 import { routes, TAB_PATHS } from './app.routes';
@@ -105,6 +111,7 @@ export const appConfig: ApplicationConfig = {
         },
       }),
       withInMemoryScrolling({ scrollPositionRestoration: 'top' }),
+      withPreloading(PreloadAllModules),
     ),
     provideServiceWorker('ngsw-worker.js', {
       enabled: !isDevMode(),
