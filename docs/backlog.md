@@ -418,12 +418,13 @@
 - **Impacto.** UX inmediata en navegación entre tabs/deep routes.
 - **Esfuerzo.** Bajo · **Prioridad.** ~~P1~~ cerrado.
 
-### PERF-05 — Bajar budget de bundle y evaluar split modular de Supabase
+### PERF-05 — Bajar budget de bundle y evaluar split modular de Supabase ✅
 
 - **Descripción.** `angular.json` declara `initial 600 kB warning / 1 MB error`. Para una PWA mobile-first es alto; Angular 21 + Supabase + RxJS suele caber en 300–400 kB. `@supabase/supabase-js` incluye Realtime y Storage aunque solo se usen Auth + Postgres ⇒ evaluar build modular (`@supabase/auth-js`, `@supabase/postgrest-js`).
 - **Evidencia.** Front §11.2.
 - **Impacto.** Vigilancia en cada PR + reducción real si el split es viable.
-- **Esfuerzo.** Bajo (budget) / Medio (split) · **Prioridad.** P2.
+- **Esfuerzo.** Bajo (budget) / Medio (split) · **Prioridad.** ~~P2~~ cerrado.
+- **Resolución (2026-07-02).** Budget `450 kB` / `500 kB`. Reemplazado `@supabase/supabase-js` por `createSupabaseLiteClient()` (`auth-js` + `postgrest-js`). Bundle inicial: **541 → 447 kB** (−94 kB).
 
 ### PERF-06 — View transition del tema dura 2.4 s (bloquea interacción)
 
@@ -659,6 +660,7 @@ Ejecutar antes de cualquier refactor estructural:
 - ~~**ARCH-01**~~ — Persistencia con `await` + feedback (hecho v1.1.0); pendiente cola offline.
 - ~~**UX-01**~~ — Toasts + `ErrorHandler` (hecho v1.1.0).
 - **INFRA-05** — Borrar `public/Icon.png` (2 MB) y/o eliminar `heroicons` si no se usa.
+- ~~**PERF-05**~~ — Budget 450/500 kB + split modular Supabase (`auth-js` + `postgrest-js`; hecho 2026-07-02).
 - **INFRA-03 (parcial)** — Arreglar `app.spec.ts` (mock `matchMedia`), añadir tests a `calendar.utils` / `exercise.utils` / `progress.service`; luego activar `npm test` en `ci.yml`.
 - **FE-01** — Refactor `nav-bar` a `@for` sobre array de tabs.
 - **FE-06** — `TimeService.now` compartido y actualizado por minuto.

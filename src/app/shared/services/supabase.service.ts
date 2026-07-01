@@ -1,14 +1,12 @@
 import { Injectable, signal } from '@angular/core';
-import {
-  AuthError,
-  createClient,
-  PostgrestError,
-  Session,
-  SupabaseClient,
-  User,
-} from '@supabase/supabase-js';
+import { AuthError, type AuthChangeEvent, Session, User } from '@supabase/auth-js';
+import { PostgrestError } from '@supabase/postgrest-js';
 import { environment } from '../../../environments/environment';
 import type { Goal } from '../models/user.model';
+import {
+  createSupabaseLiteClient,
+  type SupabaseLiteClient,
+} from '../utils/create-supabase-lite-client';
 import { SUPABASE_ERROR_NO_SESSION, type SupabaseFailure } from '../utils/supabase-error.utils';
 
 export interface ProfileData {
@@ -46,7 +44,7 @@ export interface MutationResult {
 
 @Injectable({ providedIn: 'root' })
 export class SupabaseService {
-  private readonly client: SupabaseClient = createClient(
+  private readonly client: SupabaseLiteClient = createSupabaseLiteClient(
     environment.supabaseUrl,
     environment.supabaseKey,
     { auth: { persistSession: true, autoRefreshToken: true } },
@@ -62,7 +60,7 @@ export class SupabaseService {
   readonly authProvider = this._authProvider.asReadonly();
 
   constructor() {
-    this.client.auth.onAuthStateChange((_event, session) => {
+    this.client.auth.onAuthStateChange((_event: AuthChangeEvent, session: Session | null) => {
       this.syncAuthState(session?.user ?? null);
     });
   }
@@ -88,7 +86,9 @@ export class SupabaseService {
   }
 
   onAuthStateChange(callback: (session: Session | null) => void): void {
-    this.client.auth.onAuthStateChange((_event, session) => callback(session));
+    this.client.auth.onAuthStateChange((_event: AuthChangeEvent, session: Session | null) =>
+      callback(session),
+    );
   }
 
   async linkWithGoogle(): Promise<MutationResult> {

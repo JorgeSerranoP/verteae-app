@@ -197,7 +197,7 @@ For brand/app artwork (logo/avatar/marketing icon), using a static asset from `p
 | `align.settings` | `SettingsService` | settings object (days, duration, difficulty, reminders, appearance)                          |
 | `align.progress` | `ProgressService` | `{ dates: string[], durations: Record<'YYYY-MM-DD', seconds> }` (migrates legacy `string[]`) |
 
-**Supabase** (`SupabaseService`) — anonymous auth with optional Google/Magic Link:
+**Supabase** (`SupabaseService`) — anonymous auth with optional Google/Magic Link. Client uses `@supabase/auth-js` + `@supabase/postgrest-js` only (no Realtime/Storage) via `createSupabaseLiteClient()` in `shared/utils/create-supabase-lite-client.ts` — saves ~90 kB vs full `@supabase/supabase-js` (PERF-05).
 
 - `saveProfile()` / `loadProfile()` — user profile & goal
 - `saveSession({ date, routineId, durationSeconds })` — one row per day (`onConflict: 'user_id,date'`); called from `routine/session` on completion with elapsed wall-clock seconds
@@ -212,6 +212,7 @@ For brand/app artwork (logo/avatar/marketing icon), using a static asset from `p
 - `calendar.utils.ts`: `getMondayOf(date)`, `getDaysInMonth(date)`, `toDateKey(date)` → `'YYYY-MM-DD'`
 - `exercise.utils.ts`: `getEstimatedMinutes(exercises)` → sum of reps×4s + durationSeconds, ceiled to minutes
 - `preconnect-supabase.ts`: `preconnectSupabase()` — inserts `<link rel="preconnect">` from `environment.supabaseUrl` (called from `main.ts`)
+- `create-supabase-lite-client.ts`: `createSupabaseLiteClient()` — Auth + PostgREST client without Realtime/Storage bundle
 
 ## Design System
 
@@ -250,7 +251,7 @@ GitHub (main + PR branches)
   └─► Supabase GitHub → migrations / Edge Functions on merge to main (free plan; no Branching)
 ```
 
-Browser talks **directly** to Supabase via `@supabase/supabase-js` and the **anon/publishable key**. Security relies on **RLS**, not hiding the anon key.
+Browser talks **directly** to Supabase via `@supabase/auth-js` + `@supabase/postgrest-js` (lite client) and the **anon/publishable key**. Security relies on **RLS**, not hiding the anon key.
 
 ### Vercel project settings
 
