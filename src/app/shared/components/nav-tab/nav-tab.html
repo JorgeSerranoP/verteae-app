@@ -1,0 +1,36 @@
+<a
+  [routerLink]="['/', config().path]"
+  routerLinkActive="nav-active"
+  #tabRla="routerLinkActive"
+  [routerLinkActiveOptions]="config().exact ? { exact: true } : {}"
+  [attr.aria-label]="ariaLabel() ?? config().label"
+  [attr.aria-current]="tabRla.isActive ? 'page' : null"
+  class="group px-1 py-1 transition-transform duration-100 ease-out active:scale-90"
+>
+  <div
+    class="text-muted-fg group-hover:text-on-surface group-[.nav-active]:text-primary-fg relative rounded-full p-4 transition-colors duration-200"
+  >
+    @if (showBadge()) {
+      <span
+        aria-hidden="true"
+        class="bg-primary ring-card absolute top-2 right-2 h-2 w-2 rounded-full ring-2"
+      ></span>
+    }
+    <span
+      class="bg-primary absolute inset-0 scale-75 rounded-full opacity-0 transition-[transform,opacity] duration-250 ease-(--expo-out) group-[.nav-active]:scale-100 group-[.nav-active]:opacity-100"
+    ></span>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      aria-hidden="true"
+      class="relative h-6 w-6"
+      viewBox="0 0 24 24"
+    >
+      @for (iconPath of config().iconPaths; track iconPath) {
+        <path stroke-linecap="round" stroke-linejoin="round" [attr.d]="iconPath" />
+      }
+    </svg>
+  </div>
+</a>

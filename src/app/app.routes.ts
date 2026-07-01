@@ -1,8 +1,9 @@
 import { inject } from '@angular/core';
 import { Routes } from '@angular/router';
 import { Router } from '@angular/router';
-import { UserService } from './shared/services/user.service';
 import { settingsRoutes } from './features/settings/settings.routes';
+import { buildTabRoutes } from './shared/constants/nav-tabs.constants';
+import { UserService } from './shared/services/user.service';
 
 const requiresOnboarding = () => {
   const completed = inject(UserService).onboardingCompleted();
@@ -20,36 +21,13 @@ export const routes: Routes = [
     canActivate: [redirectIfOnboarded],
     loadComponent: () => import('./features/onboarding/onboarding').then((m) => m.Onboarding),
   },
-  {
-    path: 'home',
-    canActivate: [requiresOnboarding],
-    loadComponent: () => import('./features/home/home').then((m) => m.Home),
-  },
-  {
-    path: 'routine',
-    canActivate: [requiresOnboarding],
-    loadComponent: () => import('./features/routine/routine').then((m) => m.Routine),
-  },
+  ...buildTabRoutes([requiresOnboarding]),
   {
     path: 'routine/session',
     canActivate: [requiresOnboarding],
     loadComponent: () => import('./features/routine/session/session').then((m) => m.RoutineSession),
   },
-  {
-    path: 'history',
-    canActivate: [requiresOnboarding],
-    loadComponent: () => import('./features/history/history').then((m) => m.History),
-  },
   ...settingsRoutes.map((route) => ({ ...route, canActivate: [requiresOnboarding] })),
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: '**', redirectTo: 'home' },
 ];
-
-export const TAB_PATHS = routes
-  .filter(
-    (r) =>
-      typeof r.path === 'string' &&
-      !r.path.includes('/') &&
-      r.canActivate?.includes(requiresOnboarding),
-  )
-  .map((r) => r.path as string);

@@ -15,7 +15,8 @@ import {
 } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 
-import { routes, TAB_PATHS } from './app.routes';
+import { routes } from './app.routes';
+import { TAB_PATHS } from './shared/constants/nav-tabs.constants';
 import { SETTINGS_DEEP_PATHS } from './features/settings/settings.routes';
 import { GlobalErrorHandler } from './shared/error/global-error-handler';
 import { LoggerService } from './shared/services/logger.service';

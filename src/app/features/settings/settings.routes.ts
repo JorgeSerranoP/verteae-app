@@ -11,10 +11,6 @@ export const SETTINGS_DEEP_PATHS = [
 
 export const settingsRoutes: Routes = [
   {
-    path: 'settings',
-    loadComponent: () => import('./settings').then((m) => m.Settings),
-  },
-  {
     path: 'settings/account',
     loadComponent: () => import('./account-link/account-link').then((m) => m.SettingsAccountLink),
   },
