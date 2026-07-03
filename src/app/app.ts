@@ -2,22 +2,22 @@ import { Component, computed, inject } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs';
-import { SwUpdate } from '@angular/service-worker';
 import { NavBar } from './shared/components/nav-bar/nav-bar';
 import { ToastHost } from './shared/components/toast-host/toast-host';
+import { UpdateSheet } from './shared/components/update-sheet/update-sheet';
 import { SeoService } from './shared/services/seo.service';
 import { SettingsService } from './shared/services/settings.service';
 import { ThemeService } from './shared/services/theme.service';
+import { UpdateService } from './shared/services/update.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, NavBar, ToastHost],
+  imports: [RouterOutlet, NavBar, ToastHost, UpdateSheet],
   templateUrl: './app.html',
 })
 export class App {
   private readonly router = inject(Router);
   private readonly settings = inject(SettingsService);
-  private readonly swUpdate = inject(SwUpdate, { optional: true });
 
   private readonly currentUrl = toSignal(
     this.router.events.pipe(
@@ -36,9 +36,6 @@ export class App {
   constructor() {
     inject(SeoService);
     inject(ThemeService);
-
-    this.swUpdate?.versionUpdates
-      .pipe(filter((e) => e.type === 'VERSION_READY'))
-      .subscribe(() => window.location.reload());
+    inject(UpdateService);
   }
 }

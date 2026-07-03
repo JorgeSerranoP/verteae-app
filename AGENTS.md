@@ -29,6 +29,7 @@ Posture & mobility wellness app built with Angular 21 (standalone, signals-first
 - `<app-nav-bar />` rendered conditionally (hidden on `/onboarding` and `/routine/session`)
 - Nav visibility is controlled by `showNav()` computed signal in `app.ts` — built with `toSignal()` from `@angular/core/rxjs-interop` wrapping a `Router.events` stream
 - `<app-toast-host />` is always mounted (including `/onboarding` and `/routine/session`) for global feedback
+- `<app-update-sheet />` is always mounted; `UpdateService` shows a compact bottom sheet on `SwUpdate` `VERSION_READY` (Actualizar / Ahora no) or a modal sheet on `unrecoverable` (Recargar)
 - `ThemeService` (injected in `App` constructor) syncs CSS classes to `<html>`: `dark` (from `settings.darkMode()`) and `reduce-animations` (from `settings.reduceAnimations()`) via `effect()` calls inside the service; also updates all `<meta name="theme-color">` tags to `THEME_COLOR_LIGHT` / `THEME_COLOR_DARK` (`theme-colors.constants.ts`, matching `--color-neutral`). Both appearance toggles seed from OS preferences (`prefers-color-scheme`, `prefers-reduced-motion`) on first visit; stored values override. **Reduce animations UI:** `animationsReduced` (effective on/off) drives the toggle; when `motionControlledBySystem` (`prefers-reduced-motion`), the toggle shows on + disabled with helper copy. `@media (prefers-reduced-motion: reduce)` in `animations.css` always applies as an accessibility floor.
 
 ## Component Structure
@@ -94,15 +95,16 @@ Use `app-settings-subpage-shell` (`title`, optional `subtitle`) to wrap deep-pag
 
 ### Shared components available
 
-| Selector          | Inputs / Outputs                                                                                                                                                | Use for                                              |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| `app-page-header` | `title` (required), `subtitle`                                                                                                                                  | Page top section with title                          |
-| `app-nav-bar`     | —                                                                                                                                                               | Bottom tab navigation (fixed)                        |
-| `app-button`      | `variant` (`primary` \| `secondary`, default `primary`), `disabled`, `type` (`button` \| `submit`), optional `routerLink`; proyecta contenido; `(click)` nativo | Primary / secondary CTA o enlace con estilo de botón |
-| `app-toggle`      | `checked` (required), `disabled`; emits `toggled`                                                                                                               | On/off toggle switch                                 |
-| `app-time-picker` | `time` (required, `"HH:MM"`); emits `timeChange`                                                                                                                | Hour/minute drum selector                            |
-| `app-stat-card`   | `label` (required), `value` (required), `previousValue`, `total`, `subtitle`                                                                                    | Metric / statistics display                          |
-| `app-toast-host`  | —                                                                                                                                                               | Fixed top stack; driven by `NotificationService`     |
+| Selector           | Inputs / Outputs                                                                                                                                                | Use for                                              |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `app-page-header`  | `title` (required), `subtitle`                                                                                                                                  | Page top section with title                          |
+| `app-nav-bar`      | —                                                                                                                                                               | Bottom tab navigation (fixed)                        |
+| `app-button`       | `variant` (`primary` \| `secondary`, default `primary`), `disabled`, `type` (`button` \| `submit`), optional `routerLink`; proyecta contenido; `(click)` nativo | Primary / secondary CTA o enlace con estilo de botón |
+| `app-toggle`       | `checked` (required), `disabled`; emits `toggled`                                                                                                               | On/off toggle switch                                 |
+| `app-time-picker`  | `time` (required, `"HH:MM"`); emits `timeChange`                                                                                                                | Hour/minute drum selector                            |
+| `app-stat-card`    | `label` (required), `value` (required), `previousValue`, `total`, `subtitle`                                                                                    | Metric / statistics display                          |
+| `app-toast-host`   | —                                                                                                                                                               | Fixed top stack; driven by `NotificationService`     |
+| `app-update-sheet` | `showNav` (optional)                                                                                                                                            | PWA update prompt; driven by `UpdateService`         |
 
 ## User feedback (toasts)
 
@@ -156,6 +158,7 @@ Inject services in components with `inject(MyService)` (not constructor injectio
 | `ProgressService`     | `completedDates`, `completedThisWeek`, `completedThisMonth`, `minutesThisWeek`                                                                              | `markSession(date, durationSeconds)`, `mergeCompletedDates()`, `mergeSessionDurations()`, `resetProgress()`, `isDayComplete(date)`, `getDayState(date)`  |
 | `RoutineService`      | `routines`, `routine` (selected), `recommendedRoutine` (auto: morning/evening based on reminderTime)                                                        | `selectRoutine(id)`                                                                                                                                      |
 | `NotificationService` | `toasts` (readonly)                                                                                                                                         | `success()`, `error()`, `info()`, `supabaseError()`, `dismiss()`                                                                                         |
+| `UpdateService`       | `updateAvailable`, `unrecoverable`                                                                                                                          | `dismissUpdate()`, `applyUpdate()`, `reloadApp()` — subscribes to `SwUpdate` in constructor                                                              |
 | `PushService`         | `permissionState`, `isSupported`                                                                                                                            | `requestAndSubscribe()`, `unsubscribe()` — toasts on activate/deactivate/sync failure (debounced)                                                        |
 | `SupabaseService`     | `isAnonymous`, `userEmail`, `authProvider`                                                                                                                  | Auth, profile, sessions, suggestions, push subscriptions; returns `MutationResult` / `LoadResult` with structured errors                                 |
 | `LoggerService`       | —                                                                                                                                                           | `error()`, `warn()`, `info()` — console in dev; use instead of raw `console.*` in services                                                               |
@@ -237,7 +240,7 @@ Operational rules for agents:
 - Service Worker configured via `@angular/service-worker` + [`ngsw-config.json`](./ngsw-config.json)
 - App shell is **prefetch**; fonts/images are **lazy**; Supabase API uses **freshness** strategy (network-first, 1h cache, 10s timeout)
 - `ngsw-config.json` is **generated at build time** from `SUPABASE_URL` (see [Build pipeline](#build-pipeline)); do not hardcode the Supabase origin in committed config
-- `App` constructor reloads on `SwUpdate.versionUpdates` when `VERSION_READY` (silent reload; user-facing update banner is backlog **ARCH-04** / **UX-02**)
+- `UpdateService` (injected in `App` constructor) subscribes to `SwUpdate.versionUpdates` (`VERSION_READY` → compact sheet; no auto-reload) and `unrecoverable` (modal sheet → `reloadApp()`)
 - Service Worker is only active in production builds (`npm run build`)
 - [`vercel.json`](./vercel.json) sets `no-cache` headers on `index.html`, `ngsw-worker.js`, and `ngsw.json`
 

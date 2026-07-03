@@ -120,12 +120,14 @@
 - **Impacto.** Fuente principal de inconsistencias silenciosas. Una capa `Repository<T>` con _write-through_ / cola offline da una política única y permite reintentos.
 - **Esfuerzo.** Alto · **Prioridad.** P2.
 
-### ARCH-04 — `SwUpdate` recarga la página sin avisar al usuario
+### ARCH-04 — `SwUpdate` recarga la página sin avisar al usuario ✅
 
-- **Descripción.** `app.ts:39-41` ejecuta `window.location.reload()` directamente al emitir `VERSION_READY`. `AGENTS.md` documenta "prompts on VERSION_READY" pero el código no pregunta. Si el usuario está rellenando feedback o terminando una sesión, pierde su input. Anti-patrón listado en la documentación oficial de Angular Service Worker.
+- **Estado.** Cerrado (2026-07-03).
+- **Descripción.** `app.ts` ejecutaba `window.location.reload()` directamente al emitir `VERSION_READY`. Si el usuario estaba rellenando feedback o terminando una sesión, perdía su input.
+- **Hecho.** `UpdateService` + `<app-update-sheet>`: sheet compacto sin backdrop en `VERSION_READY` (Actualizar / Ahora no); sheet modal en `unrecoverable` (Recargar). `applyUpdate()` usa `activateUpdate()` antes del reload.
 - **Evidencia.** Arch §1.6, Front §17.1.
-- **Impacto.** Pérdida de estado in-flight, UX inferior. Pequeño cambio, gran mejora.
-- **Esfuerzo.** Bajo · **Prioridad.** P1.
+- **Impacto.** El usuario controla cuándo actualizar; no pierde estado in-flight al desplegar.
+- **Esfuerzo.** Bajo · **Prioridad.** ~~P1~~ cerrado.
 
 ### ARCH-05 — Extraer `persistentSignal(key, schema, defaults)` (3 servicios duplican el patrón)
 
@@ -487,15 +489,15 @@
   - Usuarios anónimos: eliminar datos locales.
   - Push: toast al activar + debounce en fallo de sync de hora/días.
 - **Pendiente / fuera de alcance de UX-01.**
-  - Banner PWA en `VERSION_READY` → **ARCH-04** / **UX-02**.
+  - ~~Banner PWA en `VERSION_READY` → **ARCH-04** / **UX-02**.~~ ✅
   - Cola offline / retry automático de sesiones.
   - Telemetría (Sentry / PostHog).
 - **Evidencia.** Arch §5.2, Front §12.1, §13.3.
 - **Esfuerzo.** ~~Medio~~ · **Prioridad.** ~~P0~~ cerrado.
 
-### UX-02 — Banner "Hay una nueva versión" en vez de `reload()` automático
+### UX-02 — Banner "Hay una nueva versión" en vez de `reload()` automático ✅
 
-- Ya cubierto en **ARCH-04**.
+- **Estado.** Cerrado (2026-07-03) — cubierto en **ARCH-04**.
 
 ### UX-03 — Estados de carga (skeletons) y estados vacíos diferenciados
 
@@ -504,12 +506,13 @@
 - **Impacto.** Skeletons en `HomeRoutineCard`, `HomeWeekInsight`, contadores (con `aria-busy="true"` + `aria-live`), y empty states aumentan la retención del usuario nuevo.
 - **Esfuerzo.** Medio · **Prioridad.** P2.
 
-### UX-04 — Manejo de `SwUpdate.unrecoverable`
+### UX-04 — Manejo de `SwUpdate.unrecoverable` ✅
 
-- **Descripción.** No se suscribe a `SwUpdate.unrecoverable`. Si el SW entra en estado roto, el usuario no se entera.
+- **Estado.** Cerrado (2026-07-03).
+- **Descripción.** No se suscribía a `SwUpdate.unrecoverable`. Si el SW entraba en estado roto, el usuario no se enteraba.
+- **Hecho.** `UpdateService` suscribe `unrecoverable`; `<app-update-sheet>` muestra sheet modal con copy de error y botón **Recargar**.
 - **Evidencia.** Front §17.2.
-- **Impacto.** Mostrar mensaje y `reload()` con confirmación.
-- **Esfuerzo.** Bajo · **Prioridad.** P3.
+- **Esfuerzo.** Bajo · **Prioridad.** ~~P3~~ cerrado.
 
 ### UX-05 — Toggle "Cambiar rutina" no se ve como link interactivo
 
@@ -657,7 +660,7 @@ Ordenados combinando **impacto en el usuario** + **riesgo técnico** + **quick w
 | 2   | **SEC-01** — Cabeceras de seguridad (CSP, etc.) en `vercel.json`                         | Seguridad       | Bajo–Medio | P1        | Postura de seguridad y Lighthouse, coste runtime cero.        |
 | 3   | **ARCH-02** — Romper `SupabaseService` en repositorios                                   | Arquitectura    | Medio      | P1        | Habilita testing, observabilidad y tipado generado (BACK-01). |
 | 4   | **A11Y-01** — Skip link + `tabindex="-1"` en `<main>` + focus management post-navegación | Accesibilidad   | Bajo       | P1        | Falla WCAG 2.4.1; trivial de aplicar.                         |
-| 5   | **ARCH-04** — Banner de update SW en vez de `reload()` automático                        | Arquitectura    | Bajo       | P1        | Evita perder input in-flight al desplegar.                    |
+| 5   | ~~**ARCH-04** — Banner de update SW en vez de `reload()` automático~~ ✅                 | Arquitectura    | Bajo       | ~~P1~~    | Evita perder input in-flight al desplegar.                    |
 | 6   | **BACK-01** — Generar tipos `Database` con Supabase CLI                                  | Backend         | Bajo       | P1        | Tipado E2E; elimina casts `as ProfileData`.                   |
 | 7   | **FE-09** — Reactive Forms o Signal Forms en inputs                                      | Frontend        | Medio      | P1        | Validación, ARIA y submit nativo en formularios.              |
 | 8   | **FE-07** — `OnPush` por defecto y planificar Zoneless                                   | Frontend        | Medio      | P1        | Rendimiento; prerequisito tras FE-08 (timers).                |
@@ -670,7 +673,7 @@ Ejecutar antes de cualquier refactor estructural:
 - **A11Y-01** — Skip link + focus management.
 - ~~**A11Y-03** — `aria-hidden="true"` uniforme en SVGs decorativos.~~ ✅
 - ~~**A11Y-04** — Inicializar `reduceAnimations` con `prefers-reduced-motion`.~~ ✅
-- **ARCH-04** — Banner de update SW en vez de `reload()` automático.
+- ~~**ARCH-04** — Banner de update SW en vez de `reload()` automático.~~ ✅
 - **INFRA-03 (parcial)** — Arreglar `app.spec.ts` (mock `matchMedia`), añadir tests a `calendar.utils` / `exercise.utils` / `progress.service`; luego activar `npm test` en `ci.yml`.
 - **FE-06** — `TimeService.now` compartido y actualizado por minuto.
 - ~~**FE-03** — `SettingsLinkRow` para filas con chevron en ajustes.~~ ✅
