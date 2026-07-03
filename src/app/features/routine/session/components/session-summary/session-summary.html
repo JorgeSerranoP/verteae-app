@@ -46,6 +46,6 @@
   </div>
 
   <!-- CTA -->
-  <app-button label="Ver mi progreso" (clicked)="viewProgress.emit()" />
-  <app-button-secondary label="Volver" (clicked)="goBack.emit()" />
+  <app-button class="block w-full" (click)="viewProgress.emit()">Ver mi progreso</app-button>
+  <app-button class="block w-full" variant="secondary" (click)="goBack.emit()">Volver</app-button>
 </div>

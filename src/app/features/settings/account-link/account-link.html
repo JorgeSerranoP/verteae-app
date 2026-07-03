@@ -27,7 +27,7 @@
           Tu progreso está protegido y sincronizado en la nube.
         </p>
       </div>
-      <app-button class="block w-full" label="Volver a ajustes" (clicked)="goToSettings()" />
+      <app-button class="block w-full" (click)="goToSettings()">Volver a ajustes</app-button>
     </div>
   }
 
@@ -61,7 +61,14 @@
           >. Al hacer clic, tu cuenta quedará vinculada automáticamente.
         </p>
       </div>
-      <app-button-secondary label="Reenviar enlace" [disabled]="isLoading()" (clicked)="resend()" />
+      <app-button
+        class="block w-full"
+        variant="secondary"
+        [disabled]="isLoading()"
+        (click)="resend()"
+      >
+        Reenviar enlace
+      </app-button>
     </div>
   }
 
@@ -126,12 +133,9 @@
         </div>
       </div>
 
-      <app-button
-        class="block w-full"
-        label="Enviar enlace mágico"
-        [disabled]="!canSendMagicLink()"
-        (clicked)="sendMagicLink()"
-      />
+      <app-button class="block w-full" [disabled]="!canSendMagicLink()" (click)="sendMagicLink()">
+        Enviar enlace mágico
+      </app-button>
 
       <p class="font-body text-body-sm text-muted-fg text-center">
         Sin contraseñas. Recibirás un enlace en tu email para confirmar.

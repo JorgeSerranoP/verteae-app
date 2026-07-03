@@ -26,7 +26,7 @@
           La hemos recibido correctamente. Tu opinión nos ayuda a seguir mejorando la app.
         </p>
       </div>
-      <app-button class="block w-full" label="Volver a ajustes" (clicked)="goToSettings()" />
+      <app-button class="block w-full" (click)="goToSettings()">Volver a ajustes</app-button>
     </div>
   } @else {
     <p class="font-body text-body-md text-muted-fg">
@@ -53,12 +53,9 @@
         </p>
       </div>
 
-      <app-button
-        class="block w-full"
-        label="Enviar sugerencia"
-        [disabled]="!canSubmit()"
-        (clicked)="submit()"
-      />
+      <app-button class="block w-full" [disabled]="!canSubmit()" (click)="submit()">
+        Enviar sugerencia
+      </app-button>
     </div>
   }
 </app-settings-subpage-shell>

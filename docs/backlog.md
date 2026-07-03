@@ -191,12 +191,14 @@
 - **Impacto.** Elimina la mayor concentración de duplicación visible en la UI.
 - **Esfuerzo.** Bajo · **Prioridad.** ~~P1~~ cerrado.
 
-### FE-02 — `AppButton` / `AppButtonSecondary` duplicados y sin proyección de contenido
+### FE-02 — `AppButton` / `AppButtonSecondary` duplicados y sin proyección de contenido ✅
 
+- **Estado.** Cerrado (2026-07-03).
 - **Descripción.** `button.ts` y `button-secondary.ts` exponen APIs casi idénticas (`label`, `disabled`, `clicked`). El consumidor no puede pasar contenido proyectado (icono + texto), `type="submit"`, atributos ARIA adicionales ni el `MouseEvent` real ⇒ hay puntos como `account-link.html` donde se pinta un `<button>` a mano para Google.
+- **Hecho.** Un único `<app-button variant="primary|secondary">` con proyección de contenido, `type` opcional y `(click)` nativo por burbujeo. Eliminado `app-button-secondary`; ~15 consumidores migrados. Botón Google en `account-link` queda manual (fuera de variantes `primary`/`secondary`).
 - **Evidencia.** Arch §4.3, Front §2.6.
 - **Impacto.** Composición duplicada vs. un único `<button appButton variant="primary|secondary">` con projection. Habilita reutilización real y simplifica el sistema de diseño.
-- **Esfuerzo.** Medio · **Prioridad.** P2.
+- **Esfuerzo.** Medio · **Prioridad.** ~~P2~~ cerrado.
 
 ### FE-03 — Patrón "fila de ajustes con chevron" duplicado en `help`, `legal`, `account-danger`
 
@@ -675,7 +677,7 @@ Inversiones grandes que cambian la trayectoria del proyecto:
 2. **ARCH-03 + ARCH-05 — Capa Repository + `persistentSignal`** con política _write-through_ / cola offline. Elimina la duplicación de los 3 servicios persistidos y abre la puerta a comportamiento offline real.
 3. **FE-09 — Adoptar Reactive Forms o Signal Forms (Angular 21)** en todos los inputs, con validadores reutilizables, ARIA y submit nativo. Hoy el patrón ad-hoc genera deuda en cada nueva pantalla.
 4. **FE-07 — Roadmap a Zoneless + OnPush universal** + uso de `resource()` / `linkedSignal` (STATE-04) para estado remoto. Mejora rendimiento y madurez técnica; orden seguro: timers → OnPush → zoneless.
-5. **Sistema de componentes presentacionales reutilizables**: `<app-calendar-day>` (FE-04), `<app-button>` con projection (FE-02), `[appDialog]` (FE-05), `<app-settings-link-row>` (FE-03). (`<app-nav-tab>` cerrado en FE-01.)
+5. **Sistema de componentes presentacionales reutilizables**: `<app-calendar-day>` (FE-04), ~~`<app-button>` con projection (FE-02)~~, `[appDialog]` (FE-05), `<app-settings-link-row>` (FE-03). (`<app-nav-tab>` cerrado en FE-01.)
 6. **TYPE-01 + TYPE-02 + BACK-01 — Tipado E2E**: tipos `Database` generados por CLI + validación runtime con Zod/Valibot (o equivalente) en payloads de Supabase y blobs de `localStorage`.
 7. **ARCH-09 + ARCH-10 — Capa de dominio explícita y reorganización de `shared/` por contexto**. Solo si el roadmap contempla multi-tenant / social / equipo.
 8. **SEO-01 — SSR / prerender de landing + `/onboarding`** con `@angular/ssr`. Solo si captar tráfico desde Google es prioridad de negocio.

@@ -1,10 +1,9 @@
 import { Component, input, output } from '@angular/core';
 import { AppButton } from '../../../../shared/components/button/button';
-import { AppButtonSecondary } from '../../../../shared/components/button-secondary/button-secondary';
 
 @Component({
   selector: 'app-onboarding-step-ready',
-  imports: [AppButton, AppButtonSecondary],
+  imports: [AppButton],
   templateUrl: './step-ready.html',
 })
 export class OnboardingStepReady {

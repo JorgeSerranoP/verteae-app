@@ -16,5 +16,5 @@
   </div>
 
   <!-- CTA -->
-  <app-button class="mt-8" [label]="ctaLabel()" (clicked)="ctaAction.emit()" />
+  <app-button class="mt-8 block w-full" (click)="ctaAction.emit()">{{ ctaLabel() }}</app-button>
 </div>

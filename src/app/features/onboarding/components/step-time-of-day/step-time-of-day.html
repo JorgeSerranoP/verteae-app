@@ -74,5 +74,7 @@
   </div>
 
   <!-- CTA -->
-  <app-button class="mt-8" label="Continuar" [disabled]="!canContinue()" (clicked)="confirm()" />
+  <app-button class="mt-8 block w-full" [disabled]="!canContinue()" (click)="confirm()">
+    Continuar
+  </app-button>
 </div>

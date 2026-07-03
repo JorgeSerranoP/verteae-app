@@ -14,7 +14,7 @@
     <div class="border-border flex flex-col gap-3 border-t py-4">
       <p class="font-body text-body-sm text-muted-fg">{{ confirmationText() }}</p>
       <div class="flex gap-2">
-        <app-button-secondary class="flex-1" label="Cancelar" (clicked)="cancel()" />
+        <app-button class="flex-1" variant="secondary" (click)="cancel()">Cancelar</app-button>
         <button
           type="button"
           (click)="confirm()"

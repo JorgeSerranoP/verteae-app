@@ -1,7 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { AppButton } from '../../../shared/components/button/button';
-import { AppButtonSecondary } from '../../../shared/components/button-secondary/button-secondary';
 import { NotificationService } from '../../../shared/services/notification.service';
 import { SupabaseService } from '../../../shared/services/supabase.service';
 import { SettingsSubpageShell } from '../components/subpage-shell/subpage-shell';
@@ -12,7 +11,7 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 @Component({
   selector: 'app-settings-account-link',
-  imports: [AppButton, AppButtonSecondary, SettingsSubpageShell],
+  imports: [AppButton, SettingsSubpageShell],
   templateUrl: './account-link.html',
 })
 export class SettingsAccountLink {

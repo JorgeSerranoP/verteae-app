@@ -28,19 +28,18 @@
   </div>
 
   <div class="mt-8 flex w-full flex-col gap-3">
-    <app-button
-      class="block w-full"
-      [label]="cloudSaveFailed() ? 'Reintentar sincronización' : 'Empezar mi rutina'"
-      [disabled]="isConfirming()"
-      (clicked)="confirm.emit()"
-    />
+    <app-button class="block w-full" [disabled]="isConfirming()" (click)="confirm.emit()">
+      {{ cloudSaveFailed() ? 'Reintentar sincronización' : 'Empezar mi rutina' }}
+    </app-button>
     @if (cloudSaveFailed()) {
-      <app-button-secondary
+      <app-button
         class="block w-full"
-        label="Continuar sin sincronizar"
+        variant="secondary"
         [disabled]="isConfirming()"
-        (clicked)="continueLocal.emit()"
-      />
+        (click)="continueLocal.emit()"
+      >
+        Continuar sin sincronizar
+      </app-button>
     }
   </div>
 </div>
