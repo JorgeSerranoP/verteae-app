@@ -4,9 +4,8 @@
       <p class="font-display text-title text-on-surface">Tu rutina de hoy</p>
       <p class="font-body text-body-sm text-muted-fg">{{ routine().name }}</p>
     </div>
-    <button
-      type="button"
-      (click)="changeRoutine()"
+    <a
+      routerLink="/routine"
       class="text-muted-fg font-body text-body-sm flex shrink-0 cursor-pointer items-center gap-1 rounded-md px-2 py-1 active:opacity-60"
     >
       Cambiar rutina
@@ -23,7 +22,7 @@
           clip-rule="evenodd"
         />
       </svg>
-    </button>
+    </a>
   </div>
 
   <!-- Progress bar -->
@@ -44,5 +43,11 @@
   </div>
 
   <!-- CTA -->
-  <app-button class="block w-full" (click)="navigate()">{{ ctaLabel() }}</app-button>
+  <app-button
+    class="block w-full"
+    routerLink="/routine/session"
+    (click)="selectRecommendedRoutine()"
+  >
+    {{ ctaLabel() }}
+  </app-button>
 </div>

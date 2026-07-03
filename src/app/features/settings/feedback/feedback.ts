@@ -1,5 +1,4 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
 import { AppButton } from '../../../shared/components/button/button';
 import { NotificationService } from '../../../shared/services/notification.service';
 import { SupabaseService } from '../../../shared/services/supabase.service';
@@ -13,7 +12,6 @@ type Step = 'form' | 'success';
   templateUrl: './feedback.html',
 })
 export class SettingsFeedback {
-  private readonly router = inject(Router);
   private readonly supabase = inject(SupabaseService);
   private readonly notifications = inject(NotificationService);
 
@@ -46,9 +44,5 @@ export class SettingsFeedback {
     }
 
     this.step.set('success');
-  }
-
-  protected goToSettings(): void {
-    this.router.navigate(['/settings']);
   }
 }

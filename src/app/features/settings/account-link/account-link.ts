@@ -1,5 +1,4 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
 import { AppButton } from '../../../shared/components/button/button';
 import { NotificationService } from '../../../shared/services/notification.service';
 import { SupabaseService } from '../../../shared/services/supabase.service';
@@ -15,7 +14,6 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   templateUrl: './account-link.html',
 })
 export class SettingsAccountLink {
-  private readonly router = inject(Router);
   private readonly supabase = inject(SupabaseService);
   private readonly notifications = inject(NotificationService);
 
@@ -59,9 +57,5 @@ export class SettingsAccountLink {
 
   protected async resend(): Promise<void> {
     await this.sendMagicLink();
-  }
-
-  protected goToSettings(): void {
-    this.router.navigate(['/settings']);
   }
 }

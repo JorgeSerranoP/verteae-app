@@ -1,5 +1,5 @@
-<button
-  type="button"
+<a
+  routerLink="/routine/session"
   (click)="selected.emit()"
   class="bg-card shadow-soft hover:bg-muted-hover flex w-full cursor-pointer items-center gap-4 rounded-xl border-2 p-5 text-left transition-all duration-150 active:opacity-60"
   [class.border-primary]="recommended()"
@@ -32,4 +32,4 @@
       clip-rule="evenodd"
     />
   </svg>
-</button>
+</a>

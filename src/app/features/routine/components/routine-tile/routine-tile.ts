@@ -1,10 +1,11 @@
 import { Component, computed, input, output } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Routine } from '../../../../shared/models/routine.model';
 import { getEstimatedMinutes } from '../../../../shared/utils/exercise.utils';
 
 @Component({
   selector: 'app-routine-tile',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './routine-tile.html',
   host: { class: 'block' },
 })

@@ -1,15 +1,18 @@
 import { Component, computed, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 export type ButtonVariant = 'primary' | 'secondary';
 
 @Component({
   selector: 'app-button',
+  imports: [RouterLink],
   templateUrl: './button.html',
 })
 export class AppButton {
   readonly variant = input<ButtonVariant>('primary');
   readonly disabled = input<boolean>(false);
   readonly type = input<'button' | 'submit'>('button');
+  readonly routerLink = input<string | readonly string[]>();
 
   protected readonly classes = computed(() => {
     if (this.variant() === 'secondary') {

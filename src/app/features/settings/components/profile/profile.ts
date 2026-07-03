@@ -1,5 +1,4 @@
 import { Component, computed, inject } from '@angular/core';
-import { Router } from '@angular/router';
 import { AppButton } from '../../../../shared/components/button/button';
 import { NotificationService } from '../../../../shared/services/notification.service';
 import { SupabaseService } from '../../../../shared/services/supabase.service';
@@ -11,7 +10,6 @@ import { UserService } from '../../../../shared/services/user.service';
   imports: [AppButton],
 })
 export class SettingsProfile {
-  private readonly router = inject(Router);
   private readonly supabase = inject(SupabaseService);
   private readonly notifications = inject(NotificationService);
   protected readonly user = inject(UserService);
@@ -41,9 +39,5 @@ export class SettingsProfile {
     }
 
     this.notifications.success('Nombre guardado.');
-  }
-
-  protected goToAccountLink(): void {
-    this.router.navigate(['/settings/account']);
   }
 }

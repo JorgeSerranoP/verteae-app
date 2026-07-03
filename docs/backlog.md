@@ -272,12 +272,14 @@
 - **Impacto.** Bundle JS más ligero en esas rutas y workflow editorial desacoplado del despliegue. Depende de la cadencia editorial.
 - **Esfuerzo.** Medio · **Prioridad.** P3.
 
-### FE-13 — Componentes que solo navegan deberían usar `routerLink`
+### FE-13 — Componentes que solo navegan deberían usar `routerLink` ✅
 
+- **Estado.** Cerrado (2026-07-03). Parcialmente avanzado con FE-03 (`SettingsHelp`, `SettingsLegal`).
 - **Descripción.** `SettingsHelp`, `SettingsLegal`, `SettingsTerms`, `SettingsProfile.goToAccountLink`, `HomeRoutineCard.changeRoutine`, etc. inyectan `Router` solo para emitir `router.navigate(['/x'])`. Pierden middle-click, scroll preservado, `routerLinkActive` gratuito.
+- **Hecho.** Migrados a `routerLink` declarativo: `SettingsTerms`, `SettingsProfile`, `SettingsFeedback`, `SettingsAccountLink`, `HomeRoutineCard` (`changeRoutine` + CTA con `selectRoutine` en `(click)`), `Routine`/`RoutineTile`. `AppButton` admite `routerLink` opcional (renderiza `<a>`). Navegación programática tras async (onboarding, delete cuenta, fin de sesión) se mantiene con `Router`.
 - **Evidencia.** Front §2.7.
 - **Impacto.** Menos código TS, menos imports, menos superficie a testear.
-- **Esfuerzo.** Bajo · **Prioridad.** P3.
+- **Esfuerzo.** Bajo · **Prioridad.** ~~P3~~ cerrado.
 
 ### FE-14 — `Onboarding.confirm()` hace 5 escrituras consecutivas a `SettingsService`
 
