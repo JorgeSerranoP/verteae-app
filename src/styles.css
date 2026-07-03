@@ -166,3 +166,9 @@
 main :focus-visible {
   scroll-margin-bottom: 5rem;
 }
+
+/* ── Accessibility: reduced motion ───────────────────────────
+ * Global @media (prefers-reduced-motion) + .reduce-animations rules live in
+ * animations.css. SettingsService seeds reduceAnimations from the OS preference
+ * (overridable in Ajustes); the media query still applies when the toggle is off.
+ */

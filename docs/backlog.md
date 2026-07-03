@@ -552,12 +552,14 @@
 - **Impacto.** Pequeño pero consistente. Idealmente parte de un componente Icon con `aria-hidden` por defecto.
 - **Esfuerzo.** Bajo · **Prioridad.** ~~P1~~ cerrado.
 
-### A11Y-04 — Inicializar `reduceAnimations` con `prefers-reduced-motion` + media query CSS global
+### A11Y-04 — Inicializar `reduceAnimations` con `prefers-reduced-motion` + media query CSS global ✅
 
+- **Estado.** Cerrado (2026-07-03).
 - **Descripción.** (a) `styles.css:142-149` solo gestiona `:focus-visible`. No respeta `prefers-reduced-motion: reduce` a nivel CSS global (solo el flag interno `reduce-animations`). (b) `SettingsService.reduceAnimations` no se inicializa con la preferencia del SO (a diferencia de `darkMode`). Si el SO marca reduce-motion pero el usuario no marcó el toggle, la app sigue mostrándolo en "off", lo que confunde.
+- **Hecho.** `SettingsService` inicializa `reduceAnimations` con `prefersReducedMotion()` (misma semántica que `darkMode` + localStorage). Util compartido `media-preference.utils.ts` (`prefersDarkMode`, `prefersReducedMotion`, `shouldReduceMotion`). `@media (prefers-reduced-motion: reduce)` reforzado en `animations.css` (`animation-iteration-count`, `scroll-behavior: auto`). View transitions y dark-mode sweep consultan OS + toggle vía `shouldReduceMotion()` / `prefersReducedMotion()`. Comentario de referencia en `styles.css`.
 - **Evidencia.** Arch §10.2, Front §6.4.
 - **Impacto.** Coherencia con SO + WCAG 2.3.3 (Animation from Interactions).
-- **Esfuerzo.** Bajo · **Prioridad.** P2.
+- **Esfuerzo.** Bajo · **Prioridad.** ~~P2~~ cerrado.
 
 ### A11Y-05 — `role="grid"` en calendar sin patrón APG completo
 
@@ -665,7 +667,7 @@ Ejecutar antes de cualquier refactor estructural:
 
 - **A11Y-01** — Skip link + focus management.
 - ~~**A11Y-03** — `aria-hidden="true"` uniforme en SVGs decorativos.~~ ✅
-- **A11Y-04** — Inicializar `reduceAnimations` con `prefers-reduced-motion`.
+- ~~**A11Y-04** — Inicializar `reduceAnimations` con `prefers-reduced-motion`.~~ ✅
 - **ARCH-04** — Banner de update SW en vez de `reload()` automático.
 - **INFRA-03 (parcial)** — Arreglar `app.spec.ts` (mock `matchMedia`), añadir tests a `calendar.utils` / `exercise.utils` / `progress.service`; luego activar `npm test` en `ci.yml`.
 - **FE-06** — `TimeService.now` compartido y actualizado por minuto.

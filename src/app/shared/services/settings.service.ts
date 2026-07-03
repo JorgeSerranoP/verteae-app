@@ -1,5 +1,6 @@
-import { effect, Injectable, signal } from '@angular/core';
+import { computed, effect, Injectable, signal } from '@angular/core';
 import { DIFFICULTY_VALUES, type Difficulty } from '../models/settings.model';
+import { prefersDarkMode, prefersReducedMotion } from '../utils/media-preference.utils';
 import { parseStoredJson } from '../utils/storage.utils';
 
 const VALID_DIFFICULTIES: readonly Difficulty[] = DIFFICULTY_VALUES;
@@ -29,10 +30,8 @@ export class SettingsService {
   private readonly _reminderTime = signal<string>('08:00');
 
   // Apariencia
-  private readonly _darkMode = signal<boolean>(
-    window.matchMedia('(prefers-color-scheme: dark)').matches,
-  );
-  private readonly _reduceAnimations = signal<boolean>(false);
+  private readonly _darkMode = signal<boolean>(prefersDarkMode());
+  private readonly _reduceAnimations = signal<boolean>(prefersReducedMotion());
 
   readonly activeDays = this._activeDays.asReadonly();
   readonly duration = this._duration.asReadonly();
@@ -41,6 +40,10 @@ export class SettingsService {
   readonly reminderTime = this._reminderTime.asReadonly();
   readonly darkMode = this._darkMode.asReadonly();
   readonly reduceAnimations = this._reduceAnimations.asReadonly();
+  /** Effective motion reduction (user preference or OS). Drives the settings toggle display. */
+  readonly animationsReduced = computed(() => this._reduceAnimations() || prefersReducedMotion());
+  /** When true, the toggle is on + disabled — reduction comes from the OS (not overridable). */
+  readonly motionControlledBySystem = computed(() => prefersReducedMotion());
 
   constructor() {
     const data = parseStoredJson<SettingsStorage>(localStorage.getItem(STORAGE_KEY));

@@ -185,22 +185,27 @@
   }
 }
 
-/* ── Reduce animations ───────────────────────────────────── */
+/* ── Reduce animations (in-app toggle via .reduce-animations on <html>) ─ */
 .reduce-animations *,
 .reduce-animations *::before,
 .reduce-animations *::after {
-  transition-duration: 1ms !important;
-  animation-duration: 1ms !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
   transition-delay: 0ms !important;
+  scroll-behavior: auto !important;
 }
 
+/* OS preference — always honored even when the in-app toggle is off (WCAG 2.3.3) */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    transition-duration: 1ms !important;
-    animation-duration: 1ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

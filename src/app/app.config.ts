@@ -25,6 +25,7 @@ import { ProgressService } from './shared/services/progress.service';
 import { SupabaseService } from './shared/services/supabase.service';
 import { UserService } from './shared/services/user.service';
 import { toUserFacingSupabaseError } from './shared/utils/supabase-error.utils';
+import { shouldReduceMotion } from './shared/utils/media-preference.utils';
 
 const TAB_ORDER: Record<string, number> = Object.fromEntries(TAB_PATHS.map((p, i) => [p, i]));
 
@@ -86,7 +87,7 @@ export const appConfig: ApplicationConfig = {
       routes,
       withViewTransitions({
         onViewTransitionCreated: ({ transition, from, to }) => {
-          if (document.documentElement.classList.contains('reduce-animations')) {
+          if (shouldReduceMotion()) {
             transition.skipTransition();
             return;
           }

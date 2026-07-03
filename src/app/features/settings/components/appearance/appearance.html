@@ -16,15 +16,21 @@
     </div>
 
     <!-- Reducir animaciones -->
-    <div class="border-border flex items-center justify-between border-t py-4">
-      <span id="settings-reduce-animations-label" class="font-body text-body-md text-on-surface"
-        >Reducir animaciones</span
-      >
-      <app-toggle
-        labelledBy="settings-reduce-animations-label"
-        [checked]="settings.reduceAnimations()"
-        (toggled)="settings.setReduceAnimations($event)"
-      />
+    <div class="border-border flex flex-col gap-1 border-t py-4">
+      <div class="flex items-center justify-between">
+        <span id="settings-reduce-animations-label" class="font-body text-body-md text-on-surface"
+          >Reducir animaciones</span
+        >
+        <app-toggle
+          labelledBy="settings-reduce-animations-label"
+          [checked]="settings.animationsReduced()"
+          [disabled]="settings.motionControlledBySystem()"
+          (toggled)="settings.setReduceAnimations($event)"
+        />
+      </div>
+      @if (settings.motionControlledBySystem()) {
+        <p class="font-body text-body-sm text-muted-fg">Activado en los ajustes del sistema</p>
+      }
     </div>
   </div>
 </section>

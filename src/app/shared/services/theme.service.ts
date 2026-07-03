@@ -1,4 +1,5 @@
 import { effect, Injectable, inject } from '@angular/core';
+import { prefersReducedMotion } from '../utils/media-preference.utils';
 import { SettingsService } from './settings.service';
 
 @Injectable({ providedIn: 'root' })
@@ -26,7 +27,11 @@ export class ThemeService {
       root.classList.toggle('dark', enabled);
     };
 
-    if (!document.startViewTransition || this.settings.reduceAnimations()) {
+    if (
+      !document.startViewTransition ||
+      this.settings.reduceAnimations() ||
+      prefersReducedMotion()
+    ) {
       doChange();
       return;
     }
