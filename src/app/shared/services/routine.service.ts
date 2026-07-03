@@ -48,7 +48,14 @@ export class RoutineService {
   }
 
   private getInitialRoutine(routines: Routine[]): Routine {
-    return this.findRoutine('activacion-manana', routines) ?? routines[0];
+    const preferred = this.findRoutine('activacion-manana', routines);
+    if (preferred) return preferred;
+
+    const fallback = routines[0];
+    if (!fallback) {
+      throw new Error('RoutineService: no routines available');
+    }
+    return fallback;
   }
 
   private getPreferredTimeOfDay(): RoutineTimeOfDay {

@@ -33,6 +33,7 @@ module.exports = defineConfig([
         },
       ],
       '@angular-eslint/sort-lifecycle-methods': 'error',
+      '@typescript-eslint/no-unused-private-class-members': 'error',
     },
   },
   {

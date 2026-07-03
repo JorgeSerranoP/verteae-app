@@ -26,8 +26,8 @@ export class TimePicker {
   private savedFocus: HTMLElement | null = null;
   private readonly onDocumentKeydown = (event: KeyboardEvent) => this.handleKeydown(event);
 
-  protected readonly hours = computed(() => parseInt(this.time().split(':')[0], 10));
-  protected readonly minutes = computed(() => parseInt(this.time().split(':')[1], 10));
+  protected readonly hours = computed(() => parseInt(this.time().split(':')[0] ?? '0', 10));
+  protected readonly minutes = computed(() => parseInt(this.time().split(':')[1] ?? '0', 10));
   protected readonly triggerLabel = computed(
     () => `Hora del recordatorio, ${this.pad(this.hours())}:${this.pad(this.minutes())}`,
   );

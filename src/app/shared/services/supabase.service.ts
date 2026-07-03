@@ -323,7 +323,10 @@ function noSessionFailure(): SupabaseFailure {
 
 function mapAuthError(error: AuthError | null): SupabaseFailure | null {
   if (!error) return null;
-  return { message: error.message, code: error.code ?? undefined };
+  if (error.code) {
+    return { message: error.message, code: error.code };
+  }
+  return { message: error.message };
 }
 
 function mapPostgrestError(error: PostgrestError | null): SupabaseFailure | null {

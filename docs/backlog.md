@@ -56,9 +56,11 @@
 - **Impacto.** Cero red de seguridad para refactors. Las utilidades puras (`calendar.utils`, `exercise.utils`) y los servicios signal-first (`progress`, `routine`, `settings`) son trivialmente testeables ⇒ 30 tests bien elegidos cambian la confianza del proyecto.
 - **Esfuerzo.** Medio · **Prioridad.** P0.
 
-### INFRA-04 — Endurecer `tsconfig` (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`)
+### INFRA-04 — Endurecer `tsconfig` (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`) ✅
 
+- **Estado.** Cerrado (2026-07-03).
 - **Descripción.** El proyecto activa `strict` y `noPropertyAccessFromIndexSignature`, pero no `noUncheckedIndexedAccess`, que detectaría accesos tipo `routines[0]` como posibles `undefined` (`routine.service.ts:51,72`).
+- **Hecho.** Activados `noUncheckedIndexedAccess` y `exactOptionalPropertyTypes` en `tsconfig.json`; corregidos 10 sitios (routine/quote/time-picker/seo/supabase/dialog utils).
 - **Evidencia.** Arch §6.6.
 - **Impacto.** Captura una clase completa de bugs de "índice asumido existente" muy aplicables a esta base (calendarios, semanas, ejercicios).
 - **Esfuerzo.** Medio (marca decenas de sitios; aplicar gradual) · **Prioridad.** P2.
@@ -694,7 +696,6 @@ Inversiones grandes que cambian la trayectoria del proyecto:
 7. **ARCH-09 + ARCH-10 — Capa de dominio explícita y reorganización de `shared/` por contexto**. Solo si el roadmap contempla multi-tenant / social / equipo.
 8. **SEO-01 — SSR / prerender de landing + `/onboarding`** con `@angular/ssr`. Solo si captar tráfico desde Google es prioridad de negocio.
 9. **I18N — `@angular/localize` desde ahora** aunque solo se compile `es-ES`, junto con la extracción de contenido (FAQ, citas, descripciones) a archivos de datos (TYPE-04). Evita refactor masivo cuando llegue EN/PT-BR.
-10. **INFRA-04 — Endurecer `tsconfig` con `noUncheckedIndexedAccess`**. Gradual, pero captura una clase entera de bugs aplicables a calendarios, semanas y ejercicios.
 
 > **Conflictos a tener en cuenta**
 >

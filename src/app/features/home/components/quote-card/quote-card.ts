@@ -47,6 +47,6 @@ export class HomeQuoteCard {
     const d = this.now();
     const start = new Date(d.getFullYear(), 0, 0);
     const dayOfYear = Math.floor((d.getTime() - start.getTime()) / 86_400_000);
-    return QUOTES[dayOfYear % QUOTES.length];
+    return QUOTES[dayOfYear % QUOTES.length]!;
   });
 }

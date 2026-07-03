@@ -65,12 +65,14 @@ export function toUserFacingSupabaseError(error: SupabaseErrorPayload): string |
     return SUPABASE_ERROR_NO_SESSION;
   }
 
-  if (failure.code && AUTH_ERROR_MESSAGES[failure.code]) {
-    return AUTH_ERROR_MESSAGES[failure.code];
+  if (failure.code) {
+    const authMessage = AUTH_ERROR_MESSAGES[failure.code];
+    if (authMessage) return authMessage;
   }
 
-  if (failure.code && POSTGREST_ERROR_MESSAGES[failure.code]) {
-    return POSTGREST_ERROR_MESSAGES[failure.code];
+  if (failure.code) {
+    const postgrestMessage = POSTGREST_ERROR_MESSAGES[failure.code];
+    if (postgrestMessage) return postgrestMessage;
   }
 
   if (INTERNAL_MESSAGES.has(failure.message)) {

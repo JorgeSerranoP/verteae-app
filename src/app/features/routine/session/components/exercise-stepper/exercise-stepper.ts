@@ -24,6 +24,7 @@ export class RoutineSessionExerciseStepper {
 
   protected getState(index: number): TileState {
     const exercise = this.exercises()[index];
+    if (!exercise) return 'pending';
     if (this.completedIds().has(exercise.id)) return 'completed';
     if (index === this.activeIndex()) return 'active';
     return 'pending';
@@ -62,7 +63,8 @@ export class RoutineSessionExerciseStepper {
   }
 
   protected jumpTo(index: number): void {
-    if (this.completedIds().has(this.exercises()[index].id)) return;
+    const exercise = this.exercises()[index];
+    if (!exercise || this.completedIds().has(exercise.id)) return;
     this.activeIndex.set(index);
   }
 

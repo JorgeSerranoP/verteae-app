@@ -47,7 +47,8 @@ export class SeoService {
 
   private apply(config: RouteSeoConfig): void {
     const siteUrl = this.getSiteUrl();
-    const path = this.router.url.split('?')[0].split('#')[0];
+    const path =
+      (this.router.url.split('?')[0] ?? this.router.url).split('#')[0] ?? this.router.url;
     const canonicalUrl = `${siteUrl}${path === '/' ? '' : path}`;
     const ogImage = `${siteUrl}${SEO_OG_IMAGE_PATH}`;
 

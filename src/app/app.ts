@@ -6,7 +6,6 @@ import { NavBar } from './shared/components/nav-bar/nav-bar';
 import { ToastHost } from './shared/components/toast-host/toast-host';
 import { UpdateSheet } from './shared/components/update-sheet/update-sheet';
 import { SeoService } from './shared/services/seo.service';
-import { SettingsService } from './shared/services/settings.service';
 import { ThemeService } from './shared/services/theme.service';
 import { UpdateService } from './shared/services/update.service';
 
@@ -17,7 +16,6 @@ import { UpdateService } from './shared/services/update.service';
 })
 export class App {
   private readonly router = inject(Router);
-  private readonly settings = inject(SettingsService);
 
   private readonly currentUrl = toSignal(
     this.router.events.pipe(
