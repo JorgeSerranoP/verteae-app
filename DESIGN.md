@@ -314,6 +314,11 @@ Always paste SVG markup into templates so Tailwind color utilities work via `cur
   (e.g., inline badges, chips).
 - **Color:** always `currentColor` — set color via Tailwind `text-*` on the
   parent or the `<svg>` itself. Never hardcode fill/stroke colors in the SVG.
+- **Accessibility:** decorative SVGs must include `aria-hidden="true"` on the
+  `<svg>` element (WCAG 1.1.1). Apply when the icon accompanies visible text,
+  illustrates a nearby heading, or sits inside a control that already has an
+  accessible name (`aria-label`, link text, button label). Icon-only controls
+  get the name on the `<button>` / `<a>`, not on the SVG.
 - **Size:** render at exactly 24×24 (or 20×20 mini). Do not scale up — the
   stroke weight is tuned for those sizes.
 - Source variants: Outline (24px), Solid (24px), Mini Solid (20px) — copy from the site; do not add the npm package.

@@ -543,12 +543,14 @@
 - **Impacto.** Añadir etiqueta ("Recomendada") o icono check da dual coding visual/textual.
 - **Esfuerzo.** Bajo · **Prioridad.** P1.
 
-### A11Y-03 — Política uniforme `aria-hidden="true"` en SVGs decorativos
+### A11Y-03 — Política uniforme `aria-hidden="true"` en SVGs decorativos ✅
 
+- **Estado.** Cerrado (2026-07-03).
 - **Descripción.** El SVG del logo de Google en `account-link.html` no lleva `aria-hidden`. El SVG decorativo de `routine-tile.html` tampoco. `session.html:30` tampoco. Algunos sí. Lectores de pantalla los anuncian como "gráfico" (WCAG 1.1.1).
+- **Hecho.** `aria-hidden="true"` en todos los SVG inline decorativos de `src/**/*.html` (16 plantillas tocadas; 0 SVG sin el atributo). Política: icono junto a texto visible → `aria-hidden` en el SVG; botón/enlace solo icono → `aria-label` en el control + `aria-hidden` en el SVG. Sin componente `<app-icon>` (convención AGENTS.md).
 - **Evidencia.** Arch §10.1, Front §9.5.
 - **Impacto.** Pequeño pero consistente. Idealmente parte de un componente Icon con `aria-hidden` por defecto.
-- **Esfuerzo.** Bajo · **Prioridad.** P1.
+- **Esfuerzo.** Bajo · **Prioridad.** ~~P1~~ cerrado.
 
 ### A11Y-04 — Inicializar `reduceAnimations` con `prefers-reduced-motion` + media query CSS global
 
@@ -656,14 +658,13 @@ Ordenados combinando **impacto en el usuario** + **riesgo técnico** + **quick w
 | 7   | **FE-09** — Reactive Forms o Signal Forms en inputs                                      | Frontend        | Medio      | P1        | Validación, ARIA y submit nativo en formularios.              |
 | 8   | **FE-07** — `OnPush` por defecto y planificar Zoneless                                   | Frontend        | Medio      | P1        | Rendimiento; prerequisito tras FE-08 (timers).                |
 | 9   | **A11Y-02** — Estados que solo se distinguen por color                                   | Accesibilidad   | Bajo       | P1        | WCAG 1.4.1; calendarios y rutina recomendada.                 |
-| 10  | **A11Y-03** — `aria-hidden="true"` uniforme en SVGs decorativos                          | Accesibilidad   | Bajo       | P1        | Consistencia a11y en toda la app.                             |
 
 ### 10.2 Quick wins (alto impacto, bajo esfuerzo)
 
 Ejecutar antes de cualquier refactor estructural:
 
 - **A11Y-01** — Skip link + focus management.
-- **A11Y-03** — `aria-hidden="true"` uniforme en SVGs decorativos.
+- ~~**A11Y-03** — `aria-hidden="true"` uniforme en SVGs decorativos.~~ ✅
 - **A11Y-04** — Inicializar `reduceAnimations` con `prefers-reduced-motion`.
 - **ARCH-04** — Banner de update SW en vez de `reload()` automático.
 - **INFRA-03 (parcial)** — Arreglar `app.spec.ts` (mock `matchMedia`), añadir tests a `calendar.utils` / `exercise.utils` / `progress.service`; luego activar `npm test` en `ci.yml`.
