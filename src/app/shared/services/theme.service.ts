@@ -1,4 +1,5 @@
 import { effect, Injectable, inject } from '@angular/core';
+import { THEME_COLOR_DARK, THEME_COLOR_LIGHT } from '../constants/theme-colors.constants';
 import { prefersReducedMotion } from '../utils/media-preference.utils';
 import { SettingsService } from './settings.service';
 
@@ -16,6 +17,13 @@ export class ThemeService {
         'reduce-animations',
         this.settings.reduceAnimations(),
       );
+    });
+
+    effect(() => {
+      const color = this.settings.darkMode() ? THEME_COLOR_DARK : THEME_COLOR_LIGHT;
+      document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => {
+        meta.content = color;
+      });
     });
   }
 

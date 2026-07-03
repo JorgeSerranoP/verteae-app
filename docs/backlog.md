@@ -616,12 +616,14 @@
 - **Impacto.** Limpieza SEO técnico.
 - **Esfuerzo.** Bajo · **Prioridad.** P3.
 
-### SEO-05 — `theme-color` con `media="(prefers-color-scheme: dark)"`
+### SEO-05 — `theme-color` con `media="(prefers-color-scheme: dark)"` ✅
 
+- **Estado.** Cerrado (2026-07-03).
 - **Descripción.** Falta `<meta name="theme-color">` por esquema de color (claro/oscuro) para que la barra de estado sea coherente con dark mode.
+- **Hecho.** Dos `<meta name="theme-color">` en `index.html` con `media` claro/oscuro (`#f8f5ee` / `#1a1f1a`, `--color-neutral`). `ThemeService` sincroniza todos los `theme-color` al togglear modo oscuro in-app. Constantes en `theme-colors.constants.ts`.
 - **Evidencia.** Front §10.4.
 - **Impacto.** Acabado PWA.
-- **Esfuerzo.** Bajo · **Prioridad.** P3.
+- **Esfuerzo.** Bajo · **Prioridad.** ~~P3~~ cerrado.
 
 ---
 
