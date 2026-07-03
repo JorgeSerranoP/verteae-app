@@ -1,18 +1,9 @@
-import { Component, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component } from '@angular/core';
+import { SettingsLinkRow } from '../link-row/link-row';
 
 @Component({
   selector: 'app-settings-legal',
+  imports: [SettingsLinkRow],
   templateUrl: './legal.html',
 })
-export class SettingsLegal {
-  private readonly router = inject(Router);
-
-  protected goToPrivacy(): void {
-    this.router.navigate(['/settings/privacy']);
-  }
-
-  protected goToTerms(): void {
-    this.router.navigate(['/settings/terms']);
-  }
-}
+export class SettingsLegal {}

@@ -84,12 +84,13 @@ settings/
     help/                         ← hub: links to faq, contact, feedback
     legal/                        ← hub: links to privacy, terms
     account-danger/                 ← SettingsAccountDanger (sign out + delete; local-only delete when anonymous)
+    link-row/                       ← SettingsLinkRow (chevron navigation row for help/legal hubs)
     subpage-shell/                ← SettingsSubpageShell (back + title for deep pages)
   account-link/                   ← SettingsAccountLink (/settings/account)
   faq/, contact/, feedback/, privacy/, terms/
 ```
 
-Use `app-settings-subpage-shell` (`title`, optional `subtitle`) to wrap deep-page content — it provides the back link to `/settings` and the shared layout. Hub sections (`help`, `legal`) stay in `components/`; leaf content lives in sibling deep-route folders.
+Use `app-settings-subpage-shell` (`title`, optional `subtitle`) to wrap deep-page content — it provides the back link to `/settings` and the shared layout. Hub sections (`help`, `legal`) use `app-settings-link-row` (`label`, `routerLink`, optional `borderTop`) inside a `bg-card` container; leaf content lives in sibling deep-route folders.
 
 ### Shared components available
 

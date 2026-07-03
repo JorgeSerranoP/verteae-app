@@ -200,12 +200,14 @@
 - **Impacto.** Composición duplicada vs. un único `<button appButton variant="primary|secondary">` con projection. Habilita reutilización real y simplifica el sistema de diseño.
 - **Esfuerzo.** Medio · **Prioridad.** ~~P2~~ cerrado.
 
-### FE-03 — Patrón "fila de ajustes con chevron" duplicado en `help`, `legal`, `account-danger`
+### FE-03 — Patrón "fila de ajustes con chevron" duplicado en `help`, `legal`, `account-danger` ✅
 
+- **Estado.** Cerrado (2026-07-03).
 - **Descripción.** El mismo SVG chevron y el mismo `button flex w-full py-4` se copian en `help.html`, `legal.html` y partes de `account-link.html`. `SettingsDangerRow` existe pero solo en `account-danger`. Un `SettingsLinkRow [label] [routerLink]` consolidaría todo.
+- **Hecho.** Componente `<app-settings-link-row>` con `label`, `routerLink`, `borderTop` opcional y chevron unificado. `help` y `legal` migrados a `routerLink` declarativo (eliminado `Router` + métodos `goTo*`). `SettingsDangerRow` se mantiene aparte (patrón destructivo con confirmación, no navegación).
 - **Evidencia.** Arch §4.2.
 - **Impacto.** Consistencia visual, posibilidad de añadir flecha animada / estado disabled en un único punto.
-- **Esfuerzo.** Bajo · **Prioridad.** P2.
+- **Esfuerzo.** Bajo · **Prioridad.** ~~P2~~ cerrado.
 
 ### FE-04 — Calendarios mensual y semanal: 5 ramas `@if/@else if` por estado
 
@@ -664,7 +666,7 @@ Ejecutar antes de cualquier refactor estructural:
 - **ARCH-04** — Banner de update SW en vez de `reload()` automático.
 - **INFRA-03 (parcial)** — Arreglar `app.spec.ts` (mock `matchMedia`), añadir tests a `calendar.utils` / `exercise.utils` / `progress.service`; luego activar `npm test` en `ci.yml`.
 - **FE-06** — `TimeService.now` compartido y actualizado por minuto.
-- **FE-03** — `SettingsLinkRow` para filas con chevron en ajustes.
+- ~~**FE-03** — `SettingsLinkRow` para filas con chevron en ajustes.~~ ✅
 - **FE-09 (parcial)** — Envolver `feedback` y `account-link` en `<form>` con `type="submit"`.
 - **SEO-02** — Página 404 dedicada en vez de redirect.
 - **TYPE-03** — Centralizar storage keys, rutas, regex de email y day labels.
@@ -677,7 +679,7 @@ Inversiones grandes que cambian la trayectoria del proyecto:
 2. **ARCH-03 + ARCH-05 — Capa Repository + `persistentSignal`** con política _write-through_ / cola offline. Elimina la duplicación de los 3 servicios persistidos y abre la puerta a comportamiento offline real.
 3. **FE-09 — Adoptar Reactive Forms o Signal Forms (Angular 21)** en todos los inputs, con validadores reutilizables, ARIA y submit nativo. Hoy el patrón ad-hoc genera deuda en cada nueva pantalla.
 4. **FE-07 — Roadmap a Zoneless + OnPush universal** + uso de `resource()` / `linkedSignal` (STATE-04) para estado remoto. Mejora rendimiento y madurez técnica; orden seguro: timers → OnPush → zoneless.
-5. **Sistema de componentes presentacionales reutilizables**: `<app-calendar-day>` (FE-04), ~~`<app-button>` con projection (FE-02)~~, `[appDialog]` (FE-05), `<app-settings-link-row>` (FE-03). (`<app-nav-tab>` cerrado en FE-01.)
+5. **Sistema de componentes presentacionales reutilizables**: `<app-calendar-day>` (FE-04), ~~`<app-button>` con projection (FE-02)~~, `[appDialog]` (FE-05), ~~`<app-settings-link-row>` (FE-03)~~. (`<app-nav-tab>` cerrado en FE-01.)
 6. **TYPE-01 + TYPE-02 + BACK-01 — Tipado E2E**: tipos `Database` generados por CLI + validación runtime con Zod/Valibot (o equivalente) en payloads de Supabase y blobs de `localStorage`.
 7. **ARCH-09 + ARCH-10 — Capa de dominio explícita y reorganización de `shared/` por contexto**. Solo si el roadmap contempla multi-tenant / social / equipo.
 8. **SEO-01 — SSR / prerender de landing + `/onboarding`** con `@angular/ssr`. Solo si captar tráfico desde Google es prioridad de negocio.
