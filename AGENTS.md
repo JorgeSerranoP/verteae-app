@@ -263,7 +263,12 @@ Browser talks **directly** to Supabase via `@supabase/auth-js` + `@supabase/post
 
 ### CI (GitHub Actions)
 
-[`.github/workflows/ci.yml`](./.github/workflows/ci.yml) runs on push/PR to `main`: `npm ci` → `format:check` → `lint`. **Production build runs only on Vercel** (env vars there). Local gates: `.githooks/pre-commit` (Prettier on staged files), `.githooks/pre-push` to `main` (`format:check` + `lint`).
+[`.github/workflows/ci.yml`](./.github/workflows/ci.yml) on push/PR to `main`:
+
+1. **`verify`** — `npm ci` → `format:check` → `lint`
+2. **`bump`** (push to `main` only, after `verify` succeeds) — skips commits whose message starts with `chore(release):`; runs `npm version patch`, [`scripts/generate-version.mjs`](./scripts/generate-version.mjs), Prettier on version files, amends if needed, pushes. Pull `main` locally before the next push to sync the bot commit.
+
+**Production build runs only on Vercel** (env vars there). Local gates: `.githooks/pre-commit` (Prettier on staged files), `.githooks/pre-push` to `main` (`format:check` + `lint`).
 
 ### Vercel project settings
 
@@ -313,7 +318,7 @@ Settings → Acerca de shows `APP_VERSION` from the generated file (not hardcode
 
 **Source of truth:** `version` in [`package.json`](./package.json).
 
-**Production patch bump (automatic):** [`.github/workflows/version-bump.yml`](./.github/workflows/version-bump.yml) runs on every push to `main` whose commit message does **not** start with `chore(release):`. It runs `npm version patch`, commits `chore(release): bump version to X.Y.Z`, and pushes. Vercel then builds with the updated version. Commits whose message starts with `chore(release):` are skipped (including the bot’s own bump commits and manual minor/major bumps).
+**Production patch bump (automatic):** the `bump` job in [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) runs only after `verify` passes on a push to `main` (not on PRs). It bumps PATCH in `package.json`, regenerates `version.ts`, formats, and pushes `chore(release): bump version to X.Y.Z`. Vercel then builds again with the new version. Skipped for `chore(release):` commits (bot bump and manual minor/major bumps).
 
 **Manual minor or major bump** (user-facing feature sets, breaking changes):
 
