@@ -45,14 +45,15 @@ export function createSupabaseLiteClient(
   const fetchWithAuth: typeof fetch = async (input, init) => {
     const accessToken = await getAccessToken();
     const requestHeaders = new Headers(init?.headers);
-    if (!requestHeaders.has('apikey')) requestHeaders.set('apikey', supabaseKey);
-    if (!requestHeaders.has('Authorization')) {
-      requestHeaders.set('Authorization', `Bearer ${accessToken}`);
-    }
+    requestHeaders.set('apikey', supabaseKey);
+    requestHeaders.set('Authorization', `Bearer ${accessToken}`);
     return fetch(input, { ...init, headers: requestHeaders });
   };
 
-  const rest = new PostgrestClient(restUrl, { headers, fetch: fetchWithAuth });
+  const rest = new PostgrestClient(restUrl, {
+    headers: { apikey: supabaseKey },
+    fetch: fetchWithAuth,
+  });
 
   return {
     auth,
