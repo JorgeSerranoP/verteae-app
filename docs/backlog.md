@@ -516,12 +516,13 @@
 - **Evidencia.** Front §17.2.
 - **Esfuerzo.** Bajo · **Prioridad.** ~~P3~~ cerrado.
 
-### UX-05 — Toggle "Cambiar rutina" no se ve como link interactivo
+### UX-05 — Toggle "Cambiar rutina" no se ve como link interactivo ✅
 
-- **Descripción.** `routine-card.html` usa `<button>` con texto + chevron, sin estilo de link ni focus ring fuerte. Contraste excesivo con la CTA principal "Comenzar rutina".
+- **Estado.** Cerrado (2026-07-04).
+- **Descripción.** `routine-card.html` usaba un enlace secundario con texto + chevron en `text-muted-fg`, sin subrayado ni señal clara de interactividad frente a la CTA "Comenzar rutina".
+- **Hecho.** Enlace con `text-primary`, `hover:underline` y `focus-visible:underline` (más el focus ring global); padding vertical ampliado para mejor área táctil.
 - **Evidencia.** Front §13.5.
-- **Impacto.** Asegurar foco visible (`focus-visible:underline` / focus ring) en estos secundarios.
-- **Esfuerzo.** Bajo · **Prioridad.** P3.
+- **Esfuerzo.** Bajo · **Prioridad.** ~~P3~~ cerrado.
 
 ### UX-06 — Vista previa de rutina antes de iniciarla (decisión de producto)
 
