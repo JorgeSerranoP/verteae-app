@@ -4,13 +4,14 @@ Posture & mobility wellness app built with Angular 21 (standalone, signals-first
 
 ## Commands
 
-| Task         | Command                                                                                       |
-| ------------ | --------------------------------------------------------------------------------------------- |
-| Dev server   | `npm start` (http://localhost:4200)                                                           |
-| Build        | `npm run build` (requires `SUPABASE_URL`, `SUPABASE_ANON_KEY`; see [Deployment](#deployment)) |
-| Test         | `npm test` (Vitest via `ng test`)                                                             |
-| Format       | `npm run format` (Prettier)                                                                   |
-| Format check | `npm run format:check`                                                                        |
+| Task                | Command                                                                                       |
+| ------------------- | --------------------------------------------------------------------------------------------- |
+| Dev server          | `npm start` (http://localhost:4200)                                                           |
+| Build               | `npm run build` (requires `SUPABASE_URL`, `SUPABASE_ANON_KEY`; see [Deployment](#deployment)) |
+| Test                | `npm test` (Vitest via `ng test`)                                                             |
+| Format              | `npm run format` (Prettier)                                                                   |
+| Format check        | `npm run format:check`                                                                        |
+| Verify (local / CI) | `npm run verify` (`format:check` + `lint`)                                                    |
 
 ## Architecture
 
@@ -253,11 +254,16 @@ The app is a **static Angular SPA** deployed on **Vercel**. There is no custom b
 
 ```
 GitHub (main + PR branches)
-  ├─► Vercel          → static Angular build (Production + Preview per PR)
+  ├─► GitHub Actions  → format + lint (`.github/workflows/ci.yml`; no build)
+  ├─► Vercel          → `npm run build` + deploy (Production + Preview per PR)
   └─► Supabase GitHub → migrations / Edge Functions on merge to main (free plan; no Branching)
 ```
 
 Browser talks **directly** to Supabase via `@supabase/auth-js` + `@supabase/postgrest-js` (lite client) and the **anon/publishable key**. Security relies on **RLS**, not hiding the anon key.
+
+### CI (GitHub Actions)
+
+[`.github/workflows/ci.yml`](./.github/workflows/ci.yml) runs on push/PR to `main`: `npm ci` → `format:check` → `lint`. **Production build runs only on Vercel** (env vars there). Local gates: `.githooks/pre-commit` (Prettier on staged files), `.githooks/pre-push` to `main` (`format:check` + `lint`).
 
 ### Vercel project settings
 
