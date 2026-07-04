@@ -122,7 +122,12 @@ export class SeoService {
       this.document.head.appendChild(script);
     }
 
-    script.textContent = JSON.stringify({
+    const previousBlobSrc = script.dataset['blobSrc'];
+    if (previousBlobSrc?.startsWith('blob:')) {
+      URL.revokeObjectURL(previousBlobSrc);
+    }
+
+    const payload = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
       name: SEO_BRAND,
@@ -140,5 +145,9 @@ export class SeoService {
       },
       image: siteUrl ? `${siteUrl}${SEO_OG_IMAGE_PATH}` : SEO_OG_IMAGE_PATH,
     });
+
+    const blobUrl = URL.createObjectURL(new Blob([payload], { type: 'application/ld+json' }));
+    script.src = blobUrl;
+    script.dataset['blobSrc'] = blobUrl;
   }
 }
