@@ -10,6 +10,19 @@
     />
   </div>
 
+  @if (enabled() && installHint()) {
+    <div class="border-border flex flex-col gap-1 border-t py-4">
+      <p class="font-body text-body-sm text-muted-fg">{{ installHint() }}</p>
+      <button
+        type="button"
+        (click)="installHintClick.emit()"
+        class="font-body text-body-sm text-primary w-fit cursor-pointer text-left font-semibold underline-offset-2 hover:underline"
+      >
+        Cómo instalar
+      </button>
+    </div>
+  }
+
   @if (enabled() && showPermissionDenied()) {
     <div class="border-border flex items-start gap-3 border-t py-4">
       <svg

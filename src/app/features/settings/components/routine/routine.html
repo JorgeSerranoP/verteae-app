@@ -8,9 +8,11 @@
       [time]="settings.reminderTime()"
       [activeDays]="settings.activeDays()"
       [showPermissionDenied]="push.permissionState() === 'denied'"
+      [installHint]="installHint()"
       (enabledChange)="onRemindersToggle($event)"
       (timeChange)="settings.setReminderTime($event)"
       (dayToggle)="onActiveDayToggle($event)"
+      (installHintClick)="onInstallHintClick()"
     />
   </div>
 </section>

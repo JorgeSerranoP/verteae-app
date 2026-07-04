@@ -14,9 +14,11 @@
       [enabled]="remindersEnabled()"
       [time]="reminderTime()"
       [activeDays]="activeDays()"
+      [installHint]="installHint()"
       (enabledChange)="enabledChange.emit($event)"
       (timeChange)="timeChange.emit($event)"
       (dayToggle)="dayToggle.emit($event)"
+      (installHintClick)="onInstallHintClick()"
     />
   </div>
 

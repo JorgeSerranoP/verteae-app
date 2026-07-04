@@ -24,10 +24,12 @@ export class ReminderPreferencesCard {
   readonly time = input.required<string>();
   readonly activeDays = input.required<boolean[]>();
   readonly showPermissionDenied = input<boolean>(false);
+  readonly installHint = input<string | null>(null);
 
   readonly enabledChange = output<boolean>();
   readonly timeChange = output<string>();
   readonly dayToggle = output<number>();
+  readonly installHintClick = output<void>();
 
   protected readonly dayLabels = DAY_LABELS;
   protected readonly dayNames = DAY_NAMES;

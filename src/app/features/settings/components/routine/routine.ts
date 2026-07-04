@@ -1,5 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { ReminderPreferencesCard } from '../../../../shared/components/reminder-preferences-card/reminder-preferences-card';
+import { InstallService } from '../../../../shared/services/install.service';
 import { PushService } from '../../../../shared/services/push.service';
 import { SettingsService } from '../../../../shared/services/settings.service';
 
@@ -11,6 +12,11 @@ import { SettingsService } from '../../../../shared/services/settings.service';
 export class SettingsRoutine {
   protected readonly settings = inject(SettingsService);
   protected readonly push = inject(PushService);
+  protected readonly install = inject(InstallService);
+
+  protected readonly installHint = computed(() =>
+    this.settings.remindersEnabled() ? this.install.reminderInstallHint() : null,
+  );
 
   protected async onRemindersToggle(enabled: boolean): Promise<void> {
     if (enabled) {
@@ -27,5 +33,9 @@ export class SettingsRoutine {
 
   protected onActiveDayToggle(index: number): void {
     this.settings.toggleDay(index);
+  }
+
+  protected async onInstallHintClick(): Promise<void> {
+    await this.install.handleInstallAction();
   }
 }

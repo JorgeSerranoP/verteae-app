@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { InstallService } from '../../../shared/services/install.service';
 import { NotificationService } from '../../../shared/services/notification.service';
 import { ProgressService } from '../../../shared/services/progress.service';
 import { RoutineService } from '../../../shared/services/routine.service';
@@ -17,6 +18,7 @@ import { RoutineSessionSummary } from './components/session-summary/session-summ
 export class RoutineSession {
   private readonly router = inject(Router);
   private readonly progress = inject(ProgressService);
+  private readonly install = inject(InstallService);
   private readonly routineService = inject(RoutineService);
   private readonly supabase = inject(SupabaseService);
   private readonly notifications = inject(NotificationService);
@@ -40,7 +42,9 @@ export class RoutineSession {
     this.totalSeconds.set(elapsed);
 
     const today = toDateKey(new Date());
+    const isFirst = this.progress.completedDates().size === 0;
     this.progress.markSession(today, elapsed);
+    if (isFirst) this.install.markFirstSessionPending();
 
     const { error } = await this.supabase.saveSession({
       date: today,

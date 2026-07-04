@@ -3,7 +3,24 @@
     Acerca de
   </p>
   <div class="bg-card rounded-md px-5">
-    <!-- Versión -->
+    @if (install.showSettingsAction()) {
+      <div class="border-border flex items-center justify-between border-b py-4">
+        <p class="font-body text-body-md text-on-surface">Instalar app</p>
+        <button
+          type="button"
+          (click)="onInstallClick()"
+          class="font-body text-body-md text-primary cursor-pointer font-semibold transition-opacity duration-150 active:opacity-60"
+        >
+          {{ install.primaryInstallLabel() }}
+        </button>
+      </div>
+    } @else if (install.isInstalled()) {
+      <div class="border-border flex items-center justify-between border-b py-4">
+        <p class="font-body text-body-md text-on-surface">Instalar app</p>
+        <p class="font-body text-body-md text-muted-fg">Instalada</p>
+      </div>
+    }
+
     <div class="flex items-center justify-between py-4">
       <p class="font-body text-body-md text-on-surface">Versión</p>
       <p class="font-body text-body-md text-muted-fg">{{ version }}</p>
