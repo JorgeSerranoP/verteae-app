@@ -1,0 +1,11 @@
+<a
+  [routerLink]="link()"
+  class="block w-full text-center"
+  [class]="
+    variant() === 'secondary'
+      ? 'font-body text-body-sm bg-muted text-on-surface hover:bg-muted-hover cursor-pointer rounded-md px-4 py-2.5 font-semibold transition-all duration-150 active:opacity-60'
+      : 'font-body text-body-md bg-primary text-primary-fg hover:bg-primary-hover hover:shadow-soft cursor-pointer rounded-xl py-4 font-semibold transition-all duration-150 hover:-translate-y-0.5 active:opacity-60'
+  "
+>
+  <ng-content />
+</a>

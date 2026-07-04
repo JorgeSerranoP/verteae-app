@@ -460,12 +460,16 @@
 
 ## 5. Seguridad
 
-### SEC-01 — Cabeceras de seguridad ausentes en `vercel.json` (CSP, Permissions-Policy, etc.)
+### SEC-01 — Cabeceras de seguridad ausentes en `vercel.json` (CSP, Permissions-Policy, etc.) ✅
 
-- **Descripción.** `vercel.json` solo establece `Cache-Control` para tres rutas. No hay `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy` ni `Strict-Transport-Security` explícito. Una CSP estricta (`default-src 'self'; connect-src 'self' https://*.supabase.co; img-src 'self' data:; …`) reduce superficie ante XSS y mejora puntuación Lighthouse.
-- **Evidencia.** Arch §6.8, Front §15.1.
-- **Impacto.** Recomendación OWASP / web.dev. Bajo coste runtime. Hay que listar `connect-src` para Supabase y, si se usa Google OAuth, dominios de Google.
-- **Esfuerzo.** Bajo–Medio · **Prioridad.** P1.
+- **Estado.** Hecho (2026-07-04). Desplegado en producción; Lighthouse Best Practices **100** (mobile).
+- **Descripción implementada.**
+  - `vercel.json`: regla global `/(.*)` con `Content-Security-Policy` (enforce), `Strict-Transport-Security` (`max-age=31536000; includeSubDomains`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (APIs no usadas bloqueadas), `X-Frame-Options: DENY`. Reglas `Cache-Control` PWA sin cambios.
+  - CSP: `script-src 'self' blob:`; `style-src 'self' 'unsafe-inline'`; `connect-src` con Supabase (`https://*.supabase.co`) y push (FCM, Mozilla, Apple); `frame-ancestors 'none'`.
+  - JSON-LD: `public/webapp.schema.json` + `SeoService` con URLs `blob:` (sin scripts inline).
+  - Build: `inlineCritical: false` en `angular.json` (elimina `<link onload="…">` de Beasties incompatible con CSP estricta en scripts).
+- **Evidencia original.** Arch §6.8, Front §15.1.
+- **Esfuerzo.** Bajo–Medio · **Prioridad.** ~~P1~~.
 
 ### SEC-02 — `VAPID_PUBLIC_KEY`: procedimiento de rotación sin documentar
 
@@ -660,7 +664,7 @@ Ordenados combinando **impacto en el usuario** + **riesgo técnico** + **quick w
 | #   | Ítem                                                                                     | Categoría       | Esfuerzo   | Prioridad | Por qué                                                       |
 | --- | ---------------------------------------------------------------------------------------- | --------------- | ---------- | --------- | ------------------------------------------------------------- |
 | 1   | **INFRA-03** — Resucitar tests (spec roto, ampliar cobertura, activar CI)                | Infraestructura | Medio      | P0        | `app.spec.ts` roto; sin red de seguridad en CI.               |
-| 2   | **SEC-01** — Cabeceras de seguridad (CSP, etc.) en `vercel.json`                         | Seguridad       | Bajo–Medio | P1        | Postura de seguridad y Lighthouse, coste runtime cero.        |
+| 2   | ~~**SEC-01** — Cabeceras de seguridad (CSP, etc.) en `vercel.json`~~ ✅                  | Seguridad       | Bajo–Medio | ~~P1~~    | Postura de seguridad y Lighthouse, coste runtime cero.        |
 | 3   | **ARCH-02** — Romper `SupabaseService` en repositorios                                   | Arquitectura    | Medio      | P1        | Habilita testing, observabilidad y tipado generado (BACK-01). |
 | 4   | **A11Y-01** — Skip link + `tabindex="-1"` en `<main>` + focus management post-navegación | Accesibilidad   | Bajo       | P1        | Falla WCAG 2.4.1; trivial de aplicar.                         |
 | 5   | ~~**ARCH-04** — Banner de update SW en vez de `reload()` automático~~ ✅                 | Arquitectura    | Bajo       | ~~P1~~    | Evita perder input in-flight al desplegar.                    |

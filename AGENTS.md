@@ -95,16 +95,17 @@ Use `app-settings-subpage-shell` (`title`, optional `subtitle`) to wrap deep-pag
 
 ### Shared components available
 
-| Selector           | Inputs / Outputs                                                                                                                                                | Use for                                              |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| `app-page-header`  | `title` (required), `subtitle`                                                                                                                                  | Page top section with title                          |
-| `app-nav-bar`      | —                                                                                                                                                               | Bottom tab navigation (fixed)                        |
-| `app-button`       | `variant` (`primary` \| `secondary`, default `primary`), `disabled`, `type` (`button` \| `submit`), optional `routerLink`; proyecta contenido; `(click)` nativo | Primary / secondary CTA o enlace con estilo de botón |
-| `app-toggle`       | `checked` (required), `disabled`; emits `toggled`                                                                                                               | On/off toggle switch                                 |
-| `app-time-picker`  | `time` (required, `"HH:MM"`); emits `timeChange`                                                                                                                | Hour/minute drum selector                            |
-| `app-stat-card`    | `label` (required), `value` (required), `previousValue`, `total`, `subtitle`                                                                                    | Metric / statistics display                          |
-| `app-toast-host`   | —                                                                                                                                                               | Fixed top stack; driven by `NotificationService`     |
-| `app-update-sheet` | `showNav` (optional)                                                                                                                                            | PWA update prompt; driven by `UpdateService`         |
+| Selector           | Inputs / Outputs                                                                                                                         | Use for                                             |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| `app-page-header`  | `title` (required), `subtitle`                                                                                                           | Page top section with title                         |
+| `app-nav-bar`      | —                                                                                                                                        | Bottom tab navigation (fixed)                       |
+| `app-button`       | `variant` (`primary` \| `secondary`, default `primary`), `disabled`, `type` (`button` \| `submit`); proyecta contenido; `(click)` nativo | Acciones: submit, sheets, onboarding, sesión        |
+| `app-button-link`  | `variant` (`primary` \| `secondary`, default `primary`), `link` (required); proyecta contenido                                           | CTA con estilo de botón que navega con `routerLink` |
+| `app-toggle`       | `checked` (required), `disabled`; emits `toggled`                                                                                        | On/off toggle switch                                |
+| `app-time-picker`  | `time` (required, `"HH:MM"`); emits `timeChange`                                                                                         | Hour/minute drum selector                           |
+| `app-stat-card`    | `label` (required), `value` (required), `previousValue`, `total`, `subtitle`                                                             | Metric / statistics display                         |
+| `app-toast-host`   | —                                                                                                                                        | Fixed top stack; driven by `NotificationService`    |
+| `app-update-sheet` | `showNav` (optional)                                                                                                                     | PWA update prompt; driven by `UpdateService`        |
 
 ## User feedback (toasts)
 

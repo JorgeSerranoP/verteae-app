@@ -1,5 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
-import { AppButton } from '../../../../shared/components/button/button';
+import { AppButtonLink } from '../../../../shared/components/button-link/button-link';
 import { NotificationService } from '../../../../shared/services/notification.service';
 import { SupabaseService } from '../../../../shared/services/supabase.service';
 import { UserService } from '../../../../shared/services/user.service';
@@ -7,7 +7,7 @@ import { UserService } from '../../../../shared/services/user.service';
 @Component({
   selector: 'app-settings-profile',
   templateUrl: './profile.html',
-  imports: [AppButton],
+  imports: [AppButtonLink],
 })
 export class SettingsProfile {
   private readonly supabase = inject(SupabaseService);

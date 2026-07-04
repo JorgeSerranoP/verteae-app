@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { AppButton } from '../../../shared/components/button/button';
+import { AppButtonLink } from '../../../shared/components/button-link/button-link';
 import { NotificationService } from '../../../shared/services/notification.service';
 import { SupabaseService } from '../../../shared/services/supabase.service';
 import { SettingsSubpageShell } from '../components/subpage-shell/subpage-shell';
@@ -8,7 +9,7 @@ type Step = 'form' | 'success';
 
 @Component({
   selector: 'app-settings-feedback',
-  imports: [AppButton, SettingsSubpageShell],
+  imports: [AppButton, AppButtonLink, SettingsSubpageShell],
   templateUrl: './feedback.html',
 })
 export class SettingsFeedback {
