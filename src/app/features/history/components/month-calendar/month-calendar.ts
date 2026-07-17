@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { CalendarDay, WEEK_LABELS } from '../../../../shared/models/progress.model';
+import { WEEKDAY_LABELS } from '../../../../shared/constants/calendar.constants';
+import { CalendarDay } from '../../../../shared/models/progress.model';
 import { ProgressService } from '../../../../shared/services/progress.service';
 import {
   getCalendarDayAriaLabel,
@@ -15,7 +16,7 @@ export class HistoryMonthCalendar {
   private readonly progress = inject(ProgressService);
   private readonly viewedMonth = signal(new Date());
 
-  protected readonly weekLabels = WEEK_LABELS;
+  protected readonly weekLabels = WEEKDAY_LABELS;
 
   protected readonly monthLabel = computed(() => {
     const date = this.viewedMonth();

@@ -1,9 +1,8 @@
 import { computed, effect, Injectable, signal } from '@angular/core';
+import { STORAGE_KEYS } from '../constants/storage-keys.constants';
 import { DayState } from '../models/progress.model';
 import { getDaysInMonth, getMondayOf, toDateKey } from '../utils/calendar.utils';
 import { parseStoredJson } from '../utils/storage.utils';
-
-const STORAGE_KEY = 'align.progress';
 
 interface SessionDurationEntry {
   date: string;
@@ -23,7 +22,9 @@ export class ProgressService {
   readonly completedDates = this._completedDates.asReadonly();
 
   constructor() {
-    const data = parseStoredJson<string[] | ProgressStorage>(localStorage.getItem(STORAGE_KEY));
+    const data = parseStoredJson<string[] | ProgressStorage>(
+      localStorage.getItem(STORAGE_KEYS.progress),
+    );
     if (data) {
       if (Array.isArray(data)) {
         this._completedDates.set(new Set(data));
@@ -44,7 +45,7 @@ export class ProgressService {
         dates: [...this._completedDates()],
         durations: Object.fromEntries(this._sessionDurations()),
       };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      localStorage.setItem(STORAGE_KEYS.progress, JSON.stringify(payload));
     });
   }
 

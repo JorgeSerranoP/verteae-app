@@ -27,7 +27,9 @@
           La hemos recibido correctamente. Tu opinión nos ayuda a seguir mejorando la app.
         </p>
       </div>
-      <app-button-link class="block w-full" link="/settings">Volver a ajustes</app-button-link>
+      <app-button-link class="block w-full" [link]="routes.settings"
+        >Volver a ajustes</app-button-link
+      >
     </div>
   } @else {
     <p class="font-body text-body-md text-muted-fg">
@@ -43,14 +45,14 @@
         <textarea
           id="feedback-message"
           rows="6"
-          maxlength="2000"
+          [attr.maxlength]="maxLength"
           placeholder="Por ejemplo: me gustaría más variedad en las rutinas de la tarde…"
           [value]="message()"
           (input)="onMessageInput($event)"
           class="font-body text-body-md text-on-surface placeholder:text-muted-fg border-border focus:border-primary field-sizing-content w-full resize-none rounded-sm border bg-transparent p-3 transition-colors focus:outline-none"
         ></textarea>
         <p class="font-body text-body-sm text-muted-fg mt-2 text-right">
-          {{ message().trim().length }}/2000
+          {{ message().trim().length }}/{{ maxLength }}
         </p>
       </div>
 

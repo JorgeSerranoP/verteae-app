@@ -321,8 +321,9 @@
 - **Impacto.** ~10 KB extra en bundle (validar con `--stats-json` y budget). Beneficio: tipado E2E y parseo defensivo.
 - **Esfuerzo.** Medio · **Prioridad.** P2.
 
-### TYPE-03 — Centralizar magic values (storage keys, regex de email, rutas, day labels)
+### TYPE-03 — Centralizar magic values (storage keys, regex de email, rutas, day labels) ✅
 
+- **Estado.** Cerrado (2026-07-17).
 - **Descripción.** Repetidos a lo largo del repo:
   - Storage keys (`'align.user'`, `'align.settings'`, `'align.progress'`) en cada archivo.
   - Regex de email en `account-link.ts:44`.
@@ -330,9 +331,10 @@
   - Rutas como literales en 12+ sitios (`router.navigate(['/home'])`, `routerLink="/settings/account"`).
   - Día de la semana en `calendar.utils.ts:3-11` (`WEEKDAY_NAMES`), `reminder-preferences-card.ts:6-14` (`DAY_NAMES`, `DAY_LABELS`) y `progress.model.ts:10` (`WEEK_LABELS`) — tres copias de la misma información i18n.
   - TimePicker minute step (5 min) hardcodeado en `time-picker.ts:81-87`.
+- **Hecho.** Constantes en `shared/constants/`: `STORAGE_KEYS`, `APP_ROUTES`, `WEEKDAY_NAMES`/`WEEKDAY_LABELS`, `EMAIL_REGEX` + feedback limits, `TIME_PICKER_MINUTE_STEP`. Consumidores actualizados.
 - **Evidencia.** Arch §3.5, §3.6, §3.7, Front §3.5.
 - **Impacto.** Single Source of Truth ⇒ prepara i18n (I18N-01) y previene typos.
-- **Esfuerzo.** Bajo · **Prioridad.** P2.
+- **Esfuerzo.** Bajo · **Prioridad.** ~~P2~~ cerrado.
 
 ### TYPE-04 — `Quote`, `FAQItem`, `GoalOption` inline en componentes
 
@@ -348,19 +350,23 @@
 - **Impacto.** Tipar la `interface Environment` con campos opcionales explícitos elimina la introspección.
 - **Esfuerzo.** Bajo · **Prioridad.** P3.
 
-### TYPE-06 — `currentStep` del onboarding como `number` mágico
+### TYPE-06 — `currentStep` del onboarding como `number` mágico ✅
 
+- **Estado.** Cerrado (2026-07-17).
 - **Descripción.** `onboarding.ts:30` `currentStep = signal<number>(0)`. `onboarding.html:4` compara `>= 1 && <= 3`. Hardcoded "Paso {{currentStep()}} de 3".
+- **Hecho.** Unión tipada `OnboardingStep` (`intro` \| `goal` \| `time` \| `reminders` \| `ready`) + helpers en `onboarding.constants.ts`. Progress UI derivada de `ONBOARDING_PROGRESS_STEPS`.
 - **Evidencia.** Arch §7.3.
 - **Impacto.** Tipar como unión (`'intro'|'goal'|'time'|'reminders'|'ready'`) o array tipado abre/cierra para añadir pasos.
-- **Esfuerzo.** Bajo · **Prioridad.** P3.
+- **Esfuerzo.** Bajo · **Prioridad.** ~~P3~~ cerrado.
 
-### STATE-01 — Estado muerto: `Difficulty` se guarda pero nadie la lee
+### STATE-01 — Estado muerto: `Difficulty` se guarda pero nadie la lee ✅
 
+- **Estado.** Cerrado (2026-07-17).
 - **Descripción.** `SettingsService.setDifficulty/difficulty` existen, pero `rg difficulty` no localiza lectores en `features/`. Feature inacabada o limpieza pendiente.
+- **Hecho.** Eliminado: tipo `Difficulty`, `settings.model.ts`, signal/persistencia/`setDifficulty` en `SettingsService`. Clave `difficulty` en blobs antiguos de `localStorage` se ignora.
 - **Evidencia.** Arch §5.3.
 - **Impacto.** O se elimina (limpieza) o se completa el producto (variar rutinas/duraciones según dificultad).
-- **Esfuerzo.** Bajo · **Prioridad.** P3.
+- **Esfuerzo.** Bajo · **Prioridad.** ~~P3~~ cerrado.
 
 ### STATE-02 — La rutina seleccionada no persiste entre sesiones
 
@@ -695,7 +701,7 @@ Ejecutar antes de cualquier refactor estructural:
 - **SEO-02** — Página 404 dedicada en vez de redirect.
 - ~~**SEO-03** — `og-image.png` 1200×630.~~ ✅
 - ~~**SEO-04** — JSON-LD solo dinámico.~~ ✅
-- **TYPE-03** — Centralizar storage keys, rutas, regex de email y day labels.
+- ~~**TYPE-03** — Centralizar storage keys, rutas, regex de email y day labels.~~ ✅
 
 ### 10.3 Deuda técnica estructural (importante a medio plazo, no urgente)
 

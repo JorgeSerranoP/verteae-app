@@ -1,3 +1,5 @@
+import { APP_ROUTES } from '../constants/app-routes.constants';
+
 export interface RouteSeoConfig {
   title: string;
   description: string;
@@ -14,7 +16,7 @@ export const SEO_OG_IMAGE_PATH = '/og-image.png';
 export const SEO_OG_IMAGE_WIDTH = 1200;
 export const SEO_OG_IMAGE_HEIGHT = 630;
 
-export const SEO_INDEXABLE_PATHS = ['/onboarding'] as const;
+export const SEO_INDEXABLE_PATHS = [APP_ROUTES.onboarding] as const;
 
 export const SEO_DEFAULTS: RouteSeoConfig = {
   title: `${SEO_BRAND} — Postura y movilidad diaria`,

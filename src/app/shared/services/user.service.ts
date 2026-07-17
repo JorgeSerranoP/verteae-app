@@ -1,10 +1,9 @@
 import { effect, Injectable, signal } from '@angular/core';
+import { STORAGE_KEYS } from '../constants/storage-keys.constants';
 import { GOAL_VALUES, type Goal } from '../models/user.model';
 import { parseStoredJson } from '../utils/storage.utils';
 
 const VALID_GOALS: readonly Goal[] = GOAL_VALUES;
-
-const STORAGE_KEY = 'align.user';
 
 @Injectable({ providedIn: 'root' })
 export class UserService {
@@ -21,7 +20,7 @@ export class UserService {
       name?: string;
       goal?: Goal;
       onboardingCompleted?: boolean;
-    }>(localStorage.getItem(STORAGE_KEY));
+    }>(localStorage.getItem(STORAGE_KEYS.user));
     if (data) {
       if (data.name) this._name.set(data.name);
       if (data.goal && VALID_GOALS.includes(data.goal)) this._goal.set(data.goal);
@@ -32,7 +31,7 @@ export class UserService {
 
     effect(() => {
       localStorage.setItem(
-        STORAGE_KEY,
+        STORAGE_KEYS.user,
         JSON.stringify({
           name: this._name(),
           goal: this._goal(),

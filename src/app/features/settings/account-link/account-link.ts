@@ -1,13 +1,13 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { AppButton } from '../../../shared/components/button/button';
 import { AppButtonLink } from '../../../shared/components/button-link/button-link';
+import { APP_ROUTES } from '../../../shared/constants/app-routes.constants';
+import { EMAIL_REGEX } from '../../../shared/constants/validation.constants';
 import { NotificationService } from '../../../shared/services/notification.service';
 import { SupabaseService } from '../../../shared/services/supabase.service';
 import { SettingsSubpageShell } from '../components/subpage-shell/subpage-shell';
 
 type Step = 'form' | 'pending';
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 @Component({
   selector: 'app-settings-account-link',
@@ -17,6 +17,8 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export class SettingsAccountLink {
   private readonly supabase = inject(SupabaseService);
   private readonly notifications = inject(NotificationService);
+
+  protected readonly routes = APP_ROUTES;
 
   /** La cuenta ya está vinculada (no anónima): muestra el estado de éxito. */
   protected readonly isLinked = computed(() => !this.supabase.isAnonymous());

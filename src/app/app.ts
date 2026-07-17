@@ -7,6 +7,7 @@ import { InstallSheet } from './shared/components/install-sheet/install-sheet';
 import { NavBar } from './shared/components/nav-bar/nav-bar';
 import { ToastHost } from './shared/components/toast-host/toast-host';
 import { UpdateSheet } from './shared/components/update-sheet/update-sheet';
+import { APP_ROUTES } from './shared/constants/app-routes.constants';
 import { InstallService } from './shared/services/install.service';
 import { SeoService } from './shared/services/seo.service';
 import { ThemeService } from './shared/services/theme.service';
@@ -39,8 +40,8 @@ export class App {
 
   protected readonly showNav = computed(
     () =>
-      !this.currentUrl().startsWith('/onboarding') &&
-      !this.currentUrl().startsWith('/routine/session'),
+      !this.currentUrl().startsWith(APP_ROUTES.onboarding) &&
+      !this.currentUrl().startsWith(APP_ROUTES.routineSession),
   );
 
   constructor() {

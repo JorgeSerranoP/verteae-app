@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { APP_ROUTES } from '../../../shared/constants/app-routes.constants';
 import { SettingsSubpageShell } from '../components/subpage-shell/subpage-shell';
 
 @Component({
@@ -7,4 +8,6 @@ import { SettingsSubpageShell } from '../components/subpage-shell/subpage-shell'
   imports: [RouterLink, SettingsSubpageShell],
   templateUrl: './terms.html',
 })
-export class SettingsTerms {}
+export class SettingsTerms {
+  protected readonly routes = APP_ROUTES;
+}

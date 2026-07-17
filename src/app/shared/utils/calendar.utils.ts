@@ -1,14 +1,5 @@
+import { WEEKDAY_NAMES } from '../constants/calendar.constants';
 import type { DayState } from '../models/progress.model';
-
-const WEEKDAY_NAMES = [
-  'Lunes',
-  'Martes',
-  'Miércoles',
-  'Jueves',
-  'Viernes',
-  'Sábado',
-  'Domingo',
-] as const;
 
 const DAY_STATE_LABELS: Record<Exclude<DayState, 'empty'>, string> = {
   complete: 'completado',

@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { APP_ROUTES } from '../../../shared/constants/app-routes.constants';
 import { InstallService } from '../../../shared/services/install.service';
 import { NotificationService } from '../../../shared/services/notification.service';
 import { ProgressService } from '../../../shared/services/progress.service';
@@ -63,14 +64,14 @@ export class RoutineSession {
   }
 
   protected onFinish(): void {
-    this.router.navigate(['/home']);
+    void this.router.navigateByUrl(APP_ROUTES.home);
   }
 
   protected onViewProgress(): void {
-    this.router.navigate(['/history']);
+    void this.router.navigateByUrl(APP_ROUTES.history);
   }
 
   protected onExit(): void {
-    this.router.navigate(['/home']);
+    void this.router.navigateByUrl(APP_ROUTES.home);
   }
 }

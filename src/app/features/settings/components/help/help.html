@@ -3,11 +3,15 @@
     Ayuda y soporte
   </p>
   <div class="bg-card rounded-md px-5">
-    <app-settings-link-row label="Preguntas frecuentes" routerLink="/settings/faq" />
-    <app-settings-link-row label="Contacto" routerLink="/settings/contact" [borderTop]="true" />
+    <app-settings-link-row label="Preguntas frecuentes" [routerLink]="routes.settingsFaq" />
+    <app-settings-link-row
+      label="Contacto"
+      [routerLink]="routes.settingsContact"
+      [borderTop]="true"
+    />
     <app-settings-link-row
       label="Enviar sugerencias"
-      routerLink="/settings/feedback"
+      [routerLink]="routes.settingsFeedback"
       [borderTop]="true"
     />
   </div>

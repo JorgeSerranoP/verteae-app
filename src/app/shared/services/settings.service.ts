@@ -1,17 +1,13 @@
 import { computed, effect, Injectable, signal } from '@angular/core';
-import { DIFFICULTY_VALUES, type Difficulty } from '../models/settings.model';
+import { STORAGE_KEYS } from '../constants/storage-keys.constants';
 import { prefersDarkMode, prefersReducedMotion } from '../utils/media-preference.utils';
 import { parseStoredJson } from '../utils/storage.utils';
 
-const VALID_DIFFICULTIES: readonly Difficulty[] = DIFFICULTY_VALUES;
 const DEFAULT_ACTIVE_DAYS = [true, true, true, true, true, false, false] as const;
-
-const STORAGE_KEY = 'align.settings';
 
 interface SettingsStorage {
   activeDays?: boolean[];
   duration?: number;
-  difficulty?: Difficulty;
   remindersEnabled?: boolean;
   reminderTime?: string;
   darkMode?: boolean;
@@ -23,7 +19,6 @@ export class SettingsService {
   // Rutina
   private readonly _activeDays = signal<boolean[]>([...DEFAULT_ACTIVE_DAYS]);
   private readonly _duration = signal<number>(15);
-  private readonly _difficulty = signal<Difficulty>('medium');
 
   // Recordatorios
   private readonly _remindersEnabled = signal<boolean>(true);
@@ -35,7 +30,6 @@ export class SettingsService {
 
   readonly activeDays = this._activeDays.asReadonly();
   readonly duration = this._duration.asReadonly();
-  readonly difficulty = this._difficulty.asReadonly();
   readonly remindersEnabled = this._remindersEnabled.asReadonly();
   readonly reminderTime = this._reminderTime.asReadonly();
   readonly darkMode = this._darkMode.asReadonly();
@@ -46,7 +40,7 @@ export class SettingsService {
   readonly motionControlledBySystem = computed(() => prefersReducedMotion());
 
   constructor() {
-    const data = parseStoredJson<SettingsStorage>(localStorage.getItem(STORAGE_KEY));
+    const data = parseStoredJson<SettingsStorage>(localStorage.getItem(STORAGE_KEYS.settings));
     if (data) {
       if (
         Array.isArray(data.activeDays) &&
@@ -55,8 +49,6 @@ export class SettingsService {
       )
         this._activeDays.set([...data.activeDays]);
       if (typeof data.duration === 'number') this._duration.set(data.duration);
-      if (data.difficulty && VALID_DIFFICULTIES.includes(data.difficulty))
-        this._difficulty.set(data.difficulty);
       if (typeof data.remindersEnabled === 'boolean')
         this._remindersEnabled.set(data.remindersEnabled);
       if (typeof data.reminderTime === 'string' && /^\d{2}:\d{2}$/.test(data.reminderTime))
@@ -68,11 +60,10 @@ export class SettingsService {
 
     effect(() => {
       localStorage.setItem(
-        STORAGE_KEY,
+        STORAGE_KEYS.settings,
         JSON.stringify({
           activeDays: this._activeDays(),
           duration: this._duration(),
-          difficulty: this._difficulty(),
           remindersEnabled: this._remindersEnabled(),
           reminderTime: this._reminderTime(),
           darkMode: this._darkMode(),
@@ -98,10 +89,6 @@ export class SettingsService {
     this._duration.set(minutes);
   }
 
-  setDifficulty(level: Difficulty): void {
-    this._difficulty.set(level);
-  }
-
   setRemindersEnabled(enabled: boolean): void {
     this._remindersEnabled.set(enabled);
   }
@@ -121,7 +108,6 @@ export class SettingsService {
   resetAll(): void {
     this._activeDays.set([...DEFAULT_ACTIVE_DAYS]);
     this._duration.set(15);
-    this._difficulty.set('medium');
     this._remindersEnabled.set(true);
     this._reminderTime.set('08:00');
     this._darkMode.set(false);

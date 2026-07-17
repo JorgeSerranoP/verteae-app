@@ -1,18 +1,18 @@
 import { inject } from '@angular/core';
-import { Routes } from '@angular/router';
-import { Router } from '@angular/router';
+import { Router, Routes } from '@angular/router';
 import { settingsRoutes } from './features/settings/settings.routes';
+import { APP_ROUTES } from './shared/constants/app-routes.constants';
 import { buildTabRoutes } from './shared/constants/nav-tabs.constants';
 import { UserService } from './shared/services/user.service';
 
 const requiresOnboarding = () => {
   const completed = inject(UserService).onboardingCompleted();
-  return completed ? true : inject(Router).createUrlTree(['/onboarding']);
+  return completed ? true : inject(Router).createUrlTree([APP_ROUTES.onboarding]);
 };
 
 const redirectIfOnboarded = () => {
   const completed = inject(UserService).onboardingCompleted();
-  return completed ? inject(Router).createUrlTree(['/home']) : true;
+  return completed ? inject(Router).createUrlTree([APP_ROUTES.home]) : true;
 };
 
 export const routes: Routes = [

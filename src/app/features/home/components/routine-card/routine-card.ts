@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AppButton } from '../../../../shared/components/button/button';
+import { APP_ROUTES } from '../../../../shared/constants/app-routes.constants';
 import { ProgressService } from '../../../../shared/services/progress.service';
 import { RoutineService } from '../../../../shared/services/routine.service';
 import { getEstimatedMinutes } from '../../../../shared/utils/exercise.utils';
@@ -15,6 +16,7 @@ export class HomeRoutineCard {
   private readonly routineService = inject(RoutineService);
   private readonly progress = inject(ProgressService);
 
+  protected readonly routes = APP_ROUTES;
   protected readonly routine = this.routineService.recommendedRoutine;
 
   protected readonly doneToday = computed(() => this.progress.isDayComplete(new Date()));
@@ -33,6 +35,6 @@ export class HomeRoutineCard {
 
   protected startRoutine(): void {
     this.routineService.selectRoutine(this.routine().id);
-    this.router.navigate(['/routine/session']);
+    this.router.navigateByUrl(APP_ROUTES.routineSession);
   }
 }

@@ -1,5 +1,6 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { APP_ROUTES } from '../../shared/constants/app-routes.constants';
 import { Goal } from '../../shared/models/user.model';
 import { NotificationService } from '../../shared/services/notification.service';
 import { PushService } from '../../shared/services/push.service';
@@ -11,6 +12,15 @@ import { OnboardingStepGoal } from './components/step-goal/step-goal';
 import { OnboardingStepTimeOfDay } from './components/step-time-of-day/step-time-of-day';
 import { OnboardingStepReminders } from './components/step-reminders/step-reminders';
 import { OnboardingStepReady } from './components/step-ready/step-ready';
+import {
+  isOnboardingProgressStep,
+  nextOnboardingStep,
+  ONBOARDING_PROGRESS_STEPS,
+  ONBOARDING_PROGRESS_TOTAL,
+  onboardingProgressIndex,
+  previousOnboardingStep,
+  type OnboardingStep,
+} from './onboarding.constants';
 
 @Component({
   selector: 'app-onboarding',
@@ -31,9 +41,14 @@ export class Onboarding {
   private readonly notifications = inject(NotificationService);
   private readonly push = inject(PushService);
 
-  protected readonly currentStep = signal<number>(0);
+  protected readonly currentStep = signal<OnboardingStep>('intro');
   protected readonly cloudSaveFailed = signal<boolean>(false);
   protected readonly isConfirming = signal<boolean>(false);
+
+  protected readonly showProgress = computed(() => isOnboardingProgressStep(this.currentStep()));
+  protected readonly progressIndex = computed(() => onboardingProgressIndex(this.currentStep()));
+  protected readonly progressTotal = ONBOARDING_PROGRESS_TOTAL;
+  protected readonly progressSteps = ONBOARDING_PROGRESS_STEPS;
 
   // Collected data — committed to services only on confirm()
   protected readonly selectedGoal = signal<Goal | null>(null);
@@ -42,11 +57,11 @@ export class Onboarding {
   protected readonly activeDays = signal<boolean[]>([...this.settings.activeDays()]);
 
   protected advance(): void {
-    this.currentStep.update((s) => s + 1);
+    this.currentStep.update((step) => nextOnboardingStep(step));
   }
 
   protected back(): void {
-    this.currentStep.update((s) => Math.max(0, s - 1));
+    this.currentStep.update((step) => previousOnboardingStep(step));
   }
 
   protected onGoalSelected(goal: Goal): void {
@@ -130,6 +145,6 @@ export class Onboarding {
       }
     }
 
-    await this.router.navigateByUrl('/home');
+    await this.router.navigateByUrl(APP_ROUTES.home);
   }
 }

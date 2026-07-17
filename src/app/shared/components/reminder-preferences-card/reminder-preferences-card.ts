@@ -1,17 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { WEEKDAY_LABELS, WEEKDAY_NAMES } from '../../constants/calendar.constants';
 import { TimePicker } from '../time-picker/time-picker';
 import { Toggle } from '../toggle/toggle';
-
-const DAY_LABELS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'] as const;
-const DAY_NAMES = [
-  'Lunes',
-  'Martes',
-  'Miércoles',
-  'Jueves',
-  'Viernes',
-  'Sábado',
-  'Domingo',
-] as const;
 
 @Component({
   selector: 'app-reminder-preferences-card',
@@ -31,6 +21,6 @@ export class ReminderPreferencesCard {
   readonly dayToggle = output<number>();
   readonly installHintClick = output<void>();
 
-  protected readonly dayLabels = DAY_LABELS;
-  protected readonly dayNames = DAY_NAMES;
+  protected readonly dayLabels = WEEKDAY_LABELS;
+  protected readonly dayNames = WEEKDAY_NAMES;
 }

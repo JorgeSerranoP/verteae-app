@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { AppButtonLink } from '../../../../shared/components/button-link/button-link';
+import { APP_ROUTES } from '../../../../shared/constants/app-routes.constants';
 import { NotificationService } from '../../../../shared/services/notification.service';
 import { SupabaseService } from '../../../../shared/services/supabase.service';
 import { UserService } from '../../../../shared/services/user.service';
@@ -13,6 +14,8 @@ export class SettingsProfile {
   private readonly supabase = inject(SupabaseService);
   private readonly notifications = inject(NotificationService);
   protected readonly user = inject(UserService);
+
+  protected readonly routes = APP_ROUTES;
 
   protected readonly isAnonymous = computed(() => this.supabase.isAnonymous());
   protected readonly userEmail = computed(() => this.supabase.userEmail());

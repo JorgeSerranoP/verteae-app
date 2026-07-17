@@ -6,5 +6,3 @@ export interface CalendarDay {
   label?: string;
   ariaLabel?: string;
 }
-
-export const WEEK_LABELS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'] as const;

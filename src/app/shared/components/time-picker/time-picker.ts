@@ -8,6 +8,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { TIME_PICKER_MINUTE_STEP } from '../../constants/time.constants';
 import { focusFirstElement, handleDialogKeydown } from '../../utils/dialog.utils';
 
 @Component({
@@ -76,11 +77,11 @@ export class TimePicker {
   }
 
   protected incrementMinute(): void {
-    this.emit(this.hours(), (this.minutes() + 5) % 60);
+    this.emit(this.hours(), (this.minutes() + TIME_PICKER_MINUTE_STEP) % 60);
   }
 
   protected decrementMinute(): void {
-    this.emit(this.hours(), (this.minutes() + 55) % 60);
+    this.emit(this.hours(), (this.minutes() + (60 - TIME_PICKER_MINUTE_STEP)) % 60);
   }
 
   protected pad(n: number): string {

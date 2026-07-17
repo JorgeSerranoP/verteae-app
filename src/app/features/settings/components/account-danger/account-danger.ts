@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { APP_ROUTES } from '../../../../shared/constants/app-routes.constants';
 import { NotificationService } from '../../../../shared/services/notification.service';
 import { ProgressService } from '../../../../shared/services/progress.service';
 import { PushService } from '../../../../shared/services/push.service';
@@ -45,13 +46,13 @@ export class SettingsAccountDanger {
     }
 
     this.clearLocalState();
-    await this.router.navigateByUrl('/onboarding');
+    await this.router.navigateByUrl(APP_ROUTES.onboarding);
   }
 
   protected async confirmDeleteLocal(): Promise<void> {
     await this.push.unsubscribe({ notify: false });
     this.clearLocalState();
-    await this.router.navigateByUrl('/onboarding');
+    await this.router.navigateByUrl(APP_ROUTES.onboarding);
   }
 
   private clearLocalState(): void {

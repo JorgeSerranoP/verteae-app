@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { CalendarDay, WEEK_LABELS } from '../../../../shared/models/progress.model';
+import { WEEKDAY_LABELS } from '../../../../shared/constants/calendar.constants';
+import { CalendarDay } from '../../../../shared/models/progress.model';
 import { ProgressService } from '../../../../shared/services/progress.service';
 import {
   getCalendarDayAriaLabel,
@@ -17,7 +18,7 @@ export class HomeWeekCalendar {
 
   protected readonly weekDays = computed<CalendarDay[]>(() => {
     const monday = getMondayOf(this.now());
-    return WEEK_LABELS.map((label, i) => {
+    return WEEKDAY_LABELS.map((label, i) => {
       const day = new Date(monday);
       day.setDate(monday.getDate() + i);
       const state = this.progress.getDayState(day);

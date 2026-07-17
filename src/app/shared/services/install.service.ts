@@ -1,7 +1,7 @@
 import { computed, Injectable, isDevMode, signal } from '@angular/core';
+import { APP_ROUTES } from '../constants/app-routes.constants';
+import { STORAGE_KEYS } from '../constants/storage-keys.constants';
 import { parseStoredJson } from '../utils/storage.utils';
-
-const STORAGE_KEY = 'align.install';
 
 interface InstallStorage {
   nudgeDismissed: boolean;
@@ -15,7 +15,7 @@ interface BeforeInstallPromptEvent extends Event {
 export type InstallPlatform = 'ios' | 'android-chrome' | 'desktop-chrome' | 'other';
 export type InstallPromptResult = 'accepted' | 'dismissed' | 'unavailable';
 
-const NUDGE_ROUTES = ['/home', '/history'] as const;
+const NUDGE_ROUTES = [APP_ROUTES.home, APP_ROUTES.history] as const;
 
 @Injectable({ providedIn: 'root' })
 export class InstallService {
@@ -174,13 +174,13 @@ export class InstallService {
 
   private readStorage(): InstallStorage {
     return (
-      parseStoredJson<InstallStorage>(localStorage.getItem(STORAGE_KEY)) ?? {
+      parseStoredJson<InstallStorage>(localStorage.getItem(STORAGE_KEYS.install)) ?? {
         nudgeDismissed: false,
       }
     );
   }
 
   private persistStorage(data: InstallStorage): void {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    localStorage.setItem(STORAGE_KEYS.install, JSON.stringify(data));
   }
 }
