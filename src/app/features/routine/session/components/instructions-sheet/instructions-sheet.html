@@ -9,15 +9,17 @@
 
   <!-- Panel -->
   <div
-    #dialogPanel
+    [appDialog]="open()"
+    (appDialogClosed)="close()"
     role="dialog"
     aria-modal="true"
     aria-labelledby="instructions-title"
+    aria-describedby="instructions-meta"
     class="bg-card absolute inset-x-0 bottom-0 flex max-h-[85dvh] flex-col rounded-t-xl transition-transform duration-300 ease-out"
     [class.translate-y-full]="!open()"
     [class.translate-y-0]="open()"
   >
-    @if (exercise()) {
+    @if (exercise(); as ex) {
       <div class="overflow-y-auto p-5">
         <!-- Image placeholder -->
         <div
@@ -31,15 +33,15 @@
 
         <!-- Title + meta -->
         <p id="instructions-title" class="font-display text-headline-md text-on-surface mb-0.5">
-          {{ exercise()!.name }}
+          {{ ex.name }}
         </p>
-        <p class="font-body text-body-sm text-muted-fg mb-6">
-          {{ exercise()!.category }} · {{ typeLabel() }}
+        <p id="instructions-meta" class="font-body text-body-sm text-muted-fg mb-6">
+          {{ ex.category }} · {{ typeLabel() }}
         </p>
 
         <!-- Instructions -->
         <ol class="flex flex-col gap-5">
-          @for (step of exercise()!.instructions; track $index) {
+          @for (step of ex.instructions; track $index) {
             <li class="flex gap-4">
               <span
                 class="bg-primary/10 text-primary font-display text-title flex h-7 w-7 shrink-0 items-center justify-center rounded-full"

@@ -37,7 +37,7 @@
       sugerencias.
     </p>
 
-    <div class="flex flex-col gap-4">
+    <form class="flex flex-col gap-4" (submit)="$event.preventDefault(); onSubmit()">
       <div class="bg-card rounded-md px-5 py-4">
         <label for="feedback-message" class="font-body text-label text-muted-fg mb-2 block">
           Tu sugerencia
@@ -45,20 +45,33 @@
         <textarea
           id="feedback-message"
           rows="6"
-          [attr.maxlength]="maxLength"
           placeholder="Por ejemplo: me gustaría más variedad en las rutinas de la tarde…"
-          [value]="message()"
-          (input)="onMessageInput($event)"
+          [formField]="feedbackForm.message"
+          [attr.aria-invalid]="messageError() ? true : null"
+          [attr.aria-describedby]="
+            messageError()
+              ? 'feedback-message-error feedback-message-count'
+              : 'feedback-message-count'
+          "
           class="font-body text-body-md text-on-surface placeholder:text-muted-fg border-border focus:border-primary field-sizing-content w-full resize-none rounded-sm border bg-transparent p-3 transition-colors focus:outline-none"
         ></textarea>
-        <p class="font-body text-body-sm text-muted-fg mt-2 text-right">
-          {{ message().trim().length }}/{{ maxLength }}
+        @if (messageError(); as err) {
+          <p
+            id="feedback-message-error"
+            class="font-body text-body-sm text-error mt-2"
+            role="alert"
+          >
+            {{ err }}
+          </p>
+        }
+        <p id="feedback-message-count" class="font-body text-body-sm text-muted-fg mt-2 text-right">
+          {{ messageLength() }}/{{ maxLength }}
         </p>
       </div>
 
-      <app-button class="block w-full" [disabled]="!canSubmit()" (click)="submit()">
+      <app-button class="block w-full" type="submit" [disabled]="!canSubmit()">
         Enviar sugerencia
       </app-button>
-    </div>
+    </form>
   }
 </app-settings-subpage-shell>

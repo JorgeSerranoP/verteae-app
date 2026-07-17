@@ -1,4 +1,5 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
+import { FormField, form, submit } from '@angular/forms/signals';
 import { AppButtonLink } from '../../../../shared/components/button-link/button-link';
 import { APP_ROUTES } from '../../../../shared/constants/app-routes.constants';
 import { NotificationService } from '../../../../shared/services/notification.service';
@@ -8,7 +9,7 @@ import { UserService } from '../../../../shared/services/user.service';
 @Component({
   selector: 'app-settings-profile',
   templateUrl: './profile.html',
-  imports: [AppButtonLink],
+  imports: [AppButtonLink, FormField],
 })
 export class SettingsProfile {
   private readonly supabase = inject(SupabaseService);
@@ -26,21 +27,27 @@ export class SettingsProfile {
     return 'Cuenta vinculada';
   });
 
-  protected onNameChange(event: Event): void {
-    const value = (event.target as HTMLInputElement).value;
-    this.user.setName(value);
+  protected readonly model = signal({ name: this.user.name() });
+  protected readonly profileForm = form(this.model);
+
+  constructor() {
+    effect(() => {
+      this.user.setName(this.model().name);
+    });
   }
 
-  protected async onNameCommit(event: Event): Promise<void> {
-    const value = (event.target as HTMLInputElement).value;
-    this.user.setName(value);
+  protected onNameCommit(): void {
+    void submit(this.profileForm, async () => {
+      const name = this.model().name;
+      this.user.setName(name);
 
-    const { error } = await this.supabase.saveProfile({ name: this.user.name() || null });
-    if (error) {
-      this.notifications.supabaseError(error);
-      return;
-    }
+      const { error } = await this.supabase.saveProfile({ name: name || null });
+      if (error) {
+        this.notifications.supabaseError(error);
+        return;
+      }
 
-    this.notifications.success('Nombre guardado.');
+      this.notifications.success('Nombre guardado.');
+    });
   }
 }

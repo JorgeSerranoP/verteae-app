@@ -8,9 +8,8 @@
       <input
         id="settings-name"
         type="text"
-        [value]="user.name()"
-        (input)="onNameChange($event)"
-        (change)="onNameCommit($event)"
+        [formField]="profileForm.name"
+        (change)="onNameCommit()"
         placeholder="Tu nombre  "
         class="font-body text-body-md text-on-surface placeholder:text-muted-fg hover:border-border focus:border-primary field-sizing-content max-w-[20ch] min-w-[9ch] cursor-text border-b border-transparent bg-transparent text-right transition-colors focus:outline-none"
       />

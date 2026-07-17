@@ -61,7 +61,7 @@
         </p>
         <p class="font-body text-body-md text-muted-fg">
           Hemos enviado un enlace de verificación a
-          <span class="text-on-surface font-semibold">{{ email() }}</span
+          <span class="text-on-surface font-semibold">{{ model().email }}</span
           >. Al hacer clic, tu cuenta quedará vinculada automáticamente.
         </p>
       </div>
@@ -124,27 +124,39 @@
       </div>
 
       <!-- Magic link -->
-      <div class="bg-card rounded-md px-5">
-        <div class="py-4">
-          <label for="account-email" class="font-body text-label text-muted-fg mb-2 block">
-            Correo electrónico
-          </label>
-          <input
-            id="account-email"
-            type="email"
-            inputmode="email"
-            autocomplete="email"
-            placeholder="tu@email.com"
-            [value]="email()"
-            (input)="onEmailInput($event)"
-            class="font-body text-body-md text-on-surface placeholder:text-muted-fg border-border focus:border-primary w-full border-b bg-transparent pb-1 transition-colors focus:outline-none"
-          />
+      <form class="flex flex-col gap-4" (submit)="$event.preventDefault(); sendMagicLink()">
+        <div class="bg-card rounded-md px-5">
+          <div class="py-4">
+            <label for="account-email" class="font-body text-label text-muted-fg mb-2 block">
+              Correo electrónico
+            </label>
+            <input
+              id="account-email"
+              type="email"
+              inputmode="email"
+              autocomplete="email"
+              placeholder="tu@email.com"
+              [formField]="magicLinkForm.email"
+              [attr.aria-invalid]="emailError() ? true : null"
+              [attr.aria-describedby]="emailError() ? 'account-email-error' : null"
+              class="font-body text-body-md text-on-surface placeholder:text-muted-fg border-border focus:border-primary w-full border-b bg-transparent pb-1 transition-colors focus:outline-none"
+            />
+            @if (emailError(); as err) {
+              <p
+                id="account-email-error"
+                class="font-body text-body-sm text-error mt-2"
+                role="alert"
+              >
+                {{ err }}
+              </p>
+            }
+          </div>
         </div>
-      </div>
 
-      <app-button class="block w-full" [disabled]="!canSendMagicLink()" (click)="sendMagicLink()">
-        Enviar enlace mágico
-      </app-button>
+        <app-button class="block w-full" type="submit" [disabled]="!canSendMagicLink()">
+          Enviar enlace mágico
+        </app-button>
+      </form>
 
       <p class="font-body text-body-sm text-muted-fg text-center">
         Sin contraseñas. Recibirás un enlace en tu email para confirmar.

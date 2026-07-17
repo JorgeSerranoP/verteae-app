@@ -223,12 +223,13 @@
 - **Impacto.** Reduce dos templates a una iteración limpia y unifica accesibilidad (`role` + `aria-label`).
 - **Esfuerzo.** Bajo–Medio · **Prioridad.** ~~P2~~ cerrado.
 
-### FE-05 — Diálogos copian focus trap + Escape + restore focus
+### FE-05 — Diálogos copian focus trap + Escape + restore focus ✅
 
 - **Descripción.** `time-picker.ts` (104 LOC) e `instructions-sheet.ts` (89 LOC) repiten `viewChild('dialogPanel')`, `savedFocus`, `onDocumentKeydown`, `effect` para abrir/cerrar y `dialog.utils.ts`. Uno usa `inert` y elemento HTML `<dialog>`; el otro no.
+- **Hecho.** Directiva `[appDialog]` / `(appDialogClosed)` en `shared/directives/dialog.directive.ts` (`AppDialog`): Escape + focus trap + restore focus. Consumida por `time-picker` e `instructions-sheet`. Sheet de instrucciones con `aria-labelledby` + `aria-describedby`.
 - **Evidencia.** Front §2.4.
-- **Impacto.** Una `Directive [appDialog]` (o el elemento nativo `<dialog>` / Popover API) encapsularía open/close + focus + Escape + body-scroll-lock con UX/a11y consistentes.
-- **Esfuerzo.** Medio · **Prioridad.** P2.
+- **Impacto.** Una `Directive [appDialog]` encapsula open/close + focus + Escape con UX/a11y consistentes.
+- **Esfuerzo.** Medio · **Prioridad.** ~~P2~~ cerrado.
 
 ### FE-06 — Componentes con instantáneas de `new Date()` que nunca se refrescan
 
@@ -251,12 +252,13 @@
 - **Impacto.** Precisión del workout (sesiones largas). Anclar a `Date.now()` (drift-free) y `requestAnimationFrame` cuando esté visible.
 - **Esfuerzo.** Bajo · **Prioridad.** P2.
 
-### FE-09 — Adoptar Reactive Forms o Signal Forms (Angular 21) en lugar del patrón ad-hoc
+### FE-09 — Adoptar Reactive Forms o Signal Forms (Angular 21) en lugar del patrón ad-hoc ✅
 
 - **Descripción.** `account-link.ts`, `feedback.ts`, `settings/profile.ts` usan `(input)="handler($event)"` con `(event.target as HTMLInputElement).value`, regex inline (email), validación duplicada (longitud de feedback definida en `canSubmit` y revalidada en `submit()`), y mensajes en signals manuales. Ni un solo `<form>` semántico → sin submit por Enter, sin `aria-invalid`/`aria-describedby`, sin `Validators.email`.
+- **Hecho.** Signal Forms (`@angular/forms/signals`: `form`, `FormField`, `submit`, `email`, `required`, `maxLength`, `validate`) en `account-link`, `feedback` y `settings/profile`. Formularios semánticos con `type="submit"`, errores con `aria-invalid` / `aria-describedby`.
 - **Evidencia.** Arch §7.4, Front §3.3, §8.1, §8.2, §8.3, §15.2.
-- **Impacto.** Convención fuerte de usabilidad; mejora a11y y reduce código duplicado. Inversión-recompensa razonable dada la cantidad de inputs futuros.
-- **Esfuerzo.** Medio · **Prioridad.** P1.
+- **Impacto.** Convención fuerte de usabilidad; mejora a11y y reduce código duplicado.
+- **Esfuerzo.** Medio · **Prioridad.** ~~P1~~ cerrado.
 
 ### FE-10 — Sub-componente: `RoutineSessionExerciseTile` mezcla 3 vistas (113 LOC)
 
@@ -591,12 +593,13 @@
 - **Impacto.** WCAG 1.4.3 (Contrast Minimum) / 1.4.11 (Non-text Contrast).
 - **Esfuerzo.** Bajo (audit) · **Prioridad.** P2.
 
-### A11Y-07 — `aria-labelledby` / `aria-describedby` en modales
+### A11Y-07 — `aria-labelledby` / `aria-describedby` en modales ✅
 
 - **Descripción.** `time-picker.html` tiene `aria-labelledby="time-picker-title"` (bien). `instructions-sheet` no documenta `aria-labelledby`/`aria-describedby` claros. Parte del refactor de FE-05.
+- **Hecho.** `instructions-sheet` con `aria-labelledby="instructions-title"` y `aria-describedby="instructions-meta"`; cerrado junto a FE-05.
 - **Evidencia.** Front §9.7.
 - **Impacto.** Pequeño.
-- **Esfuerzo.** Bajo · **Prioridad.** P3.
+- **Esfuerzo.** Bajo · **Prioridad.** ~~P3~~ cerrado.
 
 > _Notas a11y informativas_: `<details name="faq">` y `interpolate-size: allow-keywords` requieren Chrome 129+/Safari 18.2+; el fallback es ausencia de animación, sin romper la interacción. Etiqueta `X` para Miércoles está bien gestionada con `aria-label` completo.
 
@@ -679,7 +682,7 @@ Ordenados combinando **impacto en el usuario** + **riesgo técnico** + **quick w
 | 4   | ~~**A11Y-01** — Skip link + `tabindex="-1"` en `<main>` + focus management post-navegación~~ ✅ | Accesibilidad   | Bajo       | ~~P1~~    | Falla WCAG 2.4.1; trivial de aplicar.                         |
 | 5   | ~~**ARCH-04** — Banner de update SW en vez de `reload()` automático~~ ✅                        | Arquitectura    | Bajo       | ~~P1~~    | Evita perder input in-flight al desplegar.                    |
 | 6   | **BACK-01** — Generar tipos `Database` con Supabase CLI                                         | Backend         | Bajo       | P1        | Tipado E2E; elimina casts `as ProfileData`.                   |
-| 7   | **FE-09** — Reactive Forms o Signal Forms en inputs                                             | Frontend        | Medio      | P1        | Validación, ARIA y submit nativo en formularios.              |
+| 7   | ~~**FE-09** — Reactive Forms o Signal Forms en inputs~~ ✅                                      | Frontend        | Medio      | ~~P1~~    | Validación, ARIA y submit nativo en formularios.              |
 | 8   | **FE-07** — `OnPush` por defecto y planificar Zoneless                                          | Frontend        | Medio      | P1        | Rendimiento; prerequisito tras FE-08 (timers).                |
 | 9   | ~~**A11Y-02** — Estados que solo se distinguen por color~~ ✅                                   | Accesibilidad   | Bajo       | ~~P1~~    | WCAG 1.4.1; calendarios y rutina recomendada.                 |
 
@@ -694,7 +697,7 @@ Ejecutar antes de cualquier refactor estructural:
 - **INFRA-03 (parcial)** — Arreglar `app.spec.ts` (mock `matchMedia`), añadir tests a `calendar.utils` / `exercise.utils` / `progress.service`; luego activar `npm test` en `ci.yml`.
 - **FE-06** — `TimeService.now` compartido y actualizado por minuto.
 - ~~**FE-03** — `SettingsLinkRow` para filas con chevron en ajustes.~~ ✅
-- **FE-09 (parcial)** — Envolver `feedback` y `account-link` en `<form>` con `type="submit"`.
+- ~~**FE-09** — Signal Forms en `account-link`, `feedback` y `settings/profile`.~~ ✅
 - **SEO-02** — Página 404 dedicada en vez de redirect.
 - ~~**SEO-03** — `og-image.png` 1200×630.~~ ✅
 - ~~**SEO-04** — JSON-LD solo dinámico.~~ ✅
@@ -706,9 +709,9 @@ Inversiones grandes que cambian la trayectoria del proyecto:
 
 1. **ARCH-02 — Romper `SupabaseService` en repositorios por agregado** (`AuthService`, `ProfileRepository`, `SessionRepository`, `SuggestionsService`, `PushSubscriptionRepository`). Habilita testing, observabilidad por dominio y la sustitución futura del backend.
 2. **ARCH-03 + ARCH-05 — Capa Repository + `persistentSignal`** con política _write-through_ / cola offline. Elimina la duplicación de los 3 servicios persistidos y abre la puerta a comportamiento offline real.
-3. **FE-09 — Adoptar Reactive Forms o Signal Forms (Angular 21)** en todos los inputs, con validadores reutilizables, ARIA y submit nativo. Hoy el patrón ad-hoc genera deuda en cada nueva pantalla.
+3. ~~**FE-09 — Adoptar Signal Forms (Angular 21)**~~ ✅ en `account-link`, `feedback` y `settings/profile` (`form` + `FormField` + validadores + submit nativo).
 4. **FE-07 — Roadmap a Zoneless + OnPush universal** + uso de `resource()` / `linkedSignal` (STATE-04) para estado remoto. Mejora rendimiento y madurez técnica; orden seguro: timers → OnPush → zoneless.
-5. **Sistema de componentes presentacionales reutilizables**: ~~`<app-calendar-day>` (FE-04)~~ ✅, ~~`<app-button>` con projection (FE-02)~~, `[appDialog]` (FE-05), ~~`<app-settings-link-row>` (FE-03)~~. (`<app-nav-tab>` cerrado en FE-01.)
+5. **Sistema de componentes presentacionales reutilizables**: ~~`<app-calendar-day>` (FE-04)~~ ✅, ~~`<app-button>` con projection (FE-02)~~, ~~`[appDialog]` (FE-05)~~ ✅, ~~`<app-settings-link-row>` (FE-03)~~. (`<app-nav-tab>` cerrado en FE-01.)
 6. **TYPE-01 + TYPE-02 + BACK-01 — Tipado E2E**: tipos `Database` generados por CLI + validación runtime con Zod/Valibot (o equivalente) en payloads de Supabase y blobs de `localStorage`.
 7. **ARCH-09 + ARCH-10 — Capa de dominio explícita y reorganización de `shared/` por contexto**. Solo si el roadmap contempla multi-tenant / social / equipo.
 8. **SEO-01 — SSR / prerender de landing + `/onboarding`** con `@angular/ssr`. Solo si captar tráfico desde Google es prioridad de negocio.

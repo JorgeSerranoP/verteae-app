@@ -1,8 +1,8 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { disabled, email, FormField, form, required, submit } from '@angular/forms/signals';
 import { AppButton } from '../../../shared/components/button/button';
 import { AppButtonLink } from '../../../shared/components/button-link/button-link';
 import { APP_ROUTES } from '../../../shared/constants/app-routes.constants';
-import { EMAIL_REGEX } from '../../../shared/constants/validation.constants';
 import { NotificationService } from '../../../shared/services/notification.service';
 import { SupabaseService } from '../../../shared/services/supabase.service';
 import { SettingsSubpageShell } from '../components/subpage-shell/subpage-shell';
@@ -11,7 +11,7 @@ type Step = 'form' | 'pending';
 
 @Component({
   selector: 'app-settings-account-link',
-  imports: [AppButton, AppButtonLink, SettingsSubpageShell],
+  imports: [AppButton, AppButtonLink, FormField, SettingsSubpageShell],
   templateUrl: './account-link.html',
 })
 export class SettingsAccountLink {
@@ -24,16 +24,24 @@ export class SettingsAccountLink {
   protected readonly isLinked = computed(() => !this.supabase.isAnonymous());
 
   protected readonly step = signal<Step>('form');
-  protected readonly email = signal<string>('');
   protected readonly isLoading = signal<boolean>(false);
 
+  protected readonly model = signal({ email: '' });
+  protected readonly magicLinkForm = form(this.model, (p) => {
+    required(p.email, { message: 'Introduce tu correo' });
+    email(p.email, { message: 'Introduce un correo válido' });
+    disabled(p.email, () => this.isLoading());
+  });
+
   protected readonly canSendMagicLink = computed(
-    () => EMAIL_REGEX.test(this.email()) && !this.isLoading(),
+    () => this.magicLinkForm().valid() && !this.isLoading(),
   );
 
-  protected onEmailInput(event: Event): void {
-    this.email.set((event.target as HTMLInputElement).value.trim());
-  }
+  protected readonly emailError = computed(() => {
+    const field = this.magicLinkForm.email();
+    if (!field.touched() || field.valid()) return null;
+    return field.errors()[0]?.message ?? 'Correo no válido';
+  });
 
   protected async signInWithGoogle(): Promise<void> {
     this.isLoading.set(true);
@@ -44,21 +52,21 @@ export class SettingsAccountLink {
     }
   }
 
-  protected async sendMagicLink(): Promise<void> {
-    if (!this.canSendMagicLink()) return;
-
-    const email = this.email();
-    this.isLoading.set(true);
-    const { error } = await this.supabase.linkWithMagicLink(email);
-    this.isLoading.set(false);
-    if (error) {
-      this.notifications.supabaseError(error);
-    } else {
+  protected sendMagicLink(): void {
+    void submit(this.magicLinkForm, async () => {
+      const address = this.model().email.trim();
+      this.isLoading.set(true);
+      const { error } = await this.supabase.linkWithMagicLink(address);
+      this.isLoading.set(false);
+      if (error) {
+        this.notifications.supabaseError(error);
+        return;
+      }
       this.step.set('pending');
-    }
+    });
   }
 
-  protected async resend(): Promise<void> {
-    await this.sendMagicLink();
+  protected resend(): void {
+    this.sendMagicLink();
   }
 }

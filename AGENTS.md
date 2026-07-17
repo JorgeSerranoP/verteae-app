@@ -113,8 +113,9 @@ Use `app-settings-subpage-shell` (`title`, optional `subtitle`) to wrap deep-pag
 | `app-install-sheet`             | `showNav` (optional)                                                                                                                                    | PWA install nudge; driven by `InstallService`        |
 | `app-install-instructions`      | — (reads `InstallService.instructionsOpen`)                                                                                                             | Modal with iOS/Android install steps                 |
 | `app-reminder-preferences-card` | `enabled`, `time`, `activeDays` (required); `showPermissionDenied`, `installHint`; emits `enabledChange`, `timeChange`, `dayToggle`, `installHintClick` | Reminder toggle + time + days; onboarding & settings |
+| `[appDialog]`                   | `appDialog` (open boolean), emits `appDialogClosed`                                                                                                     | Focus trap + Escape + restore focus on modal panels  |
 
-## User feedback (toasts)
+**Forms:** prefer Signal Forms (`@angular/forms/signals`: `form`, `FormField`, `submit`, validators) for new inputs — see `settings/account-link`, `settings/feedback`, `settings/components/profile`.
 
 `NotificationService` (`src/app/shared/services/notification.service.ts`) is the single entry point for transient UI feedback:
 

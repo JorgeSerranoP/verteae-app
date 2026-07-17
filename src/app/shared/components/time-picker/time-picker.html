@@ -1,6 +1,5 @@
 <!-- Chip trigger -->
 <button
-  #triggerBtn
   type="button"
   (click)="open()"
   [attr.aria-label]="triggerLabel()"
@@ -23,7 +22,8 @@
 
   <!-- Sheet panel -->
   <div
-    #dialogPanel
+    [appDialog]="isOpen()"
+    (appDialogClosed)="close()"
     role="dialog"
     aria-modal="true"
     aria-labelledby="time-picker-title"
