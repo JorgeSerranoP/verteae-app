@@ -1,0 +1,7 @@
+@if (state() === 'empty') {
+  <div class="h-9 w-9" aria-hidden="true"></div>
+} @else {
+  <div role="img" [attr.aria-label]="ariaLabel()" [class]="cellClass()">
+    <span [class]="textClass()" aria-hidden="true">{{ dateNum() }}</span>
+  </div>
+}

@@ -7,14 +7,19 @@
   [attr.aria-current]="recommended() ? 'true' : null"
 >
   <div class="flex flex-1 flex-col gap-1 text-left">
-    <p
-      class="font-display text-title transition-colors duration-150"
-      [class.text-primary]="recommended()"
-      [class.font-semibold]="recommended()"
-      [class.text-on-surface]="!recommended()"
-    >
-      {{ routine().name }}
-    </p>
+    <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+      <p
+        class="font-display text-title transition-colors duration-150"
+        [class.text-primary]="recommended()"
+        [class.font-semibold]="recommended()"
+        [class.text-on-surface]="!recommended()"
+      >
+        {{ routine().name }}
+      </p>
+      @if (recommended()) {
+        <span class="font-body text-label text-primary font-semibold">Recomendada</span>
+      }
+    </div>
     <p class="text-body-sm text-muted-fg">{{ routine().description }}</p>
     <p class="text-label text-muted-fg mt-2">
       {{ routine().exercises.length }} ejercicios · ~{{ estimatedMinutes() }} min

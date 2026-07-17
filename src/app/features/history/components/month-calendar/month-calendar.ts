@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { CalendarDayCell } from '../../../../shared/components/calendar-day/calendar-day';
 import { WEEKDAY_LABELS } from '../../../../shared/constants/calendar.constants';
 import { CalendarDay } from '../../../../shared/models/progress.model';
 import { ProgressService } from '../../../../shared/services/progress.service';
@@ -10,6 +11,7 @@ import {
 
 @Component({
   selector: 'app-history-month-calendar',
+  imports: [CalendarDayCell],
   templateUrl: './month-calendar.html',
 })
 export class HistoryMonthCalendar {

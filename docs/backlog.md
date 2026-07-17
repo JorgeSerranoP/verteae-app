@@ -214,12 +214,14 @@
 - **Impacto.** Consistencia visual, posibilidad de añadir flecha animada / estado disabled en un único punto.
 - **Esfuerzo.** Bajo · **Prioridad.** ~~P2~~ cerrado.
 
-### FE-04 — Calendarios mensual y semanal: 5 ramas `@if/@else if` por estado
+### FE-04 — Calendarios mensual y semanal: 5 ramas `@if/@else if` por estado ✅
 
+- **Estado.** Cerrado (2026-07-17).
 - **Descripción.** `month-calendar.html` y `week-calendar.html` duplican el bloque `<div role="img">…<span>` para cada estado (`complete`, `today-complete`, `today`, `pending`, `future/empty`). Anti-patrón de "HTML como mapa de estilos". Un `<app-calendar-day [state]>` con un `Record<DayState, string>` unifica ambos templates.
+- **Hecho.** `<app-calendar-day>` (`CalendarDayCell`) con mapas `CELL_CLASS` / `TEXT_CLASS`; week + month consumen el componente.
 - **Evidencia.** Front §2.3.
 - **Impacto.** Reduce dos templates a una iteración limpia y unifica accesibilidad (`role` + `aria-label`).
-- **Esfuerzo.** Bajo–Medio · **Prioridad.** P2.
+- **Esfuerzo.** Bajo–Medio · **Prioridad.** ~~P2~~ cerrado.
 
 ### FE-05 — Diálogos copian focus trap + Escape + restore focus
 
@@ -548,12 +550,14 @@
 - **Impacto.** **Pieza mínima de a11y para AA.** Trivial.
 - **Esfuerzo.** Bajo · **Prioridad.** ~~P1~~ cerrado.
 
-### A11Y-02 — Estados que solo se distinguen por color (calendarios + rutina recomendada)
+### A11Y-02 — Estados que solo se distinguen por color (calendarios + rutina recomendada) ✅
 
+- **Estado.** Cerrado (2026-07-17).
 - **Descripción.** `routine-tile.html` resalta la rutina recomendada solo con `border-primary` + `text-primary` (más `aria-current="true"`). En calendarios, "completado vs pendiente" es solo color. WCAG 1.4.1 (Use of color) prohíbe transmitir información solo por color.
+- **Hecho.** Etiqueta visible **Recomendada** en `routine-tile` (y Home). Calendarios: sin icono extra; el estado ya va en `aria-label` (`getCalendarDayAriaLabel`: «completado», «pendiente», etc.) + círculo relleno vs número solo (forma, no solo color).
 - **Evidencia.** Front §9.2.
 - **Impacto.** Añadir etiqueta ("Recomendada") o icono check da dual coding visual/textual.
-- **Esfuerzo.** Bajo · **Prioridad.** P1.
+- **Esfuerzo.** Bajo · **Prioridad.** ~~P1~~ cerrado.
 
 ### A11Y-03 — Política uniforme `aria-hidden="true"` en SVGs decorativos ✅
 
@@ -677,7 +681,7 @@ Ordenados combinando **impacto en el usuario** + **riesgo técnico** + **quick w
 | 6   | **BACK-01** — Generar tipos `Database` con Supabase CLI                                         | Backend         | Bajo       | P1        | Tipado E2E; elimina casts `as ProfileData`.                   |
 | 7   | **FE-09** — Reactive Forms o Signal Forms en inputs                                             | Frontend        | Medio      | P1        | Validación, ARIA y submit nativo en formularios.              |
 | 8   | **FE-07** — `OnPush` por defecto y planificar Zoneless                                          | Frontend        | Medio      | P1        | Rendimiento; prerequisito tras FE-08 (timers).                |
-| 9   | **A11Y-02** — Estados que solo se distinguen por color                                          | Accesibilidad   | Bajo       | P1        | WCAG 1.4.1; calendarios y rutina recomendada.                 |
+| 9   | ~~**A11Y-02** — Estados que solo se distinguen por color~~ ✅                                   | Accesibilidad   | Bajo       | ~~P1~~    | WCAG 1.4.1; calendarios y rutina recomendada.                 |
 
 ### 10.2 Quick wins (alto impacto, bajo esfuerzo)
 
@@ -704,7 +708,7 @@ Inversiones grandes que cambian la trayectoria del proyecto:
 2. **ARCH-03 + ARCH-05 — Capa Repository + `persistentSignal`** con política _write-through_ / cola offline. Elimina la duplicación de los 3 servicios persistidos y abre la puerta a comportamiento offline real.
 3. **FE-09 — Adoptar Reactive Forms o Signal Forms (Angular 21)** en todos los inputs, con validadores reutilizables, ARIA y submit nativo. Hoy el patrón ad-hoc genera deuda en cada nueva pantalla.
 4. **FE-07 — Roadmap a Zoneless + OnPush universal** + uso de `resource()` / `linkedSignal` (STATE-04) para estado remoto. Mejora rendimiento y madurez técnica; orden seguro: timers → OnPush → zoneless.
-5. **Sistema de componentes presentacionales reutilizables**: `<app-calendar-day>` (FE-04), ~~`<app-button>` con projection (FE-02)~~, `[appDialog]` (FE-05), ~~`<app-settings-link-row>` (FE-03)~~. (`<app-nav-tab>` cerrado en FE-01.)
+5. **Sistema de componentes presentacionales reutilizables**: ~~`<app-calendar-day>` (FE-04)~~ ✅, ~~`<app-button>` con projection (FE-02)~~, `[appDialog]` (FE-05), ~~`<app-settings-link-row>` (FE-03)~~. (`<app-nav-tab>` cerrado en FE-01.)
 6. **TYPE-01 + TYPE-02 + BACK-01 — Tipado E2E**: tipos `Database` generados por CLI + validación runtime con Zod/Valibot (o equivalente) en payloads de Supabase y blobs de `localStorage`.
 7. **ARCH-09 + ARCH-10 — Capa de dominio explícita y reorganización de `shared/` por contexto**. Solo si el roadmap contempla multi-tenant / social / equipo.
 8. **SEO-01 — SSR / prerender de landing + `/onboarding`** con `@angular/ssr`. Solo si captar tráfico desde Google es prioridad de negocio.

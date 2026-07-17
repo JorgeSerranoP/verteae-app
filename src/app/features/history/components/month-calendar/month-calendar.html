@@ -62,59 +62,7 @@
   <div class="grid grid-cols-7 gap-1" role="grid" [attr.aria-label]="monthLabel()">
     @for (day of monthDays(); track $index) {
       <div class="flex justify-center" role="gridcell">
-        @if (day.state === 'empty') {
-          <div class="h-9 w-9" aria-hidden="true"></div>
-        } @else if (day.state === 'complete') {
-          <div
-            role="img"
-            [attr.aria-label]="day.ariaLabel"
-            class="bg-primary flex h-9 w-9 items-center justify-center rounded-full"
-          >
-            <span class="font-body text-label text-primary-fg font-semibold" aria-hidden="true">{{
-              day.dateNum
-            }}</span>
-          </div>
-        } @else if (day.state === 'today-complete') {
-          <div
-            role="img"
-            [attr.aria-label]="day.ariaLabel"
-            class="bg-primary ring-primary ring-offset-neutral flex h-9 w-9 items-center justify-center rounded-full ring-1 ring-offset-2"
-          >
-            <span class="font-body text-label text-primary-fg font-semibold" aria-hidden="true">{{
-              day.dateNum
-            }}</span>
-          </div>
-        } @else if (day.state === 'today') {
-          <div
-            role="img"
-            [attr.aria-label]="day.ariaLabel"
-            class="border-primary flex h-9 w-9 items-center justify-center rounded-full border-2"
-          >
-            <span class="font-body text-label text-primary font-semibold" aria-hidden="true">{{
-              day.dateNum
-            }}</span>
-          </div>
-        } @else if (day.state === 'pending') {
-          <div
-            role="img"
-            [attr.aria-label]="day.ariaLabel"
-            class="flex h-9 w-9 items-center justify-center"
-          >
-            <span class="font-body text-label text-on-surface" aria-hidden="true">{{
-              day.dateNum
-            }}</span>
-          </div>
-        } @else {
-          <div
-            role="img"
-            [attr.aria-label]="day.ariaLabel"
-            class="flex h-9 w-9 items-center justify-center"
-          >
-            <span class="font-body text-label text-muted-fg" aria-hidden="true">{{
-              day.dateNum
-            }}</span>
-          </div>
-        }
+        <app-calendar-day [state]="day.state" [dateNum]="day.dateNum" [ariaLabel]="day.ariaLabel" />
       </div>
     }
   </div>
