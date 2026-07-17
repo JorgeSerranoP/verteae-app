@@ -8,7 +8,9 @@ import { environment } from '../../../environments/environment';
 import {
   SEO_BRAND,
   SEO_DEFAULTS,
+  SEO_OG_IMAGE_HEIGHT,
   SEO_OG_IMAGE_PATH,
+  SEO_OG_IMAGE_WIDTH,
   SEO_ROUTE_CONFIG,
   type RouteSeoConfig,
 } from '../seo/seo.constants';
@@ -65,6 +67,8 @@ export class SeoService {
     this.setMetaTag('property', 'og:site_name', SEO_BRAND);
     this.setMetaTag('property', 'og:locale', 'es_ES');
     this.setMetaTag('property', 'og:image', ogImage);
+    this.setMetaTag('property', 'og:image:width', String(SEO_OG_IMAGE_WIDTH));
+    this.setMetaTag('property', 'og:image:height', String(SEO_OG_IMAGE_HEIGHT));
     this.setMetaTag('property', 'og:image:alt', `${SEO_BRAND} — app de postura y movilidad`);
 
     this.setMetaTag('name', 'twitter:card', 'summary_large_image');

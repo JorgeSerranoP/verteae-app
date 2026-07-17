@@ -40,12 +40,12 @@
 - **Impacto.** Detecta automáticamente muchos de los problemas listados (selectores, outputs nativos, accesibilidad básica de plantillas, lifecycle hooks).
 - **Esfuerzo.** Bajo · **Prioridad.** ~~P0~~ cerrado.
 
-### INFRA-02 — Pipeline mínima de CI (`format:check`, `lint`, `build`) ✅
+### INFRA-02 — Pipeline mínima de CI (`format:check`, `lint`) ✅
 
-- **Estado.** Hecho (2026-06-28). Tests omitidos de forma explícita hasta **INFRA-03**.
-- **Descripción.** Workflow `.github/workflows/ci.yml`: dispara en `push` y `pull_request` a `main`; job único `verify` con `npm ci` → `format:check` → `lint` → `build`. Secrets de repositorio `SUPABASE_URL` y `SUPABASE_ANON_KEY`. Flujo actual del proyecto: push directo a `main` (solo dev); CI como red de seguridad paralela a Vercel.
+- **Estado.** Hecho (2026-06-28). Tests omitidos de forma explícita hasta **INFRA-03**; build solo en Vercel (no en CI).
+- **Descripción.** Workflow `.github/workflows/ci.yml`: dispara en `push` y `pull_request` a `main`; job `verify` con `npm ci` → `format:check` → `lint`. Job `bump` (solo push a `main`) auto-incrementa PATCH. Flujo actual del proyecto: push directo a `main` (solo dev); CI como red de seguridad paralela a Vercel.
 - **Evidencia.** Arch §6.5.
-- **Impacto.** Las convenciones de `AGENTS.md` (formato, lint, build) se verifican en cada push a `main`. Añadir `npm test` cuando **INFRA-03** deje la suite en verde.
+- **Impacto.** Las convenciones de `AGENTS.md` (formato, lint) se verifican en cada push a `main`. Añadir `npm test` cuando **INFRA-03** deje la suite en verde. Build de producción corre en Vercel con env vars propias.
 - **Esfuerzo.** Bajo · **Prioridad.** ~~P0~~ cerrado (pendiente incluir tests).
 
 ### INFRA-03 — Resucitar tests (Vitest) — spec único roto, cobertura mínima
@@ -74,13 +74,14 @@
 - **Impacto.** ~2 MB innecesarios en cada deploy y en cache del Service Worker; ruido en `node_modules`. Borrar o usar de verdad.
 - **Esfuerzo.** Bajo · **Prioridad.** P1.
 
-### INFRA-06 — Sincronizar `AGENTS.md` con el código real
+### INFRA-06 — Sincronizar `AGENTS.md` con el código real ✅
 
-- **Estado.** Parcial (2026-07-01): corregidos `ThemeService` vs `app.ts`, PWA reload, toasts/`NotificationService`, versioning SemVer, flujos destructivos y errores Supabase.
+- **Estado.** Cerrado (2026-07-17).
 - **Descripción.** `AGENTS.md` tenía deriva (effects en `app.ts`, "prompt" en `VERSION_READY`, sin documentar toasts). Mantener alineado tras cambios de arquitectura.
+- **Hecho.** Sincronizado con código real: `SeoService`, `InstallService`, `align.install`, componentes PWA/install, utils y constants faltantes, excepción documentada en shell de `/routine`. Runbook de deploy extraído a [`DEPLOYMENT.md`](../DEPLOYMENT.md) en raíz; `AGENTS.md` adelgazado (~280 líneas operativas).
 - **Evidencia.** Arch §6.11.
-- **Impacto.** Documentación de referencia para humanos y agentes dando seguridad falsa.
-- **Esfuerzo.** Bajo · **Prioridad.** P3.
+- **Impacto.** Documentación de referencia para humanos y agentes ya no da seguridad falsa.
+- **Esfuerzo.** Bajo · **Prioridad.** ~~P3~~ cerrado.
 
 ### INFRA-07 — `ngsw-config.json` con placeholder `example.supabase.co`
 
@@ -466,7 +467,7 @@
 - **Descripción implementada.**
   - `vercel.json`: regla global `/(.*)` con `Content-Security-Policy` (enforce), `Strict-Transport-Security` (`max-age=31536000; includeSubDomains`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (APIs no usadas bloqueadas), `X-Frame-Options: DENY`. Reglas `Cache-Control` PWA sin cambios.
   - CSP: `script-src 'self' blob:`; `style-src 'self' 'unsafe-inline'`; `connect-src` con Supabase (`https://*.supabase.co`) y push (FCM, Mozilla, Apple); `frame-ancestors 'none'`.
-  - JSON-LD: `public/webapp.schema.json` + `SeoService` con URLs `blob:` (sin scripts inline).
+  - JSON-LD: solo `SeoService` (`blob:` URLs, sin scripts inline; sin `webapp.schema.json` estático — ver SEO-04).
   - Build: `inlineCritical: false` en `angular.json` (elimina `<link onload="…">` de Beasties incompatible con CSP estricta en scripts).
 - **Evidencia original.** Arch §6.8, Front §15.1.
 - **Esfuerzo.** Bajo–Medio · **Prioridad.** ~~P1~~.
@@ -539,12 +540,14 @@
 
 ## 7. Accesibilidad
 
-### A11Y-01 — Skip link "Saltar al contenido" + focus management post-navegación
+### A11Y-01 — Skip link "Saltar al contenido" + focus management post-navegación ✅
 
+- **Estado.** Cerrado (2026-07-17).
 - **Descripción.** `app.html` declara `<main id="main-content">` pero (a) no hay `<a class="skip-link" href="#main-content">`, (b) `<main>` no tiene `tabindex="-1"` para foco programático, (c) tras `NavigationEnd` el foco no se mueve al `<h1>`/`<main>` (queda donde estaba, típicamente en un botón ya desmontado). El usuario de teclado debe atravesar la nav bar (4 tabs) cada vez. Falla criterio WCAG 2.4.1 (Bypass blocks) y patrón APG para SPA.
+- **Hecho.** Skip link "Saltar al contenido" (primer foco; `sr-only` → visible al focus). `<main id="main-content" tabindex="-1">`. Tras cada `NavigationEnd` (salvo la carga inicial) se enfoca el primer `h1` o, si no hay, `<main>` vía `afterNextRender`.
 - **Evidencia.** Front §9.1, §9.3, §9.4.
 - **Impacto.** **Pieza mínima de a11y para AA.** Trivial.
-- **Esfuerzo.** Bajo · **Prioridad.** P1.
+- **Esfuerzo.** Bajo · **Prioridad.** ~~P1~~ cerrado.
 
 ### A11Y-02 — Estados que solo se distinguen por color (calendarios + rutina recomendada)
 
@@ -612,19 +615,23 @@
 - **Impacto.** Indexación correcta + UX en deep links rotos.
 - **Esfuerzo.** Bajo · **Prioridad.** P2.
 
-### SEO-03 — Generar `og-image.png` 1200×630 con branding
+### SEO-03 — Generar `og-image.png` 1200×630 con branding ✅
 
+- **Estado.** Cerrado (2026-07-17).
 - **Descripción.** `og:image` apunta hoy a `/android-chrome-512x512.png` (15 KB, cuadrada). Las recomendaciones OG/Twitter son 1200×630 (1.91:1). Previews en X/Telegram/Slack salen recortadas.
+- **Hecho.** `public/og-image.png` 1200×630 (logo + “Align” + claim) generado en `scripts/generate-icons.mjs`. `SEO_OG_IMAGE_PATH` / width / height; meta `og:image` + `twitter:image` en `index.html` y `SeoService`.
 - **Evidencia.** Front §10.3.
 - **Impacto.** CTR al compartir; importa si se promociona la app en redes.
-- **Esfuerzo.** Bajo · **Prioridad.** P2.
+- **Esfuerzo.** Bajo · **Prioridad.** ~~P2~~ cerrado.
 
-### SEO-04 — Eliminar JSON-LD duplicado (estático en `index.html` + dinámico en `SeoService`)
+### SEO-04 — Eliminar JSON-LD duplicado (estático en `index.html` + dinámico en `SeoService`) ✅
 
+- **Estado.** Cerrado (2026-07-17).
 - **Descripción.** `index.html:47-64` incluye un `WebApplication` schema; `SeoService.updateStructuredData` crea otro con `id="align-structured-data"`. Dos scripts JSON-LD en producción ⇒ ruido. Dejar solo el dinámico (o solo el estático) y validar con Rich Results Test.
+- **Hecho.** Solo dinámico: eliminado el `<script>` de `index.html` y `public/webapp.schema.json`. `SeoService` crea/actualiza el único JSON-LD (`id="align-structured-data"`, `blob:` para CSP).
 - **Evidencia.** Front §10.2.
 - **Impacto.** Limpieza SEO técnico.
-- **Esfuerzo.** Bajo · **Prioridad.** P3.
+- **Esfuerzo.** Bajo · **Prioridad.** ~~P3~~ cerrado.
 
 ### SEO-05 — `theme-color` con `media="(prefers-color-scheme: dark)"` ✅
 
@@ -661,23 +668,23 @@
 
 Ordenados combinando **impacto en el usuario** + **riesgo técnico** + **quick wins primero** (solo ítems abiertos):
 
-| #   | Ítem                                                                                     | Categoría       | Esfuerzo   | Prioridad | Por qué                                                       |
-| --- | ---------------------------------------------------------------------------------------- | --------------- | ---------- | --------- | ------------------------------------------------------------- |
-| 1   | **INFRA-03** — Resucitar tests (spec roto, ampliar cobertura, activar CI)                | Infraestructura | Medio      | P0        | `app.spec.ts` roto; sin red de seguridad en CI.               |
-| 2   | ~~**SEC-01** — Cabeceras de seguridad (CSP, etc.) en `vercel.json`~~ ✅                  | Seguridad       | Bajo–Medio | ~~P1~~    | Postura de seguridad y Lighthouse, coste runtime cero.        |
-| 3   | **ARCH-02** — Romper `SupabaseService` en repositorios                                   | Arquitectura    | Medio      | P1        | Habilita testing, observabilidad y tipado generado (BACK-01). |
-| 4   | **A11Y-01** — Skip link + `tabindex="-1"` en `<main>` + focus management post-navegación | Accesibilidad   | Bajo       | P1        | Falla WCAG 2.4.1; trivial de aplicar.                         |
-| 5   | ~~**ARCH-04** — Banner de update SW en vez de `reload()` automático~~ ✅                 | Arquitectura    | Bajo       | ~~P1~~    | Evita perder input in-flight al desplegar.                    |
-| 6   | **BACK-01** — Generar tipos `Database` con Supabase CLI                                  | Backend         | Bajo       | P1        | Tipado E2E; elimina casts `as ProfileData`.                   |
-| 7   | **FE-09** — Reactive Forms o Signal Forms en inputs                                      | Frontend        | Medio      | P1        | Validación, ARIA y submit nativo en formularios.              |
-| 8   | **FE-07** — `OnPush` por defecto y planificar Zoneless                                   | Frontend        | Medio      | P1        | Rendimiento; prerequisito tras FE-08 (timers).                |
-| 9   | **A11Y-02** — Estados que solo se distinguen por color                                   | Accesibilidad   | Bajo       | P1        | WCAG 1.4.1; calendarios y rutina recomendada.                 |
+| #   | Ítem                                                                                            | Categoría       | Esfuerzo   | Prioridad | Por qué                                                       |
+| --- | ----------------------------------------------------------------------------------------------- | --------------- | ---------- | --------- | ------------------------------------------------------------- |
+| 1   | **INFRA-03** — Resucitar tests (spec roto, ampliar cobertura, activar CI)                       | Infraestructura | Medio      | P0        | `app.spec.ts` roto; sin red de seguridad en CI.               |
+| 2   | ~~**SEC-01** — Cabeceras de seguridad (CSP, etc.) en `vercel.json`~~ ✅                         | Seguridad       | Bajo–Medio | ~~P1~~    | Postura de seguridad y Lighthouse, coste runtime cero.        |
+| 3   | **ARCH-02** — Romper `SupabaseService` en repositorios                                          | Arquitectura    | Medio      | P1        | Habilita testing, observabilidad y tipado generado (BACK-01). |
+| 4   | ~~**A11Y-01** — Skip link + `tabindex="-1"` en `<main>` + focus management post-navegación~~ ✅ | Accesibilidad   | Bajo       | ~~P1~~    | Falla WCAG 2.4.1; trivial de aplicar.                         |
+| 5   | ~~**ARCH-04** — Banner de update SW en vez de `reload()` automático~~ ✅                        | Arquitectura    | Bajo       | ~~P1~~    | Evita perder input in-flight al desplegar.                    |
+| 6   | **BACK-01** — Generar tipos `Database` con Supabase CLI                                         | Backend         | Bajo       | P1        | Tipado E2E; elimina casts `as ProfileData`.                   |
+| 7   | **FE-09** — Reactive Forms o Signal Forms en inputs                                             | Frontend        | Medio      | P1        | Validación, ARIA y submit nativo en formularios.              |
+| 8   | **FE-07** — `OnPush` por defecto y planificar Zoneless                                          | Frontend        | Medio      | P1        | Rendimiento; prerequisito tras FE-08 (timers).                |
+| 9   | **A11Y-02** — Estados que solo se distinguen por color                                          | Accesibilidad   | Bajo       | P1        | WCAG 1.4.1; calendarios y rutina recomendada.                 |
 
 ### 10.2 Quick wins (alto impacto, bajo esfuerzo)
 
 Ejecutar antes de cualquier refactor estructural:
 
-- **A11Y-01** — Skip link + focus management.
+- ~~**A11Y-01** — Skip link + focus management.~~ ✅
 - ~~**A11Y-03** — `aria-hidden="true"` uniforme en SVGs decorativos.~~ ✅
 - ~~**A11Y-04** — Inicializar `reduceAnimations` con `prefers-reduced-motion`.~~ ✅
 - ~~**ARCH-04** — Banner de update SW en vez de `reload()` automático.~~ ✅
@@ -686,6 +693,8 @@ Ejecutar antes de cualquier refactor estructural:
 - ~~**FE-03** — `SettingsLinkRow` para filas con chevron en ajustes.~~ ✅
 - **FE-09 (parcial)** — Envolver `feedback` y `account-link` en `<form>` con `type="submit"`.
 - **SEO-02** — Página 404 dedicada en vez de redirect.
+- ~~**SEO-03** — `og-image.png` 1200×630.~~ ✅
+- ~~**SEO-04** — JSON-LD solo dinámico.~~ ✅
 - **TYPE-03** — Centralizar storage keys, rutas, regex de email y day labels.
 
 ### 10.3 Deuda técnica estructural (importante a medio plazo, no urgente)
