@@ -19,7 +19,8 @@ export class RoutineService {
   private readonly _routines = signal<Routine[]>(this.dataService.getRoutines());
   readonly routines = this._routines.asReadonly();
 
-  private readonly _selectedRoutine = signal<Routine>(this.getInitialRoutine(this._routines()));
+  /** Defaults to the goal/time recommendation; updated when the user picks a routine. */
+  private readonly _selectedRoutine = signal<Routine>(this.getRecommendedRoutine(this._routines()));
   readonly routine = this._selectedRoutine.asReadonly();
 
   /** Routine that best matches the user's goal and preferred workout time. */
@@ -47,7 +48,7 @@ export class RoutineService {
     return routines.find((routine) => routine.id === id);
   }
 
-  private getInitialRoutine(routines: Routine[]): Routine {
+  private getFallbackRoutine(routines: Routine[]): Routine {
     const preferred = this.findRoutine('activacion-manana', routines);
     if (preferred) return preferred;
 
@@ -69,13 +70,13 @@ export class RoutineService {
     const matchingGoal = routines.filter((routine) => routine.goals.includes(goal));
 
     if (matchingGoal.length === 0) {
-      return this.getInitialRoutine(routines);
+      return this.getFallbackRoutine(routines);
     }
 
     const timeMatch =
       matchingGoal.find((routine) => routine.timeOfDay === preferredTime) ??
       matchingGoal.find((routine) => routine.timeOfDay === 'any');
 
-    return timeMatch ?? matchingGoal[0] ?? this.getInitialRoutine(routines);
+    return timeMatch ?? matchingGoal[0] ?? this.getFallbackRoutine(routines);
   }
 }

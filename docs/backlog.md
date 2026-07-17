@@ -368,13 +368,6 @@
 - **Impacto.** O se elimina (limpieza) o se completa el producto (variar rutinas/duraciones según dificultad).
 - **Esfuerzo.** Bajo · **Prioridad.** ~~P3~~ cerrado.
 
-### STATE-02 — La rutina seleccionada no persiste entre sesiones
-
-- **Descripción.** `RoutineService._selectedRoutine` se reinicia a `getInitialRoutine()` en cada recarga. El usuario que eligió una rutina específica pierde el contexto al volver.
-- **Evidencia.** Arch §5.4.
-- **Impacto.** Sincronizar a `localStorage` (o a `profiles`) mejora la continuidad de la experiencia.
-- **Esfuerzo.** Bajo · **Prioridad.** P3.
-
 ### STATE-03 — Acceso directo a `window`/`document`/`localStorage` desde servicios
 
 - **Descripción.** `settings.service.ts:22` (`window.matchMedia(...)`), `theme.service.ts:10-46` (`document.documentElement` directo), `push.service.ts:64`. Inyectar `DOCUMENT`, `WINDOW` y un `StorageAdapter` permite testear sin DOM y prepara SSR/prerender.

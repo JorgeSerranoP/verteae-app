@@ -17,7 +17,13 @@ export class HomeRoutineCard {
   private readonly progress = inject(ProgressService);
 
   protected readonly routes = APP_ROUTES;
-  protected readonly routine = this.routineService.recommendedRoutine;
+  /** User's current pick (defaults to the recommendation). */
+  protected readonly routine = this.routineService.routine;
+  protected readonly recommendedRoutine = this.routineService.recommendedRoutine;
+
+  protected readonly isRecommended = computed(
+    () => this.routine().id === this.recommendedRoutine().id,
+  );
 
   protected readonly doneToday = computed(() => this.progress.isDayComplete(new Date()));
 
@@ -33,8 +39,11 @@ export class HomeRoutineCard {
     this.doneToday() ? 'Repetir rutina' : 'Comenzar rutina',
   );
 
+  protected useRecommended(): void {
+    this.routineService.selectRoutine(this.recommendedRoutine().id);
+  }
+
   protected startRoutine(): void {
-    this.routineService.selectRoutine(this.routine().id);
     this.router.navigateByUrl(APP_ROUTES.routineSession);
   }
 }

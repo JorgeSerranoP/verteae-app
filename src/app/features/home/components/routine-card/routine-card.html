@@ -3,6 +3,9 @@
     <div class="flex flex-col gap-0.5">
       <p class="font-display text-title text-on-surface">Tu rutina de hoy</p>
       <p class="font-body text-body-sm text-muted-fg">{{ routine().name }}</p>
+      @if (isRecommended()) {
+        <p class="font-body text-label text-primary mt-0.5">Recomendada</p>
+      }
     </div>
     <a
       [routerLink]="routes.routine"
@@ -25,6 +28,16 @@
       </svg>
     </a>
   </div>
+
+  @if (!isRecommended()) {
+    <button
+      type="button"
+      (click)="useRecommended()"
+      class="font-body text-body-sm text-muted-fg hover:text-primary cursor-pointer rounded-md text-left underline-offset-2 transition-colors hover:underline focus-visible:underline active:opacity-60"
+    >
+      Usar sugerida: {{ recommendedRoutine().name }}
+    </button>
+  }
 
   <!-- Progress bar -->
   <div class="flex flex-col gap-1.5">
