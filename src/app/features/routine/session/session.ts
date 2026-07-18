@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { APP_ROUTES } from '../../../shared/constants/app-routes.constants';
 import { InstallService } from '../../../shared/services/install.service';
@@ -12,6 +12,7 @@ import { RoutineSessionExerciseStepper } from './components/exercise-stepper/exe
 import { RoutineSessionSummary } from './components/session-summary/session-summary';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-routine-session',
   imports: [RoutineSessionExerciseStepper, RoutineSessionSummary],
   templateUrl: './session.html',

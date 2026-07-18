@@ -1,10 +1,11 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { PageHeader } from '../../shared/components/page-header/page-header';
 import { Routine as RoutineModel } from '../../shared/models/routine.model';
 import { RoutineService } from '../../shared/services/routine.service';
 import { RoutineTile } from './components/routine-tile/routine-tile';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-routine',
   imports: [PageHeader, RoutineTile],
   templateUrl: './routine.html',

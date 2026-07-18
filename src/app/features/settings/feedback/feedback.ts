@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import {
   disabled,
   FormField,
@@ -22,6 +22,7 @@ import { SettingsSubpageShell } from '../components/subpage-shell/subpage-shell'
 type Step = 'form' | 'success';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-settings-feedback',
   imports: [AppButton, AppButtonLink, FormField, SettingsSubpageShell],
   templateUrl: './feedback.html',

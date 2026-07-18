@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, signal, ChangeDetectionStrategy } from '@angular/core';
 
 interface Quote {
   text: string;
@@ -37,6 +37,7 @@ const QUOTES: Quote[] = [
 ];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-home-quote-card',
   templateUrl: './quote-card.html',
 })

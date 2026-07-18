@@ -1,5 +1,12 @@
 import { DOCUMENT } from '@angular/common';
-import { afterNextRender, Component, computed, inject, Injector } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  computed,
+  inject,
+  Injector,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map, tap } from 'rxjs';
@@ -14,6 +21,7 @@ import { ThemeService } from './shared/services/theme.service';
 import { UpdateService } from './shared/services/update.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-root',
   imports: [RouterOutlet, NavBar, ToastHost, UpdateSheet, InstallSheet],
   templateUrl: './app.html',

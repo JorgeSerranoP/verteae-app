@@ -146,12 +146,13 @@
 - **Impacto.** UX engañosa (la UI lo llama "Enlace mágico"); posible fricción al verificar.
 - **Esfuerzo.** Bajo · **Prioridad.** P2.
 
-### ARCH-07 — Sign-in anónimo en cada arranque (genera MAU por visita)
+### ARCH-07 — Sign-in anónimo en cada arranque (genera MAU por visita) ✅
 
 - **Descripción.** `app.config.ts:32-33` ejecuta `signInAnonymously()` en `provideAppInitializer`. Aunque se reusa la sesión si ya existe, el primer hit siempre crea una fila en `auth.users`. Documentación de Supabase recomienda "lazy anon sign-in" justo antes de la primera escritura.
+- **Hecho.** Bootstrap solo hidrata si hay sesión persistida (`getSession()`). `ensureAnonymousSession()` crea el usuario anónimo en la primera escritura (`saveProfile` / `saveSession` / push / sugerencias / link cuenta). `signOut` / `resetAllUserData` ya no crean un anon inmediato.
 - **Evidencia.** Arch §1.8, §9.2.
 - **Impacto.** Cada visitante consume MAU y deja basura en `auth.users`. Coste depende del crecimiento esperado.
-- **Esfuerzo.** Medio · **Prioridad.** P2.
+- **Esfuerzo.** Medio · **Prioridad.** ~~P2~~ cerrado.
 
 ### ARCH-08 — `RoutineDataService` es un wrapper sin valor
 
@@ -238,12 +239,13 @@
 - **Impacto.** Bugs reales pero sutiles. Un `TimeService.now` actualizado por minuto / `visibilitychange === 'visible'` resuelve a coste mínimo.
 - **Esfuerzo.** Bajo · **Prioridad.** P2.
 
-### FE-07 — Adoptar `ChangeDetectionStrategy.OnPush` por defecto y planificar Zoneless
+### FE-07 — Adoptar `ChangeDetectionStrategy.OnPush` por defecto y planificar Zoneless ✅
 
 - **Descripción.** Solo `ReminderPreferencesCard` declara `OnPush`. El resto (~35 componentes) usa estrategia por defecto. El proyecto sigue ejecutando con Zone.js (no se configura `provideZonelessChangeDetection`), pese a ser 100 % signals y cumplir prerequisitos del modo zoneless estable de Angular 20+.
+- **Hecho.** `ChangeDetectionStrategy.OnPush` en todos los componentes. Zoneless queda pendiente (tras FE-08 timers) — no activar `provideZonelessChangeDetection` aún.
 - **Evidencia.** Arch §4.4, §6.2, Front §5.1.
-- **Impacto.** Adoptar OnPush universal y migrar a zoneless reduce CPU y prepara la app para Angular del futuro próximo. **Orden recomendado**: 1) auditar `setInterval`/Promises (FE-08), 2) OnPush en componentes nuevos y progresivamente en existentes, 3) zoneless al final. Activarlos a la vez puede enmascarar bugs si algún timer no notifica una signal.
-- **Esfuerzo.** Medio · **Prioridad.** P1.
+- **Impacto.** Adoptar OnPush universal y migrar a zoneless reduce CPU y prepara la app para Angular del futuro próximo. **Orden restante**: 1) FE-08 (timers), 2) zoneless.
+- **Esfuerzo.** Medio · **Prioridad.** ~~P1~~ cerrado (OnPush); zoneless abierto vía FE-08 → follow-up.
 
 ### FE-08 — `exercise-timer` con `setInterval` puede acumular drift
 
@@ -683,7 +685,7 @@ Ordenados combinando **impacto en el usuario** + **riesgo técnico** + **quick w
 | 5   | ~~**ARCH-04** — Banner de update SW en vez de `reload()` automático~~ ✅                        | Arquitectura    | Bajo       | ~~P1~~    | Evita perder input in-flight al desplegar.                    |
 | 6   | **BACK-01** — Generar tipos `Database` con Supabase CLI                                         | Backend         | Bajo       | P1        | Tipado E2E; elimina casts `as ProfileData`.                   |
 | 7   | ~~**FE-09** — Reactive Forms o Signal Forms en inputs~~ ✅                                      | Frontend        | Medio      | ~~P1~~    | Validación, ARIA y submit nativo en formularios.              |
-| 8   | **FE-07** — `OnPush` por defecto y planificar Zoneless                                          | Frontend        | Medio      | P1        | Rendimiento; prerequisito tras FE-08 (timers).                |
+| 8   | ~~**FE-07** — `OnPush` por defecto~~ ✅ (zoneless tras FE-08)                                   | Frontend        | Medio      | ~~P1~~    | OnPush universal; zoneless pendiente tras timers.             |
 | 9   | ~~**A11Y-02** — Estados que solo se distinguen por color~~ ✅                                   | Accesibilidad   | Bajo       | ~~P1~~    | WCAG 1.4.1; calendarios y rutina recomendada.                 |
 
 ### 10.2 Quick wins (alto impacto, bajo esfuerzo)
@@ -710,7 +712,7 @@ Inversiones grandes que cambian la trayectoria del proyecto:
 1. **ARCH-02 — Romper `SupabaseService` en repositorios por agregado** (`AuthService`, `ProfileRepository`, `SessionRepository`, `SuggestionsService`, `PushSubscriptionRepository`). Habilita testing, observabilidad por dominio y la sustitución futura del backend.
 2. **ARCH-03 + ARCH-05 — Capa Repository + `persistentSignal`** con política _write-through_ / cola offline. Elimina la duplicación de los 3 servicios persistidos y abre la puerta a comportamiento offline real.
 3. ~~**FE-09 — Adoptar Signal Forms (Angular 21)**~~ ✅ en `account-link`, `feedback` y `settings/profile` (`form` + `FormField` + validadores + submit nativo).
-4. **FE-07 — Roadmap a Zoneless + OnPush universal** + uso de `resource()` / `linkedSignal` (STATE-04) para estado remoto. Mejora rendimiento y madurez técnica; orden seguro: timers → OnPush → zoneless.
+4. ~~**FE-07 — OnPush universal**~~ ✅; **zoneless** pendiente tras FE-08 + uso de `resource()` / `linkedSignal` (STATE-04) para estado remoto.
 5. **Sistema de componentes presentacionales reutilizables**: ~~`<app-calendar-day>` (FE-04)~~ ✅, ~~`<app-button>` con projection (FE-02)~~, ~~`[appDialog]` (FE-05)~~ ✅, ~~`<app-settings-link-row>` (FE-03)~~. (`<app-nav-tab>` cerrado en FE-01.)
 6. **TYPE-01 + TYPE-02 + BACK-01 — Tipado E2E**: tipos `Database` generados por CLI + validación runtime con Zod/Valibot (o equivalente) en payloads de Supabase y blobs de `localStorage`.
 7. **ARCH-09 + ARCH-10 — Capa de dominio explícita y reorganización de `shared/` por contexto**. Solo si el roadmap contempla multi-tenant / social / equipo.

@@ -1,8 +1,9 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { SupabaseService } from '../../../../shared/services/supabase.service';
 import { UserService } from '../../../../shared/services/user.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-home-greeting',
   templateUrl: './greeting.html',
 })

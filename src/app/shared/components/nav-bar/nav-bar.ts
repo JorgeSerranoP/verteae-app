@@ -1,9 +1,10 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { NAV_TABS } from '../../constants/nav-tabs.constants';
 import { SupabaseService } from '../../services/supabase.service';
 import { NavTab } from '../nav-tab/nav-tab';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-nav-bar',
   imports: [NavTab],
   templateUrl: './nav-bar.html',

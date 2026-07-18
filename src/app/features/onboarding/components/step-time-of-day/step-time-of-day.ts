@@ -1,4 +1,4 @@
-import { Component, computed, output, signal } from '@angular/core';
+import { Component, computed, output, signal, ChangeDetectionStrategy } from '@angular/core';
 import { AppButton } from '../../../../shared/components/button/button';
 import { OnboardingOptionCard } from '../option-card/option-card';
 
@@ -10,6 +10,7 @@ interface TimeOfDayOption {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-onboarding-step-time-of-day',
   imports: [OnboardingOptionCard, AppButton],
   templateUrl: './step-time-of-day.html',

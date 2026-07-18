@@ -1,4 +1,11 @@
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  effect,
+  inject,
+  signal,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { FormField, form, submit } from '@angular/forms/signals';
 import { AppButtonLink } from '../../../../shared/components/button-link/button-link';
 import { APP_ROUTES } from '../../../../shared/constants/app-routes.constants';
@@ -7,6 +14,7 @@ import { SupabaseService } from '../../../../shared/services/supabase.service';
 import { UserService } from '../../../../shared/services/user.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-settings-profile',
   templateUrl: './profile.html',
   imports: [AppButtonLink, FormField],

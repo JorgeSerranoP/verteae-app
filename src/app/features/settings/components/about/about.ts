@@ -1,9 +1,10 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 
 import { APP_VERSION } from '../../../../shared/constants/version';
 import { InstallService } from '../../../../shared/services/install.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-settings-about',
   templateUrl: './about.html',
 })

@@ -1,9 +1,10 @@
-import { Component, computed, inject, input, output } from '@angular/core';
+import { Component, computed, inject, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { AppButton } from '../../../../shared/components/button/button';
 import { ReminderPreferencesCard } from '../../../../shared/components/reminder-preferences-card/reminder-preferences-card';
 import { InstallService } from '../../../../shared/services/install.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-onboarding-step-reminders',
   imports: [ReminderPreferencesCard, AppButton],
   templateUrl: './step-reminders.html',

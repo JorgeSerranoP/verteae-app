@@ -1,10 +1,11 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, computed, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { APP_ROUTES } from '../../../../shared/constants/app-routes.constants';
 import { Routine } from '../../../../shared/models/routine.model';
 import { getEstimatedMinutes } from '../../../../shared/utils/exercise.utils';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-routine-tile',
   imports: [RouterLink],
   templateUrl: './routine-tile.html',

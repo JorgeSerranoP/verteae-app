@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { APP_ROUTES } from '../../../../shared/constants/app-routes.constants';
 import { NotificationService } from '../../../../shared/services/notification.service';
@@ -10,6 +10,7 @@ import { UserService } from '../../../../shared/services/user.service';
 import { SettingsDangerRow } from './danger-row/danger-row';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-settings-account-danger',
   templateUrl: './account-danger.html',
   imports: [SettingsDangerRow],

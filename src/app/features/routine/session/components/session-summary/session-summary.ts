@@ -1,8 +1,9 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, computed, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { AppButton } from '../../../../../shared/components/button/button';
 import { StatCard } from '../../../../../shared/components/stat-card/stat-card';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-routine-session-summary',
   imports: [AppButton, StatCard],
   templateUrl: './session-summary.html',

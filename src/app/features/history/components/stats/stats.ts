@@ -1,9 +1,10 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ProgressService } from '../../../../shared/services/progress.service';
 import { StatCard } from '../../../../shared/components/stat-card/stat-card';
 import { getDaysInMonth } from '../../../../shared/utils/calendar.utils';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-history-stats',
   imports: [StatCard],
   templateUrl: './stats.html',

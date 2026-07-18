@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PageHeader } from '../../shared/components/page-header/page-header';
 import { SettingsProfile } from './components/profile/profile';
 import { SettingsRoutine } from './components/routine/routine';
@@ -9,6 +9,7 @@ import { SettingsLegal } from './components/legal/legal';
 import { SettingsAccountDanger } from './components/account-danger/account-danger';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-settings',
   imports: [
     PageHeader,

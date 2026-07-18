@@ -1,9 +1,10 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, computed, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { AppButton } from '../../../../../shared/components/button/button';
 import { AppDialog } from '../../../../../shared/directives/dialog.directive';
 import { Exercise } from '../../../../../shared/models/exercise.model';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-routine-session-instructions-sheet',
   imports: [AppButton, AppDialog],
   templateUrl: './instructions-sheet.html',

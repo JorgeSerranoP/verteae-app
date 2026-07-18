@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { disabled, email, FormField, form, required, submit } from '@angular/forms/signals';
 import { AppButton } from '../../../shared/components/button/button';
 import { AppButtonLink } from '../../../shared/components/button-link/button-link';
@@ -10,6 +10,7 @@ import { SettingsSubpageShell } from '../components/subpage-shell/subpage-shell'
 type Step = 'form' | 'pending';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-settings-account-link',
   imports: [AppButton, AppButtonLink, FormField, SettingsSubpageShell],
   templateUrl: './account-link.html',

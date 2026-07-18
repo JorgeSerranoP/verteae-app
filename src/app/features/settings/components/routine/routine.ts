@@ -1,10 +1,11 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ReminderPreferencesCard } from '../../../../shared/components/reminder-preferences-card/reminder-preferences-card';
 import { InstallService } from '../../../../shared/services/install.service';
 import { PushService } from '../../../../shared/services/push.service';
 import { SettingsService } from '../../../../shared/services/settings.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-settings-routine',
   imports: [ReminderPreferencesCard],
   templateUrl: './routine.html',

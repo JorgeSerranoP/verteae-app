@@ -1,8 +1,9 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import type { NavTabDefinition } from '../../constants/nav-tabs.constants';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-nav-tab',
   imports: [RouterLink, RouterLinkActive],
   templateUrl: './nav-tab.html',

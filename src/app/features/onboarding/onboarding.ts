@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { APP_ROUTES } from '../../shared/constants/app-routes.constants';
 import { Goal } from '../../shared/models/user.model';
@@ -23,6 +23,7 @@ import {
 } from './onboarding.constants';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-onboarding',
   imports: [
     OnboardingStepIntro,

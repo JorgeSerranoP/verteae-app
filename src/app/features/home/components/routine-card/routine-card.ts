@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AppButton } from '../../../../shared/components/button/button';
 import { APP_ROUTES } from '../../../../shared/constants/app-routes.constants';
@@ -7,6 +7,7 @@ import { RoutineService } from '../../../../shared/services/routine.service';
 import { getEstimatedMinutes } from '../../../../shared/utils/exercise.utils';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-home-routine-card',
   imports: [AppButton, RouterLink],
   templateUrl: './routine-card.html',

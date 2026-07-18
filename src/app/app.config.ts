@@ -24,7 +24,6 @@ import { NotificationService } from './shared/services/notification.service';
 import { ProgressService } from './shared/services/progress.service';
 import { SupabaseService } from './shared/services/supabase.service';
 import { UserService } from './shared/services/user.service';
-import { toUserFacingSupabaseError } from './shared/utils/supabase-error.utils';
 import { shouldReduceMotion } from './shared/utils/media-preference.utils';
 
 const TAB_ORDER: Record<string, number> = Object.fromEntries(TAB_PATHS.map((p, i) => [p, i]));
@@ -53,12 +52,10 @@ export const appConfig: ApplicationConfig = {
       const notifications = inject(NotificationService);
 
       try {
-        const authResult = await supabase.signInAnonymously();
-        if (authResult.error) {
-          logger.error('Anonymous sign-in failed', authResult.error);
-          notifications.error(toUserFacingSupabaseError(authResult.error) ?? CLOUD_SYNC_ERROR);
-          return;
-        }
+        // Lazy anon (ARCH-07): reuse persisted session only. First cloud write
+        // creates an anonymous user via SupabaseService.ensureAnonymousSession().
+        const session = await supabase.getSession();
+        if (!session) return;
 
         const [datesResult, sessionsResult, profileResult] = await Promise.all([
           supabase.loadCompletedDates(),

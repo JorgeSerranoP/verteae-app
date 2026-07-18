@@ -1,4 +1,4 @@
-import { Component, computed, input, output, signal } from '@angular/core';
+import { Component, computed, input, output, signal, ChangeDetectionStrategy } from '@angular/core';
 import { AppButton } from '../../../../shared/components/button/button';
 import { Goal } from '../../../../shared/models/user.model';
 import { OnboardingOptionCard } from '../option-card/option-card';
@@ -11,6 +11,7 @@ interface GoalOption {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-onboarding-step-goal',
   imports: [OnboardingOptionCard, AppButton],
   templateUrl: './step-goal.html',

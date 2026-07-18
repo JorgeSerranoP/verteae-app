@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CalendarDayCell } from '../../../../shared/components/calendar-day/calendar-day';
 import { WEEKDAY_LABELS } from '../../../../shared/constants/calendar.constants';
 import { CalendarDay } from '../../../../shared/models/progress.model';
@@ -10,6 +10,7 @@ import {
 } from '../../../../shared/utils/calendar.utils';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-home-week-calendar',
   imports: [CalendarDayCell],
   templateUrl: './week-calendar.html',

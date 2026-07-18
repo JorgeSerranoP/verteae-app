@@ -1,7 +1,16 @@
-import { Component, computed, effect, input, output, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  effect,
+  input,
+  output,
+  signal,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { ExerciseType } from '../../../../../shared/models/exercise.model';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-routine-session-exercise-timer',
   templateUrl: './exercise-timer.html',
 })

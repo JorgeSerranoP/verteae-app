@@ -1,9 +1,10 @@
-import { Component, computed, input, output, signal } from '@angular/core';
+import { Component, computed, input, output, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Exercise, TileState } from '../../../../../shared/models/exercise.model';
 import { RoutineSessionExerciseTile } from '../exercise-tile/exercise-tile';
 import { RoutineSessionInstructionsSheet } from '../instructions-sheet/instructions-sheet';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-routine-session-exercise-stepper',
   imports: [RoutineSessionExerciseTile, RoutineSessionInstructionsSheet],
   templateUrl: './exercise-stepper.html',

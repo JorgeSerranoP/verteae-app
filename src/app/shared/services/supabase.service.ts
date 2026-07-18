@@ -73,7 +73,11 @@ export class SupabaseService {
 
   // ─── Auth ────────────────────────────────────────────────────────────────────
 
-  async signInAnonymously(): Promise<MutationResult> {
+  /**
+   * Lazy anonymous sign-in: reuses an existing session, otherwise creates one.
+   * Call only before the first cloud write (or account link) — not on every boot.
+   */
+  async ensureAnonymousSession(): Promise<MutationResult> {
     const { data } = await this.client.auth.getSession();
     if (data.session) return { error: null };
 
@@ -92,6 +96,9 @@ export class SupabaseService {
   }
 
   async linkWithGoogle(): Promise<MutationResult> {
+    const ensured = await this.ensureAnonymousSession();
+    if (ensured.error) return ensured;
+
     const { error } = await this.client.auth.linkIdentity({
       provider: 'google',
       options: { redirectTo: `${window.location.origin}/settings/account` },
@@ -100,20 +107,18 @@ export class SupabaseService {
   }
 
   async linkWithMagicLink(email: string): Promise<MutationResult> {
+    const ensured = await this.ensureAnonymousSession();
+    if (ensured.error) return ensured;
+
     const { error } = await this.client.auth.updateUser({ email });
     return { error: mapAuthError(error) };
   }
 
-  /** Signs out the linked account and starts a fresh anonymous session. */
+  /** Signs out the linked account. Next cloud write creates a fresh anonymous session. */
   async signOut(): Promise<MutationResult> {
     try {
       const { error: signOutError } = await this.client.auth.signOut();
       if (signOutError) return { error: mapAuthError(signOutError) };
-
-      const anonResult = await this.signInAnonymously();
-      if (anonResult.error) {
-        return { error: anonResult.error };
-      }
       return { error: null };
     } catch {
       return { error: { message: 'No se pudo cerrar sesión.', code: 'sign_out_failed' } };
@@ -141,13 +146,13 @@ export class SupabaseService {
   }
 
   async saveProfile(profile: Partial<ProfileData>): Promise<MutationResult> {
-    const userId = (await this.getSession())?.user.id;
-    if (!userId) return { error: noSessionFailure() };
+    const auth = await this.requireUserId();
+    if (!auth.ok) return { error: auth.error };
 
     const { error } = await this.client
       .from('profiles')
       .upsert(
-        { id: userId, ...profile, updated_at: new Date().toISOString() },
+        { id: auth.userId, ...profile, updated_at: new Date().toISOString() },
         { onConflict: 'id' },
       );
 
@@ -157,12 +162,12 @@ export class SupabaseService {
   // ─── Sessions ────────────────────────────────────────────────────────────────
 
   async saveSession(data: SaveSessionData): Promise<MutationResult> {
-    const userId = (await this.getSession())?.user.id;
-    if (!userId) return { error: noSessionFailure() };
+    const auth = await this.requireUserId();
+    if (!auth.ok) return { error: auth.error };
 
     const { error } = await this.client.from('sessions').upsert(
       {
-        user_id: userId,
+        user_id: auth.userId,
         date: data.date,
         routine_id: data.routineId,
         duration_seconds: data.durationSeconds,
@@ -213,7 +218,7 @@ export class SupabaseService {
 
   async deleteAllSessions(): Promise<MutationResult> {
     const userId = (await this.getSession())?.user.id;
-    if (!userId) return { error: noSessionFailure() };
+    if (!userId) return { error: null };
 
     const { error } = await this.client.from('sessions').delete().eq('user_id', userId);
     return { error: mapPostgrestError(error) };
@@ -221,7 +226,7 @@ export class SupabaseService {
 
   async resetProfile(): Promise<MutationResult> {
     const userId = (await this.getSession())?.user.id;
-    if (!userId) return { error: noSessionFailure() };
+    if (!userId) return { error: null };
 
     const { error } = await this.client.from('profiles').upsert(
       {
@@ -239,11 +244,11 @@ export class SupabaseService {
   // ─── Suggestions ─────────────────────────────────────────────────────────────
 
   async submitSuggestion(message: string): Promise<MutationResult> {
-    const userId = (await this.getSession())?.user.id;
-    if (!userId) return { error: noSessionFailure() };
+    const auth = await this.requireUserId();
+    if (!auth.ok) return { error: auth.error };
 
     const { error } = await this.client.from('suggestions').insert({
-      user_id: userId,
+      user_id: auth.userId,
       message,
     });
 
@@ -253,12 +258,12 @@ export class SupabaseService {
   // ─── Push subscriptions ───────────────────────────────────────────────────────
 
   async savePushSubscription(data: PushSubscriptionData): Promise<MutationResult> {
-    const userId = (await this.getSession())?.user.id;
-    if (!userId) return { error: noSessionFailure() };
+    const auth = await this.requireUserId();
+    if (!auth.ok) return { error: auth.error };
 
     const { error } = await this.client.from('push_subscriptions').upsert(
       {
-        user_id: userId,
+        user_id: auth.userId,
         endpoint: data.endpoint,
         p256dh: data.p256dh,
         auth: data.auth,
@@ -277,7 +282,7 @@ export class SupabaseService {
     settings: Pick<PushSubscriptionData, 'reminderTime' | 'remindersEnabled' | 'activeDays'>,
   ): Promise<MutationResult> {
     const userId = (await this.getSession())?.user.id;
-    if (!userId) return { error: noSessionFailure() };
+    if (!userId) return { error: null };
 
     const { error } = await this.client
       .from('push_subscriptions')
@@ -293,14 +298,14 @@ export class SupabaseService {
 
   async deletePushSubscriptions(): Promise<MutationResult> {
     const userId = (await this.getSession())?.user.id;
-    if (!userId) return { error: noSessionFailure() };
+    if (!userId) return { error: null };
 
     const { error } = await this.client.from('push_subscriptions').delete().eq('user_id', userId);
 
     return { error: mapPostgrestError(error) };
   }
 
-  /** Deletes all cloud user data, signs out, and starts a fresh anonymous session. */
+  /** Deletes all cloud user data and signs out (no new anonymous session until next write). */
   async resetAllUserData(): Promise<MutationResult> {
     const [sessionsResult, pushResult, profileResult] = await Promise.all([
       this.deleteAllSessions(),
@@ -314,6 +319,18 @@ export class SupabaseService {
     }
 
     return this.signOut();
+  }
+
+  /** Ensures anonymous (or existing) session and returns the user id for writes. */
+  private async requireUserId(): Promise<
+    { ok: true; userId: string } | { ok: false; error: SupabaseFailure }
+  > {
+    const ensured = await this.ensureAnonymousSession();
+    if (ensured.error) return { ok: false, error: ensured.error };
+
+    const userId = (await this.getSession())?.user.id;
+    if (!userId) return { ok: false, error: noSessionFailure() };
+    return { ok: true, userId };
   }
 }
 
