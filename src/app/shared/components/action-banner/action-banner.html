@@ -1,0 +1,38 @@
+@if (open()) {
+  <div
+    class="pointer-events-none fixed inset-x-0 top-5 z-50 flex justify-center px-5"
+    role="status"
+    aria-live="polite"
+  >
+    <div
+      class="bg-card shadow-soft border-border pointer-events-auto w-full max-w-sm rounded-lg border px-4 py-3"
+    >
+      <p
+        [id]="titleId()"
+        class="font-display text-title text-on-surface"
+        [class.mb-1]="hasSubtitle()"
+        [class.mb-3]="!hasSubtitle() && hasActions()"
+        [class.hidden]="!hasTitle()"
+      >
+        <ng-content select="[appActionBannerTitle]" />
+      </p>
+
+      <p
+        [id]="subtitleId()"
+        class="font-body text-body-sm text-muted-fg mb-3 line-clamp-2"
+        [class.hidden]="!hasSubtitle()"
+      >
+        <ng-content select="[appActionBannerSubtitle]" />
+      </p>
+
+      <ng-content />
+
+      <div
+        class="[&_button]:text-body-sm grid grid-cols-2 gap-2 [&_button]:rounded-md [&_button]:py-2.5 [&_button]:hover:translate-y-0"
+        [class.hidden]="!hasActions()"
+      >
+        <ng-content select="[appActionBannerActions]" />
+      </div>
+    </div>
+  </div>
+}

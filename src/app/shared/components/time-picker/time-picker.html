@@ -10,146 +10,113 @@
   {{ pad(hours()) }}:{{ pad(minutes()) }}
 </button>
 
-<!-- Bottom sheet overlay -->
-<div
-  class="fixed inset-0 z-199 transition-opacity duration-300"
-  [class.opacity-0]="!isOpen()"
-  [class.pointer-events-none]="!isOpen()"
-  [attr.inert]="!isOpen() ? true : null"
->
-  <!-- Backdrop -->
-  <div class="absolute inset-0 bg-black/40" (click)="close()" aria-hidden="true"></div>
+<app-sheet [open]="isOpen()" (closed)="close()" titleId="time-picker-title">
+  <ng-container appSheetTitle>Hora del recordatorio</ng-container>
 
-  <!-- Sheet panel -->
-  <div
-    [appDialog]="isOpen()"
-    (appDialogClosed)="close()"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="time-picker-title"
-    class="bg-card shadow-soft absolute inset-x-0 bottom-0 rounded-t-xl p-5 transition-transform duration-300 ease-out"
-    [class.translate-y-full]="!isOpen()"
-    [class.translate-y-0]="isOpen()"
-  >
-    <!-- Title -->
-    <p
-      id="time-picker-title"
-      class="font-body text-body-sm text-muted-fg tracking-caps mb-8 text-center font-semibold uppercase"
-    >
-      Hora del recordatorio
-    </p>
+  @if (isOpen()) {
+    <p class="sr-only" aria-live="polite" aria-atomic="true">{{ liveTimeLabel() }}</p>
+  }
 
-    @if (isOpen()) {
-      <p class="sr-only" aria-live="polite" aria-atomic="true">{{ liveTimeLabel() }}</p>
-    }
-
-    <!-- Stepper controls -->
-    <div class="flex items-center justify-center gap-8">
-      <!-- Hours -->
-      <div class="flex flex-col items-center gap-2">
-        <button
-          type="button"
-          (click)="incrementHour()"
-          class="bg-muted hover:bg-muted-hover text-on-surface flex h-14 w-14 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 active:opacity-60"
-          aria-label="Aumentar hora"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            aria-hidden="true"
-            class="h-6 w-6"
-            viewBox="0 0 24 24"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
-          </svg>
-        </button>
-        <span
-          class="font-display text-headline-lg text-on-surface w-16 text-center tabular-nums select-none"
-          aria-hidden="true"
-        >
-          {{ pad(hours()) }}
-        </span>
-        <button
-          type="button"
-          (click)="decrementHour()"
-          class="bg-muted hover:bg-muted-hover text-on-surface flex h-14 w-14 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 active:opacity-60"
-          aria-label="Reducir hora"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            aria-hidden="true"
-            class="h-6 w-6"
-            viewBox="0 0 24 24"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Separator -->
-      <span class="font-display text-headline-lg text-muted-fg select-none" aria-hidden="true"
-        >:</span
+  <div class="flex items-center justify-center gap-8">
+    <!-- Hours -->
+    <div class="flex flex-col items-center gap-2">
+      <button
+        type="button"
+        (click)="incrementHour()"
+        class="bg-muted hover:bg-muted-hover text-on-surface flex h-14 w-14 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 active:opacity-60"
+        aria-label="Aumentar hora"
       >
-
-      <!-- Minutes -->
-      <div class="flex flex-col items-center gap-2">
-        <button
-          type="button"
-          (click)="incrementMinute()"
-          class="bg-muted hover:bg-muted-hover text-on-surface flex h-14 w-14 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 active:opacity-60"
-          aria-label="Aumentar minutos"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            aria-hidden="true"
-            class="h-6 w-6"
-            viewBox="0 0 24 24"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
-          </svg>
-        </button>
-        <span
-          class="font-display text-headline-lg text-on-surface w-16 text-center tabular-nums select-none"
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
           aria-hidden="true"
+          class="h-6 w-6"
+          viewBox="0 0 24 24"
         >
-          {{ pad(minutes()) }}
-        </span>
-        <button
-          type="button"
-          (click)="decrementMinute()"
-          class="bg-muted hover:bg-muted-hover text-on-surface flex h-14 w-14 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 active:opacity-60"
-          aria-label="Reducir minutos"
+          <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+        </svg>
+      </button>
+      <span
+        class="font-display text-headline-lg text-on-surface w-16 text-center tabular-nums select-none"
+        aria-hidden="true"
+      >
+        {{ pad(hours()) }}
+      </span>
+      <button
+        type="button"
+        (click)="decrementHour()"
+        class="bg-muted hover:bg-muted-hover text-on-surface flex h-14 w-14 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 active:opacity-60"
+        aria-label="Reducir hora"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+          class="h-6 w-6"
+          viewBox="0 0 24 24"
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            aria-hidden="true"
-            class="h-6 w-6"
-            viewBox="0 0 24 24"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
-          </svg>
-        </button>
-      </div>
+          <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+        </svg>
+      </button>
     </div>
 
-    <!-- Confirm button -->
-    <button
-      type="button"
-      (click)="close()"
-      class="font-body text-body-md bg-primary text-primary-fg hover:bg-primary-hover mt-10 w-full cursor-pointer rounded-xl py-4 font-semibold transition-all duration-150 active:opacity-60"
+    <!-- Separator -->
+    <span class="font-display text-headline-lg text-muted-fg select-none" aria-hidden="true"
+      >:</span
     >
-      Listo
-    </button>
+
+    <!-- Minutes -->
+    <div class="flex flex-col items-center gap-2">
+      <button
+        type="button"
+        (click)="incrementMinute()"
+        class="bg-muted hover:bg-muted-hover text-on-surface flex h-14 w-14 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 active:opacity-60"
+        aria-label="Aumentar minutos"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+          class="h-6 w-6"
+          viewBox="0 0 24 24"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+        </svg>
+      </button>
+      <span
+        class="font-display text-headline-lg text-on-surface w-16 text-center tabular-nums select-none"
+        aria-hidden="true"
+      >
+        {{ pad(minutes()) }}
+      </span>
+      <button
+        type="button"
+        (click)="decrementMinute()"
+        class="bg-muted hover:bg-muted-hover text-on-surface flex h-14 w-14 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 active:opacity-60"
+        aria-label="Reducir minutos"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+          class="h-6 w-6"
+          viewBox="0 0 24 24"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+        </svg>
+      </button>
+    </div>
   </div>
-</div>
+
+  <ng-container appSheetActions>
+    <app-button (click)="close()">Listo</app-button>
+  </ng-container>
+</app-sheet>

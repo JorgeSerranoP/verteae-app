@@ -1,11 +1,12 @@
 import { Component, computed, input, output, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TIME_PICKER_MINUTE_STEP } from '../../constants/time.constants';
-import { AppDialog } from '../../directives/dialog.directive';
+import { AppButton } from '../button/button';
+import { AppSheet, SheetActionsSlot, SheetTitleSlot } from '../sheet/sheet';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-time-picker',
-  imports: [AppDialog],
+  imports: [AppButton, AppSheet, SheetTitleSlot, SheetActionsSlot],
   templateUrl: './time-picker.html',
 })
 export class TimePicker {

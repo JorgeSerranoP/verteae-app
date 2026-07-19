@@ -1,41 +1,26 @@
 @if (showCompact()) {
-  <div
-    class="pointer-events-none fixed inset-x-0 z-50"
-    [class.bottom-12]="showNav()"
-    [class.bottom-0]="!showNav()"
-    role="status"
-    aria-live="polite"
-  >
-    <div
-      class="bg-card shadow-soft border-border pointer-events-auto rounded-t-xl border p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
-    >
-      <p class="font-display text-title text-on-surface mb-1">Hay una nueva versión disponible</p>
-      <p class="font-body text-body-sm text-muted-fg mb-5">
-        Actualiza para obtener las últimas mejoras.
-      </p>
-      <div class="flex flex-col gap-3">
-        <app-button (click)="applyUpdate()">Actualizar</app-button>
-        <app-button variant="secondary" (click)="dismiss()">Ahora no</app-button>
-      </div>
-    </div>
-  </div>
+  <app-action-banner>
+    <ng-container appActionBannerTitle>Hay una nueva versión disponible</ng-container>
+    <ng-container appActionBannerSubtitle>Actualiza para obtener las últimas mejoras.</ng-container>
+    <ng-container appActionBannerActions>
+      <app-button (click)="applyUpdate()">Actualizar</app-button>
+      <app-button variant="secondary" (click)="dismiss()">Ahora no</app-button>
+    </ng-container>
+  </app-action-banner>
 }
 
 @if (showModal()) {
-  <div class="fixed inset-0 z-50">
-    <div class="absolute inset-0 bg-black/40" aria-hidden="true"></div>
-
-    <div
-      #dialogPanel
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="update-unrecoverable-title"
-      class="bg-card absolute inset-x-0 bottom-0 rounded-t-xl p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+  <app-sheet
+    [open]="true"
+    [dismissOnBackdrop]="false"
+    [closeOnEscape]="false"
+    titleId="update-unrecoverable-title"
+  >
+    <ng-container appSheetTitle
+      >No pudimos cargar la app correctamente. Recarga para continuar.</ng-container
     >
-      <p id="update-unrecoverable-title" class="font-display text-title text-on-surface mb-5">
-        No pudimos cargar la app correctamente. Recarga para continuar.
-      </p>
+    <ng-container appSheetActions>
       <app-button (click)="reloadApp()">Recargar</app-button>
-    </div>
-  </div>
+    </ng-container>
+  </app-sheet>
 }

@@ -1,0 +1,47 @@
+<div
+  class="fixed inset-0 z-60 transition-opacity duration-300"
+  [class.opacity-0]="!open()"
+  [class.pointer-events-none]="!open()"
+  [attr.inert]="!open() ? true : null"
+>
+  <div class="absolute inset-0 bg-black/40" aria-hidden="true" (click)="onBackdropClick()"></div>
+
+  <div
+    [appDialog]="open()"
+    [closeOnEscape]="closeOnEscape()"
+    (appDialogClosed)="onDialogClosed()"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-labelledby]="hasTitle() ? titleId() : null"
+    [attr.aria-describedby]="hasSubtitle() ? subtitleId() : null"
+    class="bg-card shadow-soft absolute inset-x-0 bottom-0 flex max-h-[85dvh] flex-col rounded-t-xl transition-transform duration-300 ease-out"
+    [class.translate-y-full]="!open()"
+    [class.translate-y-0]="open()"
+  >
+    <div class="overflow-y-auto p-5">
+      <p
+        [id]="titleId()"
+        class="font-display text-title text-on-surface"
+        [class.mb-1]="hasSubtitle()"
+        [class.mb-5]="!hasSubtitle()"
+        [class.hidden]="!hasTitle()"
+      >
+        <ng-content select="[appSheetTitle]" />
+      </p>
+
+      <p
+        [id]="subtitleId()"
+        class="font-body text-body-sm text-muted-fg mb-5"
+        [class.hidden]="!hasSubtitle()"
+      >
+        <ng-content select="[appSheetSubtitle]" />
+      </p>
+
+      <ng-content />
+
+      <div class="mt-5 flex flex-col gap-3" [class.hidden]="!hasActions()">
+        <ng-content select="[appSheetActions]" />
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,64 +1,40 @@
-<div
-  class="fixed inset-0 z-50 transition-opacity duration-300"
-  [class.opacity-0]="!open()"
-  [class.pointer-events-none]="!open()"
-  [attr.inert]="!open() ? true : null"
->
-  <!-- Backdrop -->
-  <div class="absolute inset-0 bg-black/40" (click)="close()" aria-hidden="true"></div>
-
-  <!-- Panel -->
-  <div
-    [appDialog]="open()"
-    (appDialogClosed)="close()"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="instructions-title"
-    aria-describedby="instructions-meta"
-    class="bg-card absolute inset-x-0 bottom-0 flex max-h-[85dvh] flex-col rounded-t-xl transition-transform duration-300 ease-out"
-    [class.translate-y-full]="!open()"
-    [class.translate-y-0]="open()"
+@if (exercise(); as ex) {
+  <app-sheet
+    [open]="open()"
+    (closed)="close()"
+    titleId="instructions-title"
+    subtitleId="instructions-meta"
   >
-    @if (exercise(); as ex) {
-      <div class="overflow-y-auto p-5">
-        <!-- Image placeholder -->
-        <div
-          class="bg-surface mb-5 flex h-44 items-center justify-center rounded-lg"
-          aria-hidden="true"
-        >
-          <span class="font-display text-display text-muted-fg select-none">
-            {{ initials() }}
+    <ng-container appSheetTitle>{{ ex.name }}</ng-container>
+    <ng-container appSheetSubtitle>{{ ex.category }} · {{ typeLabel() }}</ng-container>
+
+    <div
+      class="bg-surface mb-5 flex h-44 items-center justify-center rounded-lg"
+      aria-hidden="true"
+    >
+      <span class="font-display text-display text-muted-fg select-none">
+        {{ initials() }}
+      </span>
+    </div>
+
+    <ol class="flex flex-col gap-5">
+      @for (step of ex.instructions; track $index) {
+        <li class="flex gap-4">
+          <span
+            class="bg-primary/10 text-primary font-display text-title flex h-7 w-7 shrink-0 items-center justify-center rounded-full"
+            aria-hidden="true"
+          >
+            {{ $index + 1 }}
           </span>
-        </div>
+          <p class="font-body text-body-sm text-muted-fg pt-0.5 leading-relaxed">
+            {{ step }}
+          </p>
+        </li>
+      }
+    </ol>
 
-        <!-- Title + meta -->
-        <p id="instructions-title" class="font-display text-headline-md text-on-surface mb-0.5">
-          {{ ex.name }}
-        </p>
-        <p id="instructions-meta" class="font-body text-body-sm text-muted-fg mb-6">
-          {{ ex.category }} · {{ typeLabel() }}
-        </p>
-
-        <!-- Instructions -->
-        <ol class="flex flex-col gap-5">
-          @for (step of ex.instructions; track $index) {
-            <li class="flex gap-4">
-              <span
-                class="bg-primary/10 text-primary font-display text-title flex h-7 w-7 shrink-0 items-center justify-center rounded-full"
-                aria-hidden="true"
-              >
-                {{ $index + 1 }}
-              </span>
-              <p class="font-body text-body-md text-on-surface pt-0.5 leading-relaxed">
-                {{ step }}
-              </p>
-            </li>
-          }
-        </ol>
-
-        <!-- Close button -->
-        <app-button class="mt-8 block w-full" (click)="close()">Entendido</app-button>
-      </div>
-    }
-  </div>
-</div>
+    <ng-container appSheetActions>
+      <app-button (click)="close()">Entendido</app-button>
+    </ng-container>
+  </app-sheet>
+}

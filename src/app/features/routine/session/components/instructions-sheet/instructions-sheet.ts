@@ -1,12 +1,17 @@
 import { Component, computed, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { AppButton } from '../../../../../shared/components/button/button';
-import { AppDialog } from '../../../../../shared/directives/dialog.directive';
+import {
+  AppSheet,
+  SheetActionsSlot,
+  SheetSubtitleSlot,
+  SheetTitleSlot,
+} from '../../../../../shared/components/sheet/sheet';
 import { Exercise } from '../../../../../shared/models/exercise.model';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-routine-session-instructions-sheet',
-  imports: [AppButton, AppDialog],
+  imports: [AppButton, AppSheet, SheetTitleSlot, SheetSubtitleSlot, SheetActionsSlot],
   templateUrl: './instructions-sheet.html',
 })
 export class RoutineSessionInstructionsSheet {

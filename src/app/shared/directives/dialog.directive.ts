@@ -1,5 +1,5 @@
 import { Directive, effect, ElementRef, inject, input, output } from '@angular/core';
-import { focusFirstElement, handleDialogKeydown } from '../utils/dialog.utils';
+import { focusFirstElement, trapFocusInContainer } from '../utils/dialog.utils';
 
 /**
  * Focus trap + Escape + restore focus for modal / bottom-sheet panels.
@@ -22,6 +22,8 @@ import { focusFirstElement, handleDialogKeydown } from '../utils/dialog.utils';
 export class AppDialog {
   /** Whether the dialog panel is open. */
   readonly open = input.required<boolean>({ alias: 'appDialog' });
+  /** When false, Escape is ignored (focus trap still active). */
+  readonly closeOnEscape = input(true);
   /** Emitted on Escape (caller should set open to false). */
   readonly closed = output<void>({ alias: 'appDialogClosed' });
 
@@ -34,7 +36,15 @@ export class AppDialog {
       if (!this.open()) return;
 
       const onKeydown = (event: KeyboardEvent) => {
-        handleDialogKeydown(event, this.el.nativeElement, () => this.closed.emit());
+        if (event.key === 'Escape') {
+          if (this.closeOnEscape()) {
+            event.preventDefault();
+            this.closed.emit();
+          }
+          return;
+        }
+
+        trapFocusInContainer(event, this.el.nativeElement);
       };
       document.addEventListener('keydown', onKeydown);
       onCleanup(() => document.removeEventListener('keydown', onKeydown));

@@ -301,6 +301,21 @@ Never mix sharp and rounded corners in the same view.
 - **Inputs & switches:** surface-tinted backgrounds, sage ring on focus,
   no harsh borders.
 
+### Action banner vs bottom sheet
+
+Two separate shells — do **not** combine into one `mode` component:
+
+| Shell             | Component           | Product use                                                                                 |
+| ----------------- | ------------------- | ------------------------------------------------------------------------------------------- |
+| **Action banner** | `app-action-banner` | Optional nudges (install, update available) — app stays usable                              |
+| **Bottom sheet**  | `app-sheet`         | Blocking modals (time picker, exercise instructions, install steps, unrecoverable SW error) |
+
+**Shared content tokens:** title `font-display text-title text-on-surface`; subtitle/body `font-body text-body-sm text-muted-fg`; CTAs via `app-button`.
+
+**Action banner chrome:** top-aligned like toasts (`fixed top-5`, `max-w-sm`, centered); `bg-card border shadow-soft rounded-lg px-4 py-3`; CTAs in a horizontal `grid-cols-2` row (compact button padding). Slots: `[appActionBannerTitle]`, `[appActionBannerSubtitle]`, `[appActionBannerActions]`.
+
+**Bottom sheet chrome:** backdrop `bg-black/40`; panel `bg-card shadow-soft rounded-t-xl p-5` + safe-area; slide-up 300ms; `max-h-[85dvh]`; CTAs stacked vertically. Slots: `[appSheetTitle]`, `[appSheetSubtitle]`, body, `[appSheetActions]`. Single projection slots only (never duplicate `ng-content` across `@if` branches).
+
 ## Icons
 
 Icons come from **Heroicons** (v2, copied inline from [heroicons.com](https://heroicons.com)).
