@@ -1,8 +1,8 @@
-# Align — Deployment & Operations
+# Verteae — Deployment & Operations
 
 Runbook for humans and ops tasks (Vercel, Supabase, CI, versioning, Push, Auth). **Coding agents should read [AGENTS.md](./AGENTS.md) first** — it holds architecture, conventions, and day-to-day commands.
 
-Production: **https://app-correccion-postural.vercel.app**
+Production: **https://app.verteae.com**
 
 The app is a **static Angular SPA** on **Vercel**. There is no custom backend server — **Supabase** (Auth + Postgres + RLS) is the only remote backend.
 
@@ -154,13 +154,13 @@ Settings (reminders on) → PushService → push_subscriptions (Supabase)
 pg_cron (every minute) → send-push-notifications Edge Function → web-push → device
 ```
 
-| Piece                | Location                                                                                                       |
-| -------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Client subscription  | [`src/app/shared/services/push.service.ts`](./src/app/shared/services/push.service.ts)                         |
-| Persist subscription | `SupabaseService.savePushSubscription()` → `push_subscriptions`                                                |
-| Edge Function        | [`supabase/functions/send-push-notifications/index.ts`](./supabase/functions/send-push-notifications/index.ts) |
-| Cron job             | `align-send-push-notifications` (`* * * * *`) — migration `20260603190826_pg_cron_send_push_notifications.sql` |
-| Migrations           | `20260603185808_push_subscriptions.sql`, `20260603190631_push_subscriptions_add_active_days_timezone.sql`      |
+| Piece                | Location                                                                                                         |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Client subscription  | [`src/app/shared/services/push.service.ts`](./src/app/shared/services/push.service.ts)                           |
+| Persist subscription | `SupabaseService.savePushSubscription()` → `push_subscriptions`                                                  |
+| Edge Function        | [`supabase/functions/send-push-notifications/index.ts`](./supabase/functions/send-push-notifications/index.ts)   |
+| Cron job             | `verteae-send-push-notifications` (`* * * * *`) — migration `20260603190826_pg_cron_send_push_notifications.sql` |
+| Migrations           | `20260603185808_push_subscriptions.sql`, `20260603190631_push_subscriptions_add_active_days_timezone.sql`        |
 
 **Secrets (Supabase Dashboard → Edge Functions → send-push-notifications → Secrets):**
 
@@ -178,13 +178,13 @@ Push requires **HTTPS + production build** (service worker). Not available on `n
 
 Configured in Supabase Dashboard, not in repo:
 
-| Setting             | Location                            | Production values                                                                       |
-| ------------------- | ----------------------------------- | --------------------------------------------------------------------------------------- |
-| Site URL            | Authentication → URL Configuration  | `https://app-correccion-postural.vercel.app`                                            |
-| Redirect URLs       | same                                | `https://app-correccion-postural.vercel.app/**`, `https://*.vercel.app/**`              |
-| Google OAuth        | Authentication → Providers → Google | Enable + Client ID/Secret from [Google Cloud Console](https://console.cloud.google.com) |
-| Google redirect URI | Google Cloud → OAuth client (Web)   | `https://<project-ref>.supabase.co/auth/v1/callback`                                    |
-| Email / Magic Link  | Authentication → Providers → Email  | Enable if using `linkWithMagicLink()`                                                   |
+| Setting             | Location                            | Production values                                                                                        |
+| ------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Site URL            | Authentication → URL Configuration  | `https://app.verteae.com`                                                                                |
+| Redirect URLs       | same                                | `https://app.verteae.com/**`, `https://app-correccion-postural.vercel.app/**`, `https://*.vercel.app/**` |
+| Google OAuth        | Authentication → Providers → Google | Enable + Client ID/Secret from [Google Cloud Console](https://console.cloud.google.com)                  |
+| Google redirect URI | Google Cloud → OAuth client (Web)   | `https://<project-ref>.supabase.co/auth/v1/callback`                                                     |
+| Email / Magic Link  | Authentication → Providers → Email  | Enable if using `linkWithMagicLink()`                                                                    |
 
 Google OAuth is free (credentials only). `linkWithGoogle()` redirects to `/settings/account` after link (`SupabaseService.linkWithGoogle()`).
 
@@ -201,7 +201,7 @@ Google OAuth is free (credentials only). `linkWithGoogle()` redirects to `/setti
 | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | Supabase local dev            | CLI + Docker — separate from production (Phase 6)                                                                                |
 | Supabase Branching            | Pro plan — isolated DB preview per PR                                                                                            |
-| Custom domain                 | Optional; currently `*.vercel.app`                                                                                               |
+| Custom domain                 | Active: `app.verteae.com` (apex `verteae.com` reserved for marketing landing)                                                    |
 | Older base migrations in repo | `profiles` / `sessions` exist on remote but predate repo-tracked migrations — pull with `supabase db pull` when setting up local |
 
 ## Troubleshooting

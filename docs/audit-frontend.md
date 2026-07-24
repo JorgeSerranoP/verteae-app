@@ -1,4 +1,4 @@
-# Auditoría Exhaustiva del Frontend — Align
+# Auditoría Exhaustiva del Frontend — Verteae
 
 > Proyecto: PWA Angular 21 (standalone + signals + Tailwind v4) sobre Vercel + Supabase.  
 > Versión analizada: `1.0.7`. Esta auditoría no introduce cambios; cada observación incluye evidencia, justificación, esfuerzo (B/M/A) e impacto (B/M/A).
@@ -378,7 +378,7 @@
 
 ### 10.2 `application/ld+json` duplicado entre `index.html` y `SeoService`
 
-- **Evidencia.** `index.html` línea 47-64 incluye un `WebApplication` schema; `SeoService.updateStructuredData` crea otro con `id="align-structured-data"`. No es duplicado exacto (diferente `id`), pero deja **dos** scripts JSON-LD en producción.
+- **Evidencia.** `index.html` línea 47-64 incluye un `WebApplication` schema; `SeoService.updateStructuredData` crea otro con `id="verteae-structured-data"`. No es duplicado exacto (diferente `id`), pero deja **dos** scripts JSON-LD en producción.
 - **Por qué es un problema.** Google solo indexa el primero válido para un tipo, pero el resto añade ruido. Validar con Rich Results Test.
 - **Beneficios.** Eliminar el estático (`index.html`) y dejar solo el dinámico, o viceversa.
 - **Esfuerzo:** Bajo · **Impacto:** Bajo-Medio.
@@ -657,7 +657,7 @@
 2. **Adoptar Signal Forms o Reactive Forms** para todos los inputs, con validadores reutilizables, ARIA y submit nativo. Hoy el patrón ad-hoc genera deuda en cada nueva pantalla. (§8.1)
 3. **Sistema de feedback consistente (toast + Error UI)** con telemetría opcional. Convertir errores de Supabase en información accionable y registrar incidencias. (§12.1, §13.3)
 4. **Roadmap a Zoneless + OnPush por defecto** acompañado del uso de `resource()`/`linkedSignal` para estado remoto. Mejora rendimiento y madurez técnica. (§5.1, §5.3)
-5. **Refactor de componentes presentacionales reutilizables** (`<app-calendar-day>`, `<app-button>` con projection, directiva `[appDialog]`, nav-bar data-driven). Reduce duplicación y deja una base de componentes “Align” reutilizable. (§2.1, §2.3, §2.4, §2.6)
+5. **Refactor de componentes presentacionales reutilizables** (`<app-calendar-day>`, `<app-button>` con projection, directiva `[appDialog]`, nav-bar data-driven). Reduce duplicación y deja una base de componentes “Verteae” reutilizable. (§2.1, §2.3, §2.4, §2.6)
 6. **SSR/Prerender para landing y** `/onboarding` con `@angular/ssr`, dejando el resto SPA. Mejora SEO real y previews sociales. Solo si captar tráfico desde Google es prioridad. (§10.1, §10.3)
 7. **Internacionalización con** `@angular/localize` desde ahora, aunque solo se compile es-ES. Evita un refactor masivo cuando llegue EN/PT-BR. Combinable con extraer contenido (FAQ, citas, descripciones de rutinas) a archivos de datos. (§14.1, §3.4)
 8. **Política de seguridad de cabeceras** (CSP, Permissions-Policy, Referrer-Policy) en `vercel.json`, alineada con dominios de Supabase y Google OAuth. (§15.1)

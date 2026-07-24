@@ -15,7 +15,7 @@ import {
   type RouteSeoConfig,
 } from '../seo/seo.constants';
 
-const STRUCTURED_DATA_ID = 'align-structured-data';
+const STRUCTURED_DATA_ID = 'verteae-structured-data';
 
 @Injectable({ providedIn: 'root' })
 export class SeoService {
@@ -135,7 +135,7 @@ export class SeoService {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
       name: SEO_BRAND,
-      alternateName: 'Align — Postura y Movilidad',
+      alternateName: 'Verteae — Postura y Movilidad',
       url: siteUrl || undefined,
       description,
       applicationCategory: 'HealthApplication',

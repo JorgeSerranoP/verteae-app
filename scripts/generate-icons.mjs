@@ -75,7 +75,7 @@ const ogTextSvg = Buffer.from(`
     font-size="72"
     font-weight="600"
     fill="${brandPrimary}"
-  >Align</text>
+  >Verteae</text>
   <text
     x="${OG_WIDTH / 2}"
     y="530"

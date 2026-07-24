@@ -1,4 +1,4 @@
-# Auditoría técnica — Align (app-correccion-postural)
+# Auditoría técnica — Verteae (app-correccion-postural)
 
 Audit realizada sobre el repositorio Angular 21 + Supabase, sin proponer código ni refactors. Las observaciones se sustentan en evidencias concretas (`fichero:línea`) y se contrastan con la documentación oficial de Angular, Angular Style Guide, principios SOLID/Clean Architecture, recomendaciones de Supabase y de web.dev / OWASP.
 
@@ -143,7 +143,7 @@ Audit realizada sobre el repositorio Angular 21 + Supabase, sin proponer código
 
 ### 3.6 Storage keys, validaciones de email y límites de feedback son _magic values_
 
-- **Evidencias.** `'align.user'`, `'align.settings'`, `'align.progress'` cada uno en su archivo; regex de email replicado en `account-link.ts:44`; límites 10/2000 caracteres en `feedback.ts:35-39`. Conviene centralizarlos en `core/constants`.
+- **Evidencias.** `'verteae.user'`, `'verteae.settings'`, `'verteae.progress'` cada uno en su archivo; regex de email replicado en `account-link.ts:44`; límites 10/2000 caracteres en `feedback.ts:35-39`. Conviene centralizarlos en `core/constants`.
 - **Esfuerzo:** Bajo · **Impacto:** Bajo–Medio.
 
 ### 3.7 Listado de tiempos del Picker y minuto step hardcodeados

@@ -1,9 +1,9 @@
 ---
 applyTo: 'src/**/*.{html,css,ts}'
-description: 'Align design system rules — use when building UI components, styling, or creating Angular templates for this app'
+description: 'Verteae design system rules — use when building UI components, styling, or creating Angular templates for this app'
 ---
 
-# Align Design System — Coding Rules
+# Verteae Design System — Coding Rules
 
 Reference: [DESIGN.md](../../DESIGN.md) for the full token specification.
 

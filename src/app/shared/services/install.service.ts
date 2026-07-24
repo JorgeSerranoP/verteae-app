@@ -49,10 +49,10 @@ export class InstallService {
 
     switch (this.platform()) {
       case 'ios':
-        return 'En iPhone, añade Align a tu pantalla de inicio para recibir avisos.';
+        return 'En iPhone, añade Verteae a tu pantalla de inicio para recibir avisos.';
       case 'android-chrome':
       case 'desktop-chrome':
-        return 'Instala Align en tu dispositivo para acceder más rápido y usar los recordatorios como una app.';
+        return 'Instala Verteae en tu dispositivo para acceder más rápido y usar los recordatorios como una app.';
       default:
         return null;
     }

@@ -1,4 +1,4 @@
-# Align — Agent Instructions
+# Verteae — Agent Instructions
 
 Posture & mobility wellness app built with Angular 21 (standalone, signals-first). Mobile-first, no NgModules. UI text is in **Spanish (es-ES)**.
 
@@ -212,12 +212,12 @@ For brand/app artwork (logo/avatar/marketing icon), using a static asset from `p
 
 **Local storage** — services auto-sync via `effect()` in their constructor:
 
-| Key              | Owner             | Shape                                                                                        |
-| ---------------- | ----------------- | -------------------------------------------------------------------------------------------- |
-| `align.user`     | `UserService`     | `{ name, goal, onboardingCompleted }`                                                        |
-| `align.settings` | `SettingsService` | settings object (days, duration, reminders, appearance)                                      |
-| `align.progress` | `ProgressService` | `{ dates: string[], durations: Record<'YYYY-MM-DD', seconds> }` (migrates legacy `string[]`) |
-| `align.install`  | `InstallService`  | `{ nudgeDismissed: boolean }`                                                                |
+| Key                | Owner             | Shape                                                                                        |
+| ------------------ | ----------------- | -------------------------------------------------------------------------------------------- |
+| `verteae.user`     | `UserService`     | `{ name, goal, onboardingCompleted }`                                                        |
+| `verteae.settings` | `SettingsService` | settings object (days, duration, reminders, appearance)                                      |
+| `verteae.progress` | `ProgressService` | `{ dates: string[], durations: Record<'YYYY-MM-DD', seconds> }` (migrates legacy `string[]`) |
+| `verteae.install`  | `InstallService`  | `{ nudgeDismissed: boolean }`                                                                |
 
 **Supabase** (`SupabaseService`) — anonymous auth with optional Google/Magic Link. Client uses `@supabase/auth-js` + `@supabase/postgrest-js` only (no Realtime/Storage) via `createSupabaseLiteClient()` in `shared/utils/create-supabase-lite-client.ts` — saves ~90 kB vs full `@supabase/supabase-js` (PERF-05).
 
@@ -246,7 +246,7 @@ For brand/app artwork (logo/avatar/marketing icon), using a static asset from `p
 | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | [`nav-tabs.constants.ts`](./src/app/shared/constants/nav-tabs.constants.ts)         | `NAV_TABS`, `TAB_PATHS`, `buildTabRoutes()` — edit when adding/reordering bottom tabs                        |
 | [`app-routes.constants.ts`](./src/app/shared/constants/app-routes.constants.ts)     | `APP_ROUTES` — absolute URLs for `routerLink` / `navigate` / guards                                          |
-| [`storage-keys.constants.ts`](./src/app/shared/constants/storage-keys.constants.ts) | `STORAGE_KEYS` — `align.user` / `.settings` / `.progress` / `.install`                                       |
+| [`storage-keys.constants.ts`](./src/app/shared/constants/storage-keys.constants.ts) | `STORAGE_KEYS` — `verteae.user` / `.settings` / `.progress` / `.install`                                     |
 | [`calendar.constants.ts`](./src/app/shared/constants/calendar.constants.ts)         | `WEEKDAY_NAMES`, `WEEKDAY_LABELS` (Monday-first, es-ES)                                                      |
 | [`validation.constants.ts`](./src/app/shared/constants/validation.constants.ts)     | `EMAIL_REGEX`, `FEEDBACK_MIN_LENGTH` / `FEEDBACK_MAX_LENGTH`                                                 |
 | [`time.constants.ts`](./src/app/shared/constants/time.constants.ts)                 | `TIME_PICKER_MINUTE_STEP`                                                                                    |
@@ -256,7 +256,7 @@ For brand/app artwork (logo/avatar/marketing icon), using a static asset from `p
 
 ## Design System
 
-The app uses the **"Align"** design system (calm, minimalist, mobile-first).
+The app uses the **"Verteae"** design system (calm, minimalist, mobile-first).
 
 Use these as the single source of truth:
 
@@ -281,7 +281,7 @@ Operational rules for agents:
 
 ## Deployment
 
-Static SPA on **Vercel**; backend = **Supabase**. Production: **https://app-correccion-postural.vercel.app**
+Static SPA on **Vercel**; backend = **Supabase**. Production: **https://app.verteae.com**
 
 - **CI** (`npm run verify`): `format:check` + `lint` only — no build, no tests yet
 - **Build** runs on Vercel via `npm run build` (requires `SUPABASE_URL`, `SUPABASE_ANON_KEY`)

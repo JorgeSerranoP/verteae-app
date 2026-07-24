@@ -6,7 +6,7 @@ const VAPID_PUBLIC_KEY = Deno.env.get('VAPID_PUBLIC_KEY')!;
 const VAPID_PRIVATE_KEY = Deno.env.get('VAPID_PRIVATE_KEY')!;
 const CRON_SECRET = Deno.env.get('CRON_SECRET')!;
 
-webpush.setVapidDetails('mailto:align@align.app', VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
+webpush.setVapidDetails('mailto:hola@verteae.com', VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,

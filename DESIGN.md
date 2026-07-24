@@ -1,6 +1,6 @@
 ---
 version: alpha
-name: Align — Mobility & Posture
+name: Verteae — Mobility & Posture
 description: A calm, minimalist mobile-first design system for a daily mobility, stretching and posture app. Sage & Cream palette, soft modern typography, generous whitespace, low-friction interactions.
 
 colors:
@@ -191,11 +191,11 @@ icons:
   color: currentColor
 ---
 
-# Align — Design System
+# Verteae — Design System
 
 ## Overview
 
-Align is a mobile-first wellness app for daily mobility, stretching and posture
+Verteae is a mobile-first wellness app for daily mobility, stretching and posture
 correction. The interface should feel **calm, minimalist, premium and
 unhurried** — closer to a meditation app than a fitness tracker. There is no
 gamification, no streaks-as-pressure, no loud colors. Every screen is built to
@@ -203,7 +203,7 @@ make the daily routine feel **easy, pleasant and almost automatic**.
 
 Target audience: adults who spend long hours sitting and want a low-friction
 habit, not a workout. The emotional response we want: _relief, lightness,
-Align focus_.
+Verteae focus_.
 
 Inspirations: modern wellness apps, iOS-style clarity, lots of whitespace,
 soft serif/sans pairings, breathing-rhythm animations.

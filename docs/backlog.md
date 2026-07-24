@@ -1,4 +1,4 @@
-# Backlog consolidado — Align
+# Backlog consolidado — Verteae
 
 > Documento único de trabajo que fusiona los hallazgos de [`docs/audit-architecture.md`](./audit-architecture.md) y [`docs/audit-frontend.md`](./audit-frontend.md), eliminando duplicados y agrupando por categoría. Cada ítem indica evidencia (auditorías de origen), impacto, esfuerzo y prioridad.
 >
@@ -78,7 +78,7 @@
 
 - **Estado.** Cerrado (2026-07-17).
 - **Descripción.** `AGENTS.md` tenía deriva (effects en `app.ts`, "prompt" en `VERSION_READY`, sin documentar toasts). Mantener alineado tras cambios de arquitectura.
-- **Hecho.** Sincronizado con código real: `SeoService`, `InstallService`, `align.install`, componentes PWA/install, utils y constants faltantes, excepción documentada en shell de `/routine`. Runbook de deploy extraído a [`DEPLOYMENT.md`](../DEPLOYMENT.md) en raíz; `AGENTS.md` adelgazado (~280 líneas operativas).
+- **Hecho.** Sincronizado con código real: `SeoService`, `InstallService`, `verteae.install`, componentes PWA/install, utils y constants faltantes, excepción documentada en shell de `/routine`. Runbook de deploy extraído a [`DEPLOYMENT.md`](../DEPLOYMENT.md) en raíz; `AGENTS.md` adelgazado (~280 líneas operativas).
 - **Evidencia.** Arch §6.11.
 - **Impacto.** Documentación de referencia para humanos y agentes ya no da seguridad falsa.
 - **Esfuerzo.** Bajo · **Prioridad.** ~~P3~~ cerrado.
@@ -331,7 +331,7 @@
 
 - **Estado.** Cerrado (2026-07-17).
 - **Descripción.** Repetidos a lo largo del repo:
-  - Storage keys (`'align.user'`, `'align.settings'`, `'align.progress'`) en cada archivo.
+  - Storage keys (`'verteae.user'`, `'verteae.settings'`, `'verteae.progress'`) en cada archivo.
   - Regex de email en `account-link.ts:44`.
   - Límites 10/2000 caracteres del feedback en `feedback.ts:35-39`.
   - Rutas como literales en 12+ sitios (`router.navigate(['/home'])`, `routerLink="/settings/account"`).
@@ -627,7 +627,7 @@
 
 - **Estado.** Cerrado (2026-07-17).
 - **Descripción.** `og:image` apunta hoy a `/android-chrome-512x512.png` (15 KB, cuadrada). Las recomendaciones OG/Twitter son 1200×630 (1.91:1). Previews en X/Telegram/Slack salen recortadas.
-- **Hecho.** `public/og-image.png` 1200×630 (logo + “Align” + claim) generado en `scripts/generate-icons.mjs`. `SEO_OG_IMAGE_PATH` / width / height; meta `og:image` + `twitter:image` en `index.html` y `SeoService`.
+- **Hecho.** `public/og-image.png` 1200×630 (logo + “Verteae” + claim) generado en `scripts/generate-icons.mjs`. `SEO_OG_IMAGE_PATH` / width / height; meta `og:image` + `twitter:image` en `index.html` y `SeoService`.
 - **Evidencia.** Front §10.3.
 - **Impacto.** CTR al compartir; importa si se promociona la app en redes.
 - **Esfuerzo.** Bajo · **Prioridad.** ~~P2~~ cerrado.
@@ -635,8 +635,8 @@
 ### SEO-04 — Eliminar JSON-LD duplicado (estático en `index.html` + dinámico en `SeoService`) ✅
 
 - **Estado.** Cerrado (2026-07-17).
-- **Descripción.** `index.html:47-64` incluye un `WebApplication` schema; `SeoService.updateStructuredData` crea otro con `id="align-structured-data"`. Dos scripts JSON-LD en producción ⇒ ruido. Dejar solo el dinámico (o solo el estático) y validar con Rich Results Test.
-- **Hecho.** Solo dinámico: eliminado el `<script>` de `index.html` y `public/webapp.schema.json`. `SeoService` crea/actualiza el único JSON-LD (`id="align-structured-data"`, `blob:` para CSP).
+- **Descripción.** `index.html:47-64` incluye un `WebApplication` schema; `SeoService.updateStructuredData` crea otro con `id="verteae-structured-data"`. Dos scripts JSON-LD en producción ⇒ ruido. Dejar solo el dinámico (o solo el estático) y validar con Rich Results Test.
+- **Hecho.** Solo dinámico: eliminado el `<script>` de `index.html` y `public/webapp.schema.json`. `SeoService` crea/actualiza el único JSON-LD (`id="verteae-structured-data"`, `blob:` para CSP).
 - **Evidencia.** Front §10.2.
 - **Impacto.** Limpieza SEO técnico.
 - **Esfuerzo.** Bajo · **Prioridad.** ~~P3~~ cerrado.

@@ -8,5 +8,5 @@ import { SettingsSubpageShell } from '../components/subpage-shell/subpage-shell'
   templateUrl: './contact.html',
 })
 export class SettingsContact {
-  protected readonly email = 'hola@align.app';
+  protected readonly email = 'hola@verteae.com';
 }
