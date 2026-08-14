@@ -1,0 +1,20 @@
+<app-sheet
+  [open]="posthog.needsConsent()"
+  [dismissOnBackdrop]="false"
+  [closeOnEscape]="false"
+  titleId="analytics-consent-title"
+  subtitleId="analytics-consent-subtitle"
+>
+  <ng-container appSheetTitle>¿Nos ayudas a mejorar Verteae?</ng-container>
+  <ng-container appSheetSubtitle>
+    Con tu permiso usamos analítica anónima para entender cómo se usa la app. Puedes cambiarlo
+    cuando quieras en Ajustes.
+  </ng-container>
+  <p class="font-body text-body-sm text-muted-fg">
+    Los datos se envían a PostHog, en servidores de la Unión Europea. No vendemos tu información.
+  </p>
+  <ng-container appSheetActions>
+    <app-button (click)="posthog.accept()">Aceptar</app-button>
+    <app-button variant="secondary" (click)="posthog.decline()">Ahora no</app-button>
+  </ng-container>
+</app-sheet>

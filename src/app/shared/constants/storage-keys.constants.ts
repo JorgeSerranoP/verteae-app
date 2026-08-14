@@ -4,6 +4,7 @@ export const STORAGE_KEYS = {
   settings: 'verteae.settings',
   progress: 'verteae.progress',
   install: 'verteae.install',
+  analytics: 'verteae.analytics',
 } as const;
 
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];

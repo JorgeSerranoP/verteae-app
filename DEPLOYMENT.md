@@ -56,6 +56,9 @@ Browser talks **directly** to Supabase via `@supabase/auth-js` + `@supabase/post
 - `https://fcm.googleapis.com`
 - `https://updates.push.services.mozilla.com`
 - `https://web.push.apple.com`
+- `https://*.posthog.com` and `https://*.i.posthog.com` (PostHog EU ingest + assets)
+
+`script-src` also allows `https://*.posthog.com` and `https://*.i.posthog.com` because the SDK may load extra bundles (web vitals, etc.).
 
 PWA assets use `no-cache` on `index.html`, `ngsw-worker.js`, and `ngsw.json`.
 
@@ -76,6 +79,8 @@ All services import `environment` from `src/environments/environment.ts`. Import
 | `SUPABASE_ANON_KEY` | yes      | Production + Preview   | `environment.supabaseKey` (anon/publishable key — **never** `service_role`) |
 | `VAPID_PUBLIC_KEY`  | no       | Production + Preview   | `environment.vapidPublicKey`                                                |
 | `SITE_URL`          | no       | Production recommended | `environment.siteUrl`; previews fall back to `https://${VERCEL_URL}`        |
+| `POSTHOG_KEY`       | no       | Production + Preview   | `environment.posthogKey` (project token; empty disables analytics)          |
+| `POSTHOG_HOST`      | no       | Production + Preview   | `environment.posthogHost`; defaults to `https://eu.i.posthog.com`           |
 
 Local `ng serve` uses gitignored `environment.ts` only — no env vars needed. Local `npm run build` requires the same vars as Vercel.
 

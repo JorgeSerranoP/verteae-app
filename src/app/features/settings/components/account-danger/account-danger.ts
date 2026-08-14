@@ -2,6 +2,7 @@ import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/c
 import { Router } from '@angular/router';
 import { APP_ROUTES } from '../../../../shared/constants/app-routes.constants';
 import { NotificationService } from '../../../../shared/services/notification.service';
+import { PosthogService } from '../../../../shared/services/posthog.service';
 import { ProgressService } from '../../../../shared/services/progress.service';
 import { PushService } from '../../../../shared/services/push.service';
 import { SettingsService } from '../../../../shared/services/settings.service';
@@ -23,6 +24,7 @@ export class SettingsAccountDanger {
   private readonly user = inject(UserService);
   private readonly push = inject(PushService);
   private readonly notifications = inject(NotificationService);
+  private readonly posthog = inject(PosthogService);
 
   protected readonly isAnonymous = computed(() => this.supabase.isAnonymous());
 
@@ -60,5 +62,6 @@ export class SettingsAccountDanger {
     this.progress.resetProgress();
     this.settings.resetAll();
     this.user.resetAll();
+    this.posthog.resetIdentity();
   }
 }

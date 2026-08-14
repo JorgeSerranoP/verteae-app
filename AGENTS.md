@@ -32,6 +32,7 @@ Posture & mobility wellness app built with Angular 21 (standalone, signals-first
 - Nav visibility is controlled by `showNav()` computed signal in `app.ts` — built with `toSignal()` from `@angular/core/rxjs-interop` wrapping a `Router.events` stream; also calls `InstallService.consumePendingNudge(url)` on each navigation
 - `<app-toast-host />` is always mounted (including `/onboarding` and `/routine/session`) for global feedback
 - `<app-update-sheet />` and `<app-install-sheet />` are always mounted; update sheet driven by `UpdateService`, install sheet by `InstallService`
+- `<app-analytics-consent-sheet />` is always mounted; shown until the user accepts or declines PostHog. Driven by `PosthogService` (no init until consent).
 - `ThemeService` (injected in `App` constructor) syncs CSS classes to `<html>`: `dark` (from `settings.darkMode()`) and `reduce-animations` (from `settings.reduceAnimations()`) via `effect()` calls inside the service; also updates all `<meta name="theme-color">` tags to `THEME_COLOR_LIGHT` / `THEME_COLOR_DARK` (`theme-colors.constants.ts`, matching `--color-neutral`). Both appearance toggles seed from OS preferences (`prefers-color-scheme`, `prefers-reduced-motion`) on first visit; stored values override. **Reduce animations UI:** `animationsReduced` (effective on/off) drives the toggle; when `motionControlledBySystem` (`prefers-reduced-motion`), the toggle shows on + disabled with helper copy. `@media (prefers-reduced-motion: reduce)` in `animations.css` always applies as an accessibility floor.
 - `SeoService` (injected in `App` constructor) updates `<title>`, meta tags, canonical link, and JSON-LD on every `NavigationEnd` from `SEO_ROUTE_CONFIG`
 
@@ -84,7 +85,7 @@ settings/
   settings.routes.ts              ← settingsRoutes + SETTINGS_DEEP_PATHS
   components/                     ← sections embedded in /settings only
     profile/                      ← SettingsProfile (name, email summary)
-    routine/, appearance/, about/
+    routine/, appearance/, analytics/, about/
     help/                         ← hub: links to faq, contact, feedback
     legal/                        ← hub: links to privacy, terms
     account-danger/               ← SettingsAccountDanger (sign out + delete; local-only delete when anonymous)
@@ -114,6 +115,7 @@ Use `app-settings-subpage-shell` (`title`, optional `subtitle`) to wrap deep-pag
 | `app-update-sheet`              | —                                                                                                                                                               | PWA update prompt (top banner + unrecoverable modal); driven by `UpdateService` |
 | `app-install-sheet`             | —                                                                                                                                                               | PWA install nudge (top banner); driven by `InstallService`                      |
 | `app-install-instructions`      | — (reads `InstallService.instructionsOpen`)                                                                                                                     | Modal with iOS/Android install steps                                            |
+| `app-analytics-consent-sheet`   | — (reads `PosthogService.needsConsent`)                                                                                                                         | Opt-in sheet for PostHog; blocking until accept/decline                         |
 | `app-reminder-preferences-card` | `enabled`, `time`, `activeDays` (required); `showPermissionDenied`, `installHint`; emits `enabledChange`, `timeChange`, `dayToggle`, `installHintClick`         | Reminder toggle + time + days; onboarding & settings                            |
 | `[appDialog]`                   | `appDialog` (open boolean), `closeOnEscape` (default `true`); emits `appDialogClosed`                                                                           | Focus trap + Escape + restore focus on modal panels                             |
 
@@ -141,7 +143,7 @@ Use `app-settings-subpage-shell` (`title`, optional `subtitle`) to wrap deep-pag
 
 **Supabase errors:** mutations return `{ error: SupabaseFailure \| null }` where `SupabaseFailure = { message, code? }`. Map codes in [`supabase-error.utils.ts`](./src/app/shared/utils/supabase-error.utils.ts); never show raw PostgREST/GoTrue English strings to users.
 
-**Destructive data flows:** linked-account delete calls `resetAllUserData()` first; local `resetAll()` runs only after cloud success. Anonymous users use **Eliminar datos locales** (local only; also calls `push.unsubscribe({ notify: false })`). Onboarding stays on step _ready_ if `saveProfile` fails; user can retry or **Continuar sin sincronizar**.
+**Destructive data flows:** linked-account delete calls `resetAllUserData()` first; local `resetAll()` runs only after cloud success. Anonymous users use **Eliminar datos locales** (local only; also calls `push.unsubscribe({ notify: false })`). Both delete paths call `PosthogService.resetIdentity()`. Onboarding stays on step _ready_ if `saveProfile` fails; user can retry or **Continuar sin sincronizar**.
 
 ## Services Pattern
 
@@ -176,6 +178,7 @@ Inject services in components with `inject(MyService)` (not constructor injectio
 | `PushService`         | `permissionState`, `isSupported`                                                                                                                                            | `requestAndSubscribe()`, `unsubscribe()` — toasts on activate/deactivate/sync failure (debounced)                                                                                                                                                                                                                                                                                                                                                        |
 | `SupabaseService`     | `isAnonymous`, `userEmail`, `authProvider`                                                                                                                                  | Auth: `ensureAnonymousSession()` (lazy), `signOut()`, `linkWithGoogle()`, `linkWithMagicLink()`, `onAuthStateChange()`. Data: `saveProfile`/`loadProfile`, `saveSession`, `loadCompletedDates`, `loadSessionDurations`, `deleteAllSessions`, `resetProfile`, `resetAllUserData`, `submitSuggestion`, `savePushSubscription`, `updatePushSubscriptionSettings`, `deletePushSubscriptions`. Returns `MutationResult` / `LoadResult` with structured errors |
 | `LoggerService`       | —                                                                                                                                                                           | `error()`, `warn()`, `info()` — console in dev; use instead of raw `console.*` in services                                                                                                                                                                                                                                                                                                                                                               |
+| `PosthogService`      | `consent`, `needsConsent`, `isEnabled`, `isConfigured`                                                                                                                      | `accept()`, `decline()`, `setEnabled()`, `resetIdentity()` — inits `posthog-js` outside `NgZone` only after opt-in; EU host from `environment`                                                                                                                                                                                                                                                                                                           |
 
 ## Code Conventions
 
@@ -212,12 +215,13 @@ For brand/app artwork (logo/avatar/marketing icon), using a static asset from `p
 
 **Local storage** — services auto-sync via `effect()` in their constructor:
 
-| Key                | Owner             | Shape                                                                                        |
-| ------------------ | ----------------- | -------------------------------------------------------------------------------------------- |
-| `verteae.user`     | `UserService`     | `{ name, goal, onboardingCompleted }`                                                        |
-| `verteae.settings` | `SettingsService` | settings object (days, duration, reminders, appearance)                                      |
-| `verteae.progress` | `ProgressService` | `{ dates: string[], durations: Record<'YYYY-MM-DD', seconds> }` (migrates legacy `string[]`) |
-| `verteae.install`  | `InstallService`  | `{ nudgeDismissed: boolean }`                                                                |
+| Key                 | Owner             | Shape                                                                                        |
+| ------------------- | ----------------- | -------------------------------------------------------------------------------------------- |
+| `verteae.user`      | `UserService`     | `{ name, goal, onboardingCompleted }`                                                        |
+| `verteae.settings`  | `SettingsService` | settings object (days, duration, reminders, appearance)                                      |
+| `verteae.progress`  | `ProgressService` | `{ dates: string[], durations: Record<'YYYY-MM-DD', seconds> }` (migrates legacy `string[]`) |
+| `verteae.install`   | `InstallService`  | `{ nudgeDismissed: boolean }`                                                                |
+| `verteae.analytics` | `PosthogService`  | `{ consent: 'granted' \| 'denied' }` (absent = undecided; SDK not initialized)               |
 
 **Supabase** (`SupabaseService`) — anonymous auth with optional Google/Magic Link. Client uses `@supabase/auth-js` + `@supabase/postgrest-js` only (no Realtime/Storage) via `createSupabaseLiteClient()` in `shared/utils/create-supabase-lite-client.ts` — saves ~90 kB vs full `@supabase/supabase-js` (PERF-05).
 
@@ -246,7 +250,7 @@ For brand/app artwork (logo/avatar/marketing icon), using a static asset from `p
 | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | [`nav-tabs.constants.ts`](./src/app/shared/constants/nav-tabs.constants.ts)         | `NAV_TABS`, `TAB_PATHS`, `buildTabRoutes()` — edit when adding/reordering bottom tabs                        |
 | [`app-routes.constants.ts`](./src/app/shared/constants/app-routes.constants.ts)     | `APP_ROUTES` — absolute URLs for `routerLink` / `navigate` / guards                                          |
-| [`storage-keys.constants.ts`](./src/app/shared/constants/storage-keys.constants.ts) | `STORAGE_KEYS` — `verteae.user` / `.settings` / `.progress` / `.install`                                     |
+| [`storage-keys.constants.ts`](./src/app/shared/constants/storage-keys.constants.ts) | `STORAGE_KEYS` — `verteae.user` / `.settings` / `.progress` / `.install` / `.analytics`                      |
 | [`calendar.constants.ts`](./src/app/shared/constants/calendar.constants.ts)         | `WEEKDAY_NAMES`, `WEEKDAY_LABELS` (Monday-first, es-ES)                                                      |
 | [`validation.constants.ts`](./src/app/shared/constants/validation.constants.ts)     | `EMAIL_REGEX`, `FEEDBACK_MIN_LENGTH` / `FEEDBACK_MAX_LENGTH`                                                 |
 | [`time.constants.ts`](./src/app/shared/constants/time.constants.ts)                 | `TIME_PICKER_MINUTE_STEP`                                                                                    |
