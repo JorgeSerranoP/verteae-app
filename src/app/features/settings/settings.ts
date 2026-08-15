@@ -1,6 +1,7 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PageHeader } from '../../shared/components/page-header/page-header';
 import { SettingsProfile } from './components/profile/profile';
+import { SettingsGoal } from './components/goal/goal';
 import { SettingsRoutine } from './components/routine/routine';
 import { SettingsAnalytics } from './components/analytics/analytics';
 import { SettingsAppearance } from './components/appearance/appearance';
@@ -15,6 +16,7 @@ import { SettingsAccountDanger } from './components/account-danger/account-dange
   imports: [
     PageHeader,
     SettingsProfile,
+    SettingsGoal,
     SettingsRoutine,
     SettingsAppearance,
     SettingsAnalytics,

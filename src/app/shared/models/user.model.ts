@@ -9,6 +9,13 @@ export const GOAL_LABELS: Record<Goal, string> = {
   habits: 'Crear un hábito',
 };
 
+export const GOAL_DESCRIPTIONS: Record<Goal, string> = {
+  posture: 'La de estar sentado frente a la pantalla',
+  mobility: 'Cuello, hombros y cadera después de horas en la silla',
+  stress: 'Soltar lo que se acumula en un día de escritorio',
+  habits: 'Que no se me olvide, aunque el día se llene',
+};
+
 /** Lowercase fragment for preview copy: “porque elegiste …” */
 export const GOAL_REASON_LABELS: Record<Goal, string> = {
   posture: 'mejorar tu postura',
@@ -16,6 +23,12 @@ export const GOAL_REASON_LABELS: Record<Goal, string> = {
   stress: 'reducir tensión',
   habits: 'crear el hábito',
 };
+
+export const GOAL_OPTIONS = GOAL_VALUES.map((value) => ({
+  value,
+  label: GOAL_LABELS[value],
+  description: GOAL_DESCRIPTIONS[value],
+}));
 
 export interface UserProfile {
   name: string | null;

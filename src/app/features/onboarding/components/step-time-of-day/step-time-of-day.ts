@@ -8,12 +8,12 @@ import {
 } from '@angular/core';
 import { AppButton } from '../../../../shared/components/button/button';
 import { ONBOARDING_TIME_OPTIONS } from '../../onboarding.constants';
-import { OnboardingOptionCard } from '../option-card/option-card';
+import { OptionCard } from '../../../../shared/components/option-card/option-card';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-onboarding-step-time-of-day',
-  imports: [OnboardingOptionCard, AppButton],
+  imports: [OptionCard, AppButton],
   templateUrl: './step-time-of-day.html',
 })
 export class OnboardingStepTimeOfDay {

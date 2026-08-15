@@ -55,6 +55,11 @@ export class RoutineService {
     }
   }
 
+  /** Points the current pick at the goal/time recommendation. */
+  applyRecommendation(): void {
+    this._selectedRoutine.set(this.recommendedRoutine());
+  }
+
   private findRoutine(id: string, routines: Routine[]): Routine | undefined {
     return routines.find((routine) => routine.id === id);
   }
