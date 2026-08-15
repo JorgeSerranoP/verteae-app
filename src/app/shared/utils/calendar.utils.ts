@@ -4,8 +4,7 @@ import type { DayState } from '../models/progress.model';
 const DAY_STATE_LABELS: Record<Exclude<DayState, 'empty'>, string> = {
   complete: 'completado',
   'today-complete': 'hoy, completado',
-  today: 'hoy, pendiente',
-  pending: 'pendiente',
+  today: 'hoy',
   future: 'sin sesión',
 };
 

@@ -10,7 +10,7 @@
       [showPermissionDenied]="push.permissionState() === 'denied'"
       [installHint]="installHint()"
       (enabledChange)="onRemindersToggle($event)"
-      (timeChange)="settings.setReminderTime($event)"
+      (timeChange)="onTimeChange($event)"
       (dayToggle)="onActiveDayToggle($event)"
       (installHintClick)="onInstallHintClick()"
     />

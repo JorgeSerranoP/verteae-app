@@ -1,4 +1,4 @@
-export type DayState = 'complete' | 'today' | 'today-complete' | 'pending' | 'future' | 'empty';
+export type DayState = 'complete' | 'today' | 'today-complete' | 'future' | 'empty';
 
 export interface CalendarDay {
   dateNum: number;

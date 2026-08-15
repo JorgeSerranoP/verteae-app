@@ -93,7 +93,7 @@ export class ProgressService {
     const todayKey = toDateKey(new Date());
     const dateKey = toDateKey(date);
     if (dateKey === todayKey) return this.isDayComplete(date) ? 'today-complete' : 'today';
-    if (dateKey < todayKey) return this.isDayComplete(date) ? 'complete' : 'pending';
+    if (dateKey < todayKey && this.isDayComplete(date)) return 'complete';
     return 'future';
   }
 

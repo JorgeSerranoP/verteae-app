@@ -7,7 +7,6 @@ const CELL_CLASS: Record<DayState, string> = {
   'today-complete':
     'bg-primary ring-primary ring-offset-neutral flex h-9 w-9 items-center justify-center rounded-full ring-2 ring-offset-2',
   today: 'border-primary flex h-9 w-9 items-center justify-center rounded-full border-2',
-  pending: 'flex h-9 w-9 items-center justify-center',
   future: 'flex h-9 w-9 items-center justify-center',
 };
 
@@ -15,7 +14,6 @@ const TEXT_CLASS: Record<Exclude<DayState, 'empty'>, string> = {
   complete: 'font-body text-label text-primary-fg font-semibold',
   'today-complete': 'font-body text-label text-primary-fg font-semibold',
   today: 'font-body text-label text-primary font-semibold',
-  pending: 'font-body text-label text-on-surface',
   future: 'font-body text-label text-muted-fg',
 };
 

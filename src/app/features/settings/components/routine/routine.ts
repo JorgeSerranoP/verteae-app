@@ -2,6 +2,7 @@ import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/c
 import { ReminderPreferencesCard } from '../../../../shared/components/reminder-preferences-card/reminder-preferences-card';
 import { InstallService } from '../../../../shared/services/install.service';
 import { PushService } from '../../../../shared/services/push.service';
+import { RoutineService } from '../../../../shared/services/routine.service';
 import { SettingsService } from '../../../../shared/services/settings.service';
 
 @Component({
@@ -14,6 +15,7 @@ export class SettingsRoutine {
   protected readonly settings = inject(SettingsService);
   protected readonly push = inject(PushService);
   protected readonly install = inject(InstallService);
+  private readonly routines = inject(RoutineService);
 
   protected readonly installHint = computed(() =>
     this.settings.remindersEnabled() ? this.install.reminderInstallHint() : null,
@@ -30,6 +32,11 @@ export class SettingsRoutine {
       this.settings.setRemindersEnabled(false);
       await this.push.unsubscribe();
     }
+  }
+
+  protected onTimeChange(time: string): void {
+    this.settings.setReminderTime(time);
+    this.routines.applyRecommendation();
   }
 
   protected onActiveDayToggle(index: number): void {
