@@ -10,6 +10,13 @@
       (goBack)="onFinish()"
       (viewProgress)="onViewProgress()"
     />
+    <app-routine-session-reminder-sheet
+      [open]="reminderSheetOpen()"
+      [reminderTime]="reminderTime()"
+      [busy]="reminderBusy()"
+      (accepted)="onRemindersAccepted()"
+      (declined)="onRemindersDeclined()"
+    />
   } @else {
     <!-- ─── SESSION ─── -->
     <div class="flex flex-col gap-6">

@@ -1,0 +1,19 @@
+<app-sheet
+  [open]="open()"
+  [dismissOnBackdrop]="false"
+  [closeOnEscape]="true"
+  titleId="session-reminder-title"
+  subtitleId="session-reminder-subtitle"
+  (closed)="declined.emit()"
+>
+  <ng-container appSheetTitle>¿Te avisamos a las {{ timeLabel() }}?</ng-container>
+  <ng-container appSheetSubtitle>
+    Así no depende de acordarte. Puedes cambiar la hora cuando quieras en Ajustes.
+  </ng-container>
+  <ng-container appSheetActions>
+    <app-button [disabled]="busy()" (click)="accepted.emit()">Sí, recuérdamelo</app-button>
+    <app-button variant="secondary" [disabled]="busy()" (click)="declined.emit()">
+      Ahora no
+    </app-button>
+  </ng-container>
+</app-sheet>

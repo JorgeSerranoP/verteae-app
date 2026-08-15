@@ -20,13 +20,24 @@ export class RoutineService {
   readonly routines = this._routines.asReadonly();
 
   /** Defaults to the goal/time recommendation; updated when the user picks a routine. */
-  private readonly _selectedRoutine = signal<Routine>(this.getRecommendedRoutine(this._routines()));
+  private readonly _selectedRoutine = signal<Routine>(
+    this.getRecommendedRoutine(this._routines(), this.user.goal(), this.settings.reminderTime()),
+  );
   readonly routine = this._selectedRoutine.asReadonly();
 
   /** Routine that best matches the user's goal and preferred workout time. */
   readonly recommendedRoutine = computed(() => {
-    return this.getRecommendedRoutine(this._routines());
+    return this.getRecommendedRoutine(
+      this._routines(),
+      this.user.goal(),
+      this.settings.reminderTime(),
+    );
   });
+
+  /** Same matching as `recommendedRoutine`, from draft onboarding values. */
+  recommendFor(goal: Goal | null, reminderTime: string): Routine {
+    return this.getRecommendedRoutine(this._routines(), goal, reminderTime);
+  }
 
   readonly routinesByFocus = computed((): RoutineFocusGroup[] => {
     const routines = this._routines();
@@ -59,15 +70,19 @@ export class RoutineService {
     return fallback;
   }
 
-  private getPreferredTimeOfDay(): RoutineTimeOfDay {
-    const hour = Number(this.settings.reminderTime().split(':')[0]);
+  private getPreferredTimeOfDay(reminderTime: string): RoutineTimeOfDay {
+    const hour = Number(reminderTime.split(':')[0]);
     return hour >= 14 ? 'evening' : 'morning';
   }
 
-  private getRecommendedRoutine(routines: Routine[]): Routine {
-    const goal: Goal = this.user.goal() ?? 'posture';
-    const preferredTime = this.getPreferredTimeOfDay();
-    const matchingGoal = routines.filter((routine) => routine.goals.includes(goal));
+  private getRecommendedRoutine(
+    routines: Routine[],
+    goal: Goal | null,
+    reminderTime: string,
+  ): Routine {
+    const resolvedGoal: Goal = goal ?? 'posture';
+    const preferredTime = this.getPreferredTimeOfDay(reminderTime);
+    const matchingGoal = routines.filter((routine) => routine.goals.includes(resolvedGoal));
 
     if (matchingGoal.length === 0) {
       return this.getFallbackRoutine(routines);

@@ -1,6 +1,13 @@
-import { Component, computed, input, output, signal, ChangeDetectionStrategy } from '@angular/core';
+import {
+  Component,
+  computed,
+  input,
+  linkedSignal,
+  output,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { AppButton } from '../../../../shared/components/button/button';
-import { Goal } from '../../../../shared/models/user.model';
+import { GOAL_LABELS, Goal } from '../../../../shared/models/user.model';
 import { OnboardingOptionCard } from '../option-card/option-card';
 
 interface GoalOption {
@@ -20,32 +27,32 @@ export class OnboardingStepGoal {
   readonly value = input<Goal | null>(null);
   readonly selected = output<Goal>();
 
-  protected readonly localValue = signal<Goal | null>(null);
+  protected readonly localValue = linkedSignal(() => this.value());
   protected readonly canContinue = computed(() => this.localValue() !== null);
 
   protected readonly goalOptions: GoalOption[] = [
     {
       value: 'posture',
-      label: 'Mejorar mi postura',
-      description: 'Corrijo hábitos posturales del día a día',
+      label: GOAL_LABELS.posture,
+      description: 'La de estar sentado frente a la pantalla',
       icon: 'posture',
     },
     {
       value: 'mobility',
-      label: 'Ganar movilidad',
-      description: 'Amplío mi rango de movimiento',
+      label: GOAL_LABELS.mobility,
+      description: 'Cuello, hombros y cadera después de horas en la silla',
       icon: 'mobility',
     },
     {
       value: 'stress',
-      label: 'Reducir tensión',
-      description: 'Libero el cuerpo del estrés acumulado',
+      label: GOAL_LABELS.stress,
+      description: 'Soltar lo que se acumula en un día de escritorio',
       icon: 'stress',
     },
     {
       value: 'habits',
-      label: 'Crear un hábito',
-      description: 'Quiero moverme todos los días',
+      label: GOAL_LABELS.habits,
+      description: 'Que no se me olvide, aunque el día se llene',
       icon: 'habits',
     },
   ];

@@ -29,7 +29,7 @@ export const SEO_ROUTE_CONFIG: Record<string, RouteSeoConfig> = {
   onboarding: {
     title: 'Empieza tu rutina postural | Verteae',
     description:
-      'Configura tu rutina de movilidad y corrección postural en minutos. Elige tu objetivo, horario y recibe recordatorios personalizados.',
+      'Rutinas de pocos minutos para la postura de oficina. Elige tu objetivo, empieza hoy y te avisamos para que no se te olvide.',
     robots: 'index, follow, max-image-preview:large, max-snippet:-1',
     ogType: 'website',
   },

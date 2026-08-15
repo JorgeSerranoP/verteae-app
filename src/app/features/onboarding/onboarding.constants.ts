@@ -1,4 +1,4 @@
-export const ONBOARDING_STEPS = ['intro', 'goal', 'time', 'reminders', 'ready'] as const;
+export const ONBOARDING_STEPS = ['intro', 'goal', 'time', 'preview'] as const;
 
 export type OnboardingStep = (typeof ONBOARDING_STEPS)[number];
 
@@ -6,10 +6,35 @@ export type OnboardingStep = (typeof ONBOARDING_STEPS)[number];
 export const ONBOARDING_PROGRESS_STEPS = [
   'goal',
   'time',
-  'reminders',
+  'preview',
 ] as const satisfies readonly OnboardingStep[];
 
 export const ONBOARDING_PROGRESS_TOTAL = ONBOARDING_PROGRESS_STEPS.length;
+
+export const ONBOARDING_TIME_OPTIONS = [
+  {
+    id: 'morning',
+    label: 'Mañana',
+    sublabel: 'Antes de sentarte',
+    time: '08:00',
+    periodLabel: 'por la mañana',
+    icon: 'morning',
+  },
+  {
+    id: 'evening',
+    label: 'Tarde / noche',
+    sublabel: 'Al soltar el día de pantalla',
+    time: '18:00',
+    periodLabel: 'por la tarde',
+    icon: 'evening',
+  },
+] as const;
+
+export type OnboardingTimeOption = (typeof ONBOARDING_TIME_OPTIONS)[number];
+
+export function onboardingTimeOption(time: string): OnboardingTimeOption | undefined {
+  return ONBOARDING_TIME_OPTIONS.find((option) => option.time === time);
+}
 
 export function onboardingStepIndex(step: OnboardingStep): number {
   return ONBOARDING_STEPS.indexOf(step);

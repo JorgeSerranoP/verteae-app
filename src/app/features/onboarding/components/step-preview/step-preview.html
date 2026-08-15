@@ -1,0 +1,48 @@
+<div class="flex flex-1 flex-col justify-between px-5 pt-10 pb-12">
+  <div class="flex flex-col gap-8">
+    <div class="flex flex-col gap-2">
+      <h2 class="font-display text-headline-lg text-on-surface tracking-display">Tu rutina</h2>
+      <p class="font-body text-body-md text-muted-fg">{{ reason() }}</p>
+    </div>
+
+    <div class="bg-card shadow-soft flex flex-col gap-4 rounded-xl p-5">
+      <div class="flex flex-col gap-1">
+        <p class="font-display text-title text-on-surface">{{ routine().name }}</p>
+        <p class="font-body text-body-sm text-muted-fg">
+          {{ routine().exercises.length }} ejercicios · ~{{ estimatedMinutes() }} min
+        </p>
+      </div>
+
+      <ul class="flex flex-col gap-2">
+        @for (exercise of routine().exercises; track exercise.id) {
+          <li class="font-body text-body-sm text-on-surface flex items-center gap-2">
+            <span class="bg-primary h-1.5 w-1.5 shrink-0 rounded-full" aria-hidden="true"></span>
+            {{ exercise.name }}
+          </li>
+        }
+      </ul>
+    </div>
+
+    @if (cloudSaveFailed()) {
+      <p class="font-body text-body-sm text-muted-fg">
+        No se pudo sincronizar con la nube. Tus datos se guardan en este dispositivo.
+      </p>
+    }
+  </div>
+
+  <div class="mt-8 flex w-full flex-col gap-3">
+    <app-button class="block w-full" [disabled]="isConfirming()" (click)="confirm.emit()">
+      {{ cloudSaveFailed() ? 'Reintentar sincronización' : 'Empezar ahora' }}
+    </app-button>
+    @if (cloudSaveFailed()) {
+      <app-button
+        class="block w-full"
+        variant="secondary"
+        [disabled]="isConfirming()"
+        (click)="continueLocal.emit()"
+      >
+        Continuar sin sincronizar
+      </app-button>
+    }
+  </div>
+</div>
