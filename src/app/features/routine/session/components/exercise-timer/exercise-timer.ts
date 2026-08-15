@@ -5,6 +5,7 @@ import {
   input,
   output,
   signal,
+  untracked,
   ChangeDetectionStrategy,
 } from '@angular/core';
 import { ExerciseType } from '../../../../../shared/models/exercise.model';
@@ -18,6 +19,8 @@ export class RoutineSessionExerciseTimer {
   readonly type = input.required<ExerciseType>();
   readonly durationSeconds = input<number>(30);
   readonly reps = input<number>(10);
+  readonly paused = input(false);
+  readonly resetKey = input<string>('');
 
   readonly timerComplete = output<void>();
 
@@ -34,8 +37,8 @@ export class RoutineSessionExerciseTimer {
   protected readonly repsLabel = computed(() => `${this.remaining()} repeticiones`);
 
   constructor() {
-    // Initialize values when inputs are resolved
     effect(() => {
+      this.resetKey();
       if (this.type() === 'duration') {
         const t = this.durationSeconds();
         this.total.set(t);
@@ -45,22 +48,19 @@ export class RoutineSessionExerciseTimer {
       }
     });
 
-    // Countdown for duration exercises
     effect((onCleanup) => {
-      if (this.type() !== 'duration') return;
-
-      const t = this.durationSeconds();
-      let current = t;
+      if (this.type() !== 'duration' || this.paused()) return;
+      this.resetKey();
 
       const id = setInterval(() => {
-        current--;
+        const current = untracked(() => this.remaining());
         if (current <= 0) {
           clearInterval(id);
-          this.remaining.set(0);
-          this.timerComplete.emit();
-        } else {
-          this.remaining.set(current);
+          return;
         }
+        const next = current - 1;
+        this.remaining.set(next);
+        if (next <= 0) this.timerComplete.emit();
       }, 1000);
 
       onCleanup(() => clearInterval(id));

@@ -1,33 +1,71 @@
-<div class="flex flex-col gap-3">
-  <!-- Progress bar -->
-  <div class="flex flex-col gap-2">
-    <div class="bg-muted h-1.5 w-full overflow-hidden rounded-full">
+<div class="flex min-h-0 flex-1 flex-col gap-8">
+  @if (activeExercise(); as exercise) {
+    <div class="flex flex-col gap-2">
+      <div class="flex items-center justify-between gap-3">
+        <p class="font-body text-label text-muted-fg">{{ stepLabel() }}</p>
+        @if (canGoBack()) {
+          <button
+            type="button"
+            (click)="goToPrevious()"
+            class="font-body text-body-sm text-primary cursor-pointer rounded-md px-2 py-2 underline-offset-2 transition-colors hover:underline focus-visible:underline active:opacity-60"
+          >
+            Anterior
+          </button>
+        }
+      </div>
       <div
-        class="bg-primary h-full rounded-full transition-all duration-500"
-        [style.width.%]="progressPercent()"
-      ></div>
+        class="bg-muted h-1.5 w-full overflow-hidden rounded-full"
+        role="progressbar"
+        aria-valuemin="1"
+        [attr.aria-valuemax]="totalCount()"
+        [attr.aria-valuenow]="activeIndex() + 1"
+        [attr.aria-label]="'Progreso de la sesión, ejercicio ' + stepLabel()"
+      >
+        <div
+          class="bg-primary h-full rounded-full transition-all duration-500"
+          [style.width.%]="progressPercent()"
+        ></div>
+      </div>
     </div>
-    <p class="font-body text-label text-muted-fg">
-      {{ completedCount() }} de {{ exercises().length }} ejercicios
-    </p>
-  </div>
 
-  <!-- Exercise tiles -->
-  @for (exercise of exercises(); track exercise.id; let i = $index) {
-    <app-routine-session-exercise-tile
-      [exercise]="exercise"
-      [state]="getState(i)"
-      (completed)="markComplete(exercise.id)"
-      (uncompleted)="markUncomplete(exercise.id)"
-      (showInstructions)="openInstructions(exercise)"
-      (activated)="jumpTo(i)"
-    />
+    <div class="flex flex-1 flex-col items-center justify-center gap-6 text-center">
+      <div class="flex flex-col gap-1">
+        <p class="font-body text-label text-primary tracking-caps uppercase">
+          {{ exercise.category }}
+        </p>
+        <h1 class="font-display text-headline-md text-on-surface tracking-display">
+          {{ exercise.name }}
+        </h1>
+      </div>
+
+      <app-routine-session-exercise-timer
+        [type]="exercise.type"
+        [durationSeconds]="exercise.durationSeconds ?? 30"
+        [reps]="exercise.reps ?? 10"
+        [resetKey]="exercise.id"
+        [paused]="instructionsOpen()"
+      />
+
+      <button
+        type="button"
+        (click)="openInstructions()"
+        class="text-primary font-body text-body-sm cursor-pointer rounded-md px-2 py-2 underline-offset-2 transition-colors hover:underline focus-visible:underline active:opacity-60"
+      >
+        Ver cómo
+      </button>
+    </div>
+
+    <div class="flex flex-col gap-3">
+      @if (nextName(); as next) {
+        <p class="font-body text-label text-muted-fg text-center">Siguiente: {{ next }}</p>
+      }
+      <app-button class="block w-full" (click)="markComplete()">Completado</app-button>
+    </div>
   }
 </div>
 
-<!-- Instructions bottom sheet (fixed overlay, unaffected by scroll) -->
 <app-routine-session-instructions-sheet
-  [exercise]="sheetExercise()"
-  [open]="sheetExercise() !== null"
+  [exercise]="activeExercise()"
+  [open]="instructionsOpen()"
   (closed)="closeInstructions()"
 />

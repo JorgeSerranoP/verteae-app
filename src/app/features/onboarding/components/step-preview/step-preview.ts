@@ -1,14 +1,14 @@
 import { Component, computed, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { AppButton } from '../../../../shared/components/button/button';
+import { RoutineFicha } from '../../../../shared/components/routine-ficha/routine-ficha';
 import { GOAL_REASON_LABELS, type Goal } from '../../../../shared/models/user.model';
 import type { Routine } from '../../../../shared/models/routine.model';
-import { getEstimatedMinutes } from '../../../../shared/utils/exercise.utils';
 import { onboardingTimeOption } from '../../onboarding.constants';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-onboarding-step-preview',
-  imports: [AppButton],
+  imports: [AppButton, RoutineFicha],
   templateUrl: './step-preview.html',
 })
 export class OnboardingStepPreview {
@@ -20,10 +20,6 @@ export class OnboardingStepPreview {
 
   readonly confirm = output<void>();
   readonly continueLocal = output<void>();
-
-  protected readonly estimatedMinutes = computed(() =>
-    getEstimatedMinutes(this.routine().exercises),
-  );
 
   protected readonly reason = computed(() => {
     const period = onboardingTimeOption(this.reminderTime())?.periodLabel ?? '';

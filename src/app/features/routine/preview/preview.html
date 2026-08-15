@@ -1,0 +1,21 @@
+<div class="mx-auto flex min-h-full max-w-sm flex-col px-5 pt-12 pb-12">
+  @if (routine(); as routine) {
+    <div class="flex flex-1 flex-col justify-between gap-8">
+      <app-routine-ficha
+        [routine]="routine"
+        [badge]="badge()"
+        [showBack]="true"
+        (back)="goBack()"
+      />
+
+      <div class="flex flex-col gap-3">
+        <app-button class="block w-full" (click)="start()">Empezar</app-button>
+        @if (!isSelected()) {
+          <app-button class="block w-full" variant="secondary" (click)="useToday()">
+            Usar hoy
+          </app-button>
+        }
+      </div>
+    </div>
+  }
+</div>

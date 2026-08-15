@@ -1,7 +1,7 @@
 import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AppButton } from '../../../../shared/components/button/button';
-import { APP_ROUTES } from '../../../../shared/constants/app-routes.constants';
+import { APP_ROUTES, routinePreviewPath } from '../../../../shared/constants/app-routes.constants';
 import { ProgressService } from '../../../../shared/services/progress.service';
 import { RoutineService } from '../../../../shared/services/routine.service';
 import { getEstimatedMinutes } from '../../../../shared/utils/exercise.utils';
@@ -45,6 +45,8 @@ export class HomeRoutineCard {
   }
 
   protected startRoutine(): void {
-    this.router.navigateByUrl(APP_ROUTES.routineSession);
+    void this.router.navigateByUrl(routinePreviewPath(this.routine().id), {
+      state: { from: 'home' },
+    });
   }
 }

@@ -8,3 +8,11 @@ export function getEstimatedMinutes(exercises: Exercise[]): number {
   }, 0);
   return Math.ceil(totalSeconds / 60);
 }
+
+/** Short dose label for lists: `"30 seg"` or `"12 reps"`. */
+export function getExerciseDose(exercise: Exercise): string {
+  if (exercise.type === 'duration') {
+    return `${exercise.durationSeconds ?? 30} seg`;
+  }
+  return `${exercise.reps ?? 10} reps`;
+}

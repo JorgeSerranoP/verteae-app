@@ -3,6 +3,7 @@ import type { Goal } from './user.model';
 
 export type RoutineTimeOfDay = 'morning' | 'evening' | 'any';
 export type RoutineFocus = 'activacion' | 'movilidad' | 'fortalecimiento' | 'correccion';
+export type RoutineSetting = 'chair' | 'floor' | 'mixed';
 
 export const ROUTINE_FOCUS_ORDER: RoutineFocus[] = [
   'activacion',
@@ -18,6 +19,12 @@ export const ROUTINE_FOCUS_LABELS: Record<RoutineFocus, string> = {
   correccion: 'Corrección',
 };
 
+export const ROUTINE_SETTING_LABELS: Record<RoutineSetting, string> = {
+  chair: 'En silla',
+  floor: 'En el suelo',
+  mixed: 'Silla y suelo',
+};
+
 export interface Routine {
   id: string;
   name: string;
@@ -25,6 +32,7 @@ export interface Routine {
   focus: RoutineFocus;
   goals: Goal[];
   timeOfDay: RoutineTimeOfDay;
+  setting: RoutineSetting;
   exercises: Exercise[];
 }
 

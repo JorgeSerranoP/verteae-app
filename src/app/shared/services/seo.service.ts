@@ -34,7 +34,12 @@ export class SeoService {
 
   private resolveConfig(): RouteSeoConfig {
     const path = this.getActivePath();
-    return SEO_ROUTE_CONFIG[path] ?? SEO_DEFAULTS;
+    const exact = SEO_ROUTE_CONFIG[path];
+    if (exact) return exact;
+    if (path.startsWith('routine/') && path !== 'routine/session') {
+      return SEO_ROUTE_CONFIG['routine/preview'] ?? SEO_DEFAULTS;
+    }
+    return SEO_DEFAULTS;
   }
 
   private getActivePath(): string {

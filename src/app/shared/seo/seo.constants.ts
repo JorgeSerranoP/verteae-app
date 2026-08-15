@@ -40,14 +40,18 @@ export const SEO_ROUTE_CONFIG: Record<string, RouteSeoConfig> = {
     robots: 'noindex, nofollow',
   },
   routine: {
-    title: 'Elige tu rutina | Verteae',
-    description:
-      'Selecciona la sesión de movilidad y corrección postural que mejor encaje con tu día.',
+    title: 'Rutinas | Verteae',
+    description: 'Explora otras sesiones de movilidad y elige la de hoy.',
     robots: 'noindex, nofollow',
   },
   'routine/session': {
     title: 'Sesión en curso | Verteae',
     description: 'Sesión activa de ejercicios de postura y movilidad.',
+    robots: 'noindex, nofollow',
+  },
+  'routine/preview': {
+    title: 'Detalle de rutina | Verteae',
+    description: 'Ejercicios, duración y contexto de la sesión antes de empezar.',
     robots: 'noindex, nofollow',
   },
   history: {

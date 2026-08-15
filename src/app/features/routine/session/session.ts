@@ -1,4 +1,5 @@
-import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Location } from '@angular/common';
 import { Router } from '@angular/router';
 import { APP_ROUTES } from '../../../shared/constants/app-routes.constants';
 import { InstallService } from '../../../shared/services/install.service';
@@ -9,7 +10,6 @@ import { RoutineService } from '../../../shared/services/routine.service';
 import { SettingsService } from '../../../shared/services/settings.service';
 import { SupabaseService } from '../../../shared/services/supabase.service';
 import { toDateKey } from '../../../shared/utils/calendar.utils';
-import { getEstimatedMinutes } from '../../../shared/utils/exercise.utils';
 import { RoutineSessionExerciseStepper } from './components/exercise-stepper/exercise-stepper';
 import { RoutineSessionReminderSheet } from './components/reminder-sheet/reminder-sheet';
 import { RoutineSessionSummary } from './components/session-summary/session-summary';
@@ -22,6 +22,7 @@ import { RoutineSessionSummary } from './components/session-summary/session-summ
 })
 export class RoutineSession {
   private readonly router = inject(Router);
+  private readonly location = inject(Location);
   private readonly progress = inject(ProgressService);
   private readonly install = inject(InstallService);
   private readonly routineService = inject(RoutineService);
@@ -44,10 +45,6 @@ export class RoutineSession {
   private readonly sessionStart = new Date();
   private offerReminders = false;
   private pendingNav: string | null = null;
-
-  protected readonly estimatedMinutes = computed(() =>
-    getEstimatedMinutes(this.routine().exercises),
-  );
 
   protected async onAllCompleted(): Promise<void> {
     const elapsed = Math.floor((new Date().getTime() - this.sessionStart.getTime()) / 1000);
@@ -84,7 +81,7 @@ export class RoutineSession {
   }
 
   protected onExit(): void {
-    void this.router.navigateByUrl(APP_ROUTES.home);
+    this.location.back();
   }
 
   protected async onRemindersAccepted(): Promise<void> {

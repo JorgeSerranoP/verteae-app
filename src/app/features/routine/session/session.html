@@ -1,6 +1,5 @@
-<div class="mx-auto flex max-w-sm flex-col px-5 pt-12 pb-28">
+<div class="mx-auto flex max-w-sm flex-col px-5 pt-12 pb-10">
   @if (showSummary()) {
-    <!-- ─── SUMMARY ─── -->
     <app-routine-session-summary
       [totalSeconds]="totalSeconds()"
       [exercisesCount]="routine().exercises.length"
@@ -18,40 +17,26 @@
       (declined)="onRemindersDeclined()"
     />
   } @else {
-    <!-- ─── SESSION ─── -->
-    <div class="flex flex-col gap-6">
-      <!-- Header -->
-      <div class="flex items-start gap-3">
-        <button
-          type="button"
-          (click)="onExit()"
-          class="text-muted-fg hover:text-on-surface active:text-on-surface -ml-1 cursor-pointer rounded-full p-1 transition-colors duration-150"
-          aria-label="Volver"
+    <div class="flex min-h-[calc(100svh-5.5rem)] flex-col gap-6">
+      <button
+        type="button"
+        (click)="onExit()"
+        class="text-muted-fg hover:text-on-surface active:text-on-surface -ml-1 w-fit cursor-pointer rounded-full p-1 transition-colors duration-150"
+        aria-label="Volver"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+          class="h-6 w-6"
+          viewBox="0 0 24 24"
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            aria-hidden="true"
-            class="h-6 w-6"
-            viewBox="0 0 24 24"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
-          </svg>
-        </button>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+        </svg>
+      </button>
 
-        <div class="flex flex-col gap-0.5">
-          <p class="font-display text-headline-md text-on-surface tracking-display">
-            {{ routine().name }}
-          </p>
-          <p class="font-body text-body-sm text-muted-fg">
-            {{ routine().exercises.length }} ejercicios · ~{{ estimatedMinutes() }} min
-          </p>
-        </div>
-      </div>
-
-      <!-- Stepper -->
       <app-routine-session-exercise-stepper
         [exercises]="routine().exercises"
         (allCompleted)="onAllCompleted()"

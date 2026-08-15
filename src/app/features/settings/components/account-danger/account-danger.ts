@@ -5,6 +5,7 @@ import { NotificationService } from '../../../../shared/services/notification.se
 import { PosthogService } from '../../../../shared/services/posthog.service';
 import { ProgressService } from '../../../../shared/services/progress.service';
 import { PushService } from '../../../../shared/services/push.service';
+import { RoutineService } from '../../../../shared/services/routine.service';
 import { SettingsService } from '../../../../shared/services/settings.service';
 import { SupabaseService } from '../../../../shared/services/supabase.service';
 import { UserService } from '../../../../shared/services/user.service';
@@ -21,6 +22,7 @@ export class SettingsAccountDanger {
   private readonly supabase = inject(SupabaseService);
   private readonly progress = inject(ProgressService);
   private readonly settings = inject(SettingsService);
+  private readonly routines = inject(RoutineService);
   private readonly user = inject(UserService);
   private readonly push = inject(PushService);
   private readonly notifications = inject(NotificationService);
@@ -62,6 +64,7 @@ export class SettingsAccountDanger {
     this.progress.resetProgress();
     this.settings.resetAll();
     this.user.resetAll();
+    this.routines.applyRecommendation();
     this.posthog.resetIdentity();
   }
 }

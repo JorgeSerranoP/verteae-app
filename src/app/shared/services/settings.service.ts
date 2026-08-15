@@ -7,7 +7,6 @@ const DEFAULT_ACTIVE_DAYS = [true, true, true, true, true, false, false] as cons
 
 interface SettingsStorage {
   activeDays?: boolean[];
-  duration?: number;
   remindersEnabled?: boolean;
   reminderTime?: string;
   darkMode?: boolean;
@@ -16,11 +15,8 @@ interface SettingsStorage {
 
 @Injectable({ providedIn: 'root' })
 export class SettingsService {
-  // Rutina
-  private readonly _activeDays = signal<boolean[]>([...DEFAULT_ACTIVE_DAYS]);
-  private readonly _duration = signal<number>(15);
-
   // Recordatorios
+  private readonly _activeDays = signal<boolean[]>([...DEFAULT_ACTIVE_DAYS]);
   private readonly _remindersEnabled = signal<boolean>(true);
   private readonly _reminderTime = signal<string>('08:00');
 
@@ -29,7 +25,6 @@ export class SettingsService {
   private readonly _reduceAnimations = signal<boolean>(prefersReducedMotion());
 
   readonly activeDays = this._activeDays.asReadonly();
-  readonly duration = this._duration.asReadonly();
   readonly remindersEnabled = this._remindersEnabled.asReadonly();
   readonly reminderTime = this._reminderTime.asReadonly();
   readonly darkMode = this._darkMode.asReadonly();
@@ -48,7 +43,6 @@ export class SettingsService {
         data.activeDays.every((d) => typeof d === 'boolean')
       )
         this._activeDays.set([...data.activeDays]);
-      if (typeof data.duration === 'number') this._duration.set(data.duration);
       if (typeof data.remindersEnabled === 'boolean')
         this._remindersEnabled.set(data.remindersEnabled);
       if (typeof data.reminderTime === 'string' && /^\d{2}:\d{2}$/.test(data.reminderTime))
@@ -63,7 +57,6 @@ export class SettingsService {
         STORAGE_KEYS.settings,
         JSON.stringify({
           activeDays: this._activeDays(),
-          duration: this._duration(),
           remindersEnabled: this._remindersEnabled(),
           reminderTime: this._reminderTime(),
           darkMode: this._darkMode(),
@@ -85,10 +78,6 @@ export class SettingsService {
     this._activeDays.set([...days]);
   }
 
-  setDuration(minutes: number): void {
-    this._duration.set(minutes);
-  }
-
   setRemindersEnabled(enabled: boolean): void {
     this._remindersEnabled.set(enabled);
   }
@@ -107,7 +96,6 @@ export class SettingsService {
 
   resetAll(): void {
     this._activeDays.set([...DEFAULT_ACTIVE_DAYS]);
-    this._duration.set(15);
     this._remindersEnabled.set(true);
     this._reminderTime.set('08:00');
     this._darkMode.set(false);

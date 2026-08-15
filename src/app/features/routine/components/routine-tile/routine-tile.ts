@@ -1,7 +1,7 @@
-import { Component, computed, input, output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, computed, input, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { APP_ROUTES } from '../../../../shared/constants/app-routes.constants';
-import { Routine } from '../../../../shared/models/routine.model';
+import { routinePreviewPath } from '../../../../shared/constants/app-routes.constants';
+import { ROUTINE_SETTING_LABELS, Routine } from '../../../../shared/models/routine.model';
 import { getEstimatedMinutes } from '../../../../shared/utils/exercise.utils';
 
 @Component({
@@ -14,11 +14,13 @@ import { getEstimatedMinutes } from '../../../../shared/utils/exercise.utils';
 export class RoutineTile {
   readonly routine = input.required<Routine>();
   readonly recommended = input(false);
-  readonly selected = output<void>();
+  readonly today = input(false);
 
-  protected readonly routes = APP_ROUTES;
+  protected readonly previewLink = computed(() => routinePreviewPath(this.routine().id));
 
   protected readonly estimatedMinutes = computed(() =>
     getEstimatedMinutes(this.routine().exercises),
   );
+
+  protected readonly settingLabel = computed(() => ROUTINE_SETTING_LABELS[this.routine().setting]);
 }

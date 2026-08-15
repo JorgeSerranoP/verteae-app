@@ -1,4 +1,5 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { computed, effect, inject, Injectable, signal } from '@angular/core';
+import { STORAGE_KEYS } from '../constants/storage-keys.constants';
 import { type Goal } from '../models/user.model';
 import {
   ROUTINE_FOCUS_LABELS,
@@ -10,6 +11,11 @@ import {
 import { RoutineDataService } from './routine-data.service';
 import { SettingsService } from './settings.service';
 import { UserService } from './user.service';
+import { parseStoredJson } from '../utils/storage.utils';
+
+interface RoutineStorage {
+  selectedId?: string;
+}
 
 @Injectable({ providedIn: 'root' })
 export class RoutineService {
@@ -19,10 +25,8 @@ export class RoutineService {
   private readonly _routines = signal<Routine[]>(this.dataService.getRoutines());
   readonly routines = this._routines.asReadonly();
 
-  /** Defaults to the goal/time recommendation; updated when the user picks a routine. */
-  private readonly _selectedRoutine = signal<Routine>(
-    this.getRecommendedRoutine(this._routines(), this.user.goal(), this.settings.reminderTime()),
-  );
+  /** Defaults to stored pick, else the goal/time recommendation. */
+  private readonly _selectedRoutine = signal<Routine>(this.resolveInitialRoutine());
   readonly routine = this._selectedRoutine.asReadonly();
 
   /** Routine that best matches the user's goal and preferred workout time. */
@@ -33,6 +37,15 @@ export class RoutineService {
       this.settings.reminderTime(),
     );
   });
+
+  constructor() {
+    effect(() => {
+      localStorage.setItem(
+        STORAGE_KEYS.routine,
+        JSON.stringify({ selectedId: this._selectedRoutine().id }),
+      );
+    });
+  }
 
   /** Same matching as `recommendedRoutine`, from draft onboarding values. */
   recommendFor(goal: Goal | null, reminderTime: string): Routine {
@@ -48,6 +61,10 @@ export class RoutineService {
     })).filter((group) => group.routines.length > 0);
   });
 
+  routineById(id: string): Routine | undefined {
+    return this.findRoutine(id, this._routines());
+  }
+
   selectRoutine(id: string): void {
     const found = this.findRoutine(id, this._routines());
     if (found) {
@@ -58,6 +75,17 @@ export class RoutineService {
   /** Points the current pick at the goal/time recommendation. */
   applyRecommendation(): void {
     this._selectedRoutine.set(this.recommendedRoutine());
+  }
+
+  private resolveInitialRoutine(): Routine {
+    const routines = this._routines();
+    const stored = parseStoredJson<RoutineStorage>(localStorage.getItem(STORAGE_KEYS.routine));
+    const fromStore = stored?.selectedId
+      ? this.findRoutine(stored.selectedId, routines)
+      : undefined;
+    if (fromStore) return fromStore;
+
+    return this.getRecommendedRoutine(routines, this.user.goal(), this.settings.reminderTime());
   }
 
   private findRoutine(id: string, routines: Routine[]): Routine | undefined {

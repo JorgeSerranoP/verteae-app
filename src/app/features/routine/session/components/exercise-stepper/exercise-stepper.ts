@@ -1,13 +1,15 @@
 import { Component, computed, input, output, signal, ChangeDetectionStrategy } from '@angular/core';
-import { Exercise, TileState } from '../../../../../shared/models/exercise.model';
-import { RoutineSessionExerciseTile } from '../exercise-tile/exercise-tile';
+import { Exercise } from '../../../../../shared/models/exercise.model';
+import { AppButton } from '../../../../../shared/components/button/button';
+import { RoutineSessionExerciseTimer } from '../exercise-timer/exercise-timer';
 import { RoutineSessionInstructionsSheet } from '../instructions-sheet/instructions-sheet';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-routine-session-exercise-stepper',
-  imports: [RoutineSessionExerciseTile, RoutineSessionInstructionsSheet],
+  imports: [AppButton, RoutineSessionExerciseTimer, RoutineSessionInstructionsSheet],
   templateUrl: './exercise-stepper.html',
+  host: { class: 'flex min-h-0 flex-1 flex-col' },
 })
 export class RoutineSessionExerciseStepper {
   readonly exercises = input.required<Exercise[]>();
@@ -15,65 +17,53 @@ export class RoutineSessionExerciseStepper {
   readonly allCompleted = output<void>();
 
   protected readonly activeIndex = signal(0);
-  protected readonly completedIds = signal<ReadonlySet<string>>(new Set());
-  protected readonly sheetExercise = signal<Exercise | null>(null);
+  protected readonly instructionsOpen = signal(false);
 
-  protected readonly completedCount = computed(() => this.completedIds().size);
-  protected readonly progressPercent = computed(
-    () => (this.completedIds().size / (this.exercises().length || 1)) * 100,
+  protected readonly activeExercise = computed(() => {
+    const exercises = this.exercises();
+    return exercises[this.activeIndex()] ?? exercises[0] ?? null;
+  });
+
+  protected readonly totalCount = computed(() => this.exercises().length);
+
+  protected readonly stepLabel = computed(
+    () => `${this.activeIndex() + 1} de ${this.totalCount()}`,
   );
 
-  protected getState(index: number): TileState {
-    const exercise = this.exercises()[index];
-    if (!exercise) return 'pending';
-    if (this.completedIds().has(exercise.id)) return 'completed';
-    if (index === this.activeIndex()) return 'active';
-    return 'pending';
-  }
+  protected readonly progressPercent = computed(() => {
+    const total = this.totalCount();
+    if (total === 0) return 0;
+    return ((this.activeIndex() + 1) / total) * 100;
+  });
 
-  protected markComplete(exerciseId: string): void {
-    const exercises = this.exercises();
-    const newCompleted = new Set(this.completedIds());
-    newCompleted.add(exerciseId);
-    this.completedIds.set(newCompleted);
+  protected readonly nextName = computed(() => {
+    const next = this.exercises()[this.activeIndex() + 1];
+    return next?.name ?? null;
+  });
 
-    if (newCompleted.size === exercises.length) {
+  protected readonly canGoBack = computed(() => this.activeIndex() > 0);
+
+  protected markComplete(): void {
+    const nextIndex = this.activeIndex() + 1;
+    if (nextIndex >= this.exercises().length) {
       this.allCompleted.emit();
       return;
     }
-
-    // Advance to next incomplete exercise, wrapping around if needed
-    const current = this.activeIndex();
-    let next = exercises.findIndex((e, i) => i > current && !newCompleted.has(e.id));
-    if (next === -1) {
-      next = exercises.findIndex((e) => !newCompleted.has(e.id));
-    }
-    if (next !== -1) {
-      this.activeIndex.set(next);
-    }
+    this.instructionsOpen.set(false);
+    this.activeIndex.set(nextIndex);
   }
 
-  protected markUncomplete(exerciseId: string): void {
-    this.completedIds.update((set) => {
-      const next = new Set(set);
-      next.delete(exerciseId);
-      return next;
-    });
-    const index = this.exercises().findIndex((e) => e.id === exerciseId);
-    if (index !== -1) this.activeIndex.set(index);
+  protected goToPrevious(): void {
+    if (!this.canGoBack()) return;
+    this.instructionsOpen.set(false);
+    this.activeIndex.update((index) => index - 1);
   }
 
-  protected jumpTo(index: number): void {
-    const exercise = this.exercises()[index];
-    if (!exercise || this.completedIds().has(exercise.id)) return;
-    this.activeIndex.set(index);
-  }
-
-  protected openInstructions(exercise: Exercise): void {
-    this.sheetExercise.set(exercise);
+  protected openInstructions(): void {
+    this.instructionsOpen.set(true);
   }
 
   protected closeInstructions(): void {
-    this.sheetExercise.set(null);
+    this.instructionsOpen.set(false);
   }
 }

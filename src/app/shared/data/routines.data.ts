@@ -9,6 +9,7 @@ export const ROUTINES: Routine[] = [
     focus: 'activacion',
     goals: ['posture', 'habits', 'mobility'],
     timeOfDay: 'morning',
+    setting: 'mixed',
     exercises: getExercises([
       'chin-tuck',
       'shoulder-roll',
@@ -24,6 +25,7 @@ export const ROUTINES: Routine[] = [
     focus: 'activacion',
     goals: ['posture', 'habits', 'stress'],
     timeOfDay: 'evening',
+    setting: 'mixed',
     exercises: getExercises([
       'scapular-retraction',
       'shoulder-roll',
@@ -33,12 +35,31 @@ export const ROUTINES: Routine[] = [
     ]),
   },
   {
+    id: 'movilidad-silla',
+    name: 'En la silla',
+    description: 'Libera cuello, hombros y espalda sin esterilla ni suelo',
+    focus: 'activacion',
+    goals: ['posture', 'stress', 'habits'],
+    timeOfDay: 'any',
+    setting: 'chair',
+    exercises: getExercises([
+      'chin-tuck',
+      'neck-tilt',
+      'shoulder-roll',
+      'scapular-retraction',
+      'seated-posture-reset',
+      'thoracic-rotation',
+      'thoracic-extension-chair',
+    ]),
+  },
+  {
     id: 'movilidad-columna',
     name: 'Movilidad de columna y cadera',
     description: 'Recupera el rango de movimiento en columna, cadera y pecho',
     focus: 'movilidad',
     goals: ['mobility', 'posture', 'stress'],
     timeOfDay: 'any',
+    setting: 'floor',
     exercises: getExercises([
       'cat-cow',
       'thoracic-rotation',
@@ -54,6 +75,7 @@ export const ROUTINES: Routine[] = [
     focus: 'fortalecimiento',
     goals: ['posture', 'habits'],
     timeOfDay: 'any',
+    setting: 'floor',
     exercises: getExercises([
       'superman',
       'wall-angel',
@@ -70,6 +92,7 @@ export const ROUTINES: Routine[] = [
     focus: 'correccion',
     goals: ['posture', 'mobility'],
     timeOfDay: 'any',
+    setting: 'floor',
     exercises: getExercises([
       'straight-leg-raise',
       'seated-leg-lift',

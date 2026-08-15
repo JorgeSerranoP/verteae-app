@@ -48,11 +48,10 @@ export class App {
     { initialValue: this.router.url },
   );
 
-  protected readonly showNav = computed(
-    () =>
-      !this.currentUrl().startsWith(APP_ROUTES.onboarding) &&
-      !this.currentUrl().startsWith(APP_ROUTES.routineSession),
-  );
+  protected readonly showNav = computed(() => {
+    const url = this.currentUrl();
+    return !url.startsWith(APP_ROUTES.onboarding) && !url.startsWith(`${APP_ROUTES.routine}/`);
+  });
 
   constructor() {
     inject(SeoService);

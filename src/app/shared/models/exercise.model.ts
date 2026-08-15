@@ -1,5 +1,4 @@
 export type ExerciseType = 'duration' | 'reps';
-export type TileState = 'pending' | 'active' | 'completed';
 
 export interface Exercise {
   id: string;

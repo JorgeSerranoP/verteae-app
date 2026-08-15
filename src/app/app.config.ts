@@ -92,7 +92,7 @@ export const appConfig: ApplicationConfig = {
           const toFull = getFullPath(to);
 
           if (
-            toFull === 'routine/session' ||
+            toFull.startsWith('routine/') ||
             (SETTINGS_DEEP_PATHS as readonly string[]).includes(toFull)
           ) {
             transition.types.add('slide-up');

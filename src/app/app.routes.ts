@@ -27,6 +27,11 @@ export const routes: Routes = [
     canActivate: [requiresOnboarding],
     loadComponent: () => import('./features/routine/session/session').then((m) => m.RoutineSession),
   },
+  {
+    path: 'routine/:routineId',
+    canActivate: [requiresOnboarding],
+    loadComponent: () => import('./features/routine/preview/preview').then((m) => m.RoutinePreview),
+  },
   ...settingsRoutes.map((route) => ({ ...route, canActivate: [requiresOnboarding] })),
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: '**', redirectTo: 'home' },
