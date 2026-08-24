@@ -1,20 +1,43 @@
-<div class="mx-auto flex min-h-full max-w-sm flex-col px-5 pt-12 pb-12">
+<div class="mx-auto max-w-sm px-5 pt-12 pb-32">
   @if (routine(); as routine) {
-    <div class="flex flex-1 flex-col justify-between gap-8">
-      <app-routine-ficha
-        [routine]="routine"
-        [badge]="badge()"
-        [showBack]="true"
-        (back)="goBack()"
-      />
+    <div class="flex flex-col gap-8">
+      <div class="flex items-start gap-3">
+        <button
+          type="button"
+          (click)="goBack()"
+          class="text-muted-fg hover:text-on-surface active:text-on-surface -ml-1 cursor-pointer rounded-full p-1 transition-colors duration-150"
+          aria-label="Volver"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+            class="h-6 w-6"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+        <div class="flex min-w-0 flex-col gap-0.5">
+          <h1 class="font-display text-headline-md text-on-surface tracking-display">
+            {{ routine.name }}
+          </h1>
+          <p class="font-body text-body-sm text-muted-fg">
+            {{ routine.exercises.length }} ejercicios · ~{{ estimatedMinutes() }} min
+          </p>
+        </div>
+      </div>
 
-      <div class="flex flex-col gap-3">
+      <p class="font-body text-body-md text-muted-fg">{{ routine.detail }}</p>
+
+      <app-routine-detail [routine]="routine" />
+    </div>
+
+    <div class="bg-neutral fixed inset-x-0 bottom-0 z-40">
+      <div class="mx-auto max-w-sm px-5 pt-3 pb-8">
         <app-button class="block w-full" (click)="start()">Empezar</app-button>
-        @if (!isSelected()) {
-          <app-button class="block w-full" variant="secondary" (click)="useToday()">
-            Usar hoy
-          </app-button>
-        }
       </div>
     </div>
   }

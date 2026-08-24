@@ -15,7 +15,7 @@ export class RoutineSessionSummary {
   readonly monthCount = input.required<number>();
   readonly syncFailed = input<boolean>(false);
 
-  readonly goBack = output<void>();
+  readonly finished = output<void>();
   readonly viewProgress = output<void>();
 
   protected readonly formattedTime = computed(() => {

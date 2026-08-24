@@ -25,10 +25,20 @@ export const ROUTINE_SETTING_LABELS: Record<RoutineSetting, string> = {
   mixed: 'Silla y suelo',
 };
 
+export const ROUTINE_SETTING_HINTS: Record<RoutineSetting, string> = {
+  chair:
+    'Sin esterilla. Puedes hacerla en el salón o en incluso en el escritorio. Mejor con una silla sin ruedas.',
+  floor:
+    'Necesitas suelo libre o una esterilla para mayor comodidad, así como espacio a tu alrededor.',
+  mixed:
+    'Ten una silla lista cerca de ti, y asegúrate de que hay espacio libre alrededor para hacer los ejercicios.',
+};
+
 export interface Routine {
   id: string;
   name: string;
   description: string;
+  detail: string;
   focus: RoutineFocus;
   goals: Goal[];
   timeOfDay: RoutineTimeOfDay;

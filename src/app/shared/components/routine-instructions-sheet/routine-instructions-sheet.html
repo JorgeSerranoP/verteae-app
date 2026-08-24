@@ -8,15 +8,6 @@
     <ng-container appSheetTitle>{{ ex.name }}</ng-container>
     <ng-container appSheetSubtitle>{{ ex.category }} · {{ typeLabel() }}</ng-container>
 
-    <div
-      class="bg-surface mb-5 flex h-44 items-center justify-center rounded-lg"
-      aria-hidden="true"
-    >
-      <span class="font-display text-display text-muted-fg select-none">
-        {{ initials() }}
-      </span>
-    </div>
-
     <ol class="flex flex-col gap-5">
       @for (step of ex.instructions; track $index) {
         <li class="flex gap-4">

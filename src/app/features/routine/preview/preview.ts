@@ -1,18 +1,25 @@
 import { Location } from '@angular/common';
-import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/core';
+import {
+  Component,
+  computed,
+  effect,
+  inject,
+  untracked,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
 import { AppButton } from '../../../shared/components/button/button';
-import { RoutineFicha } from '../../../shared/components/routine-ficha/routine-ficha';
+import { RoutineDetail } from '../../../shared/components/routine-detail/routine-detail';
 import { APP_ROUTES } from '../../../shared/constants/app-routes.constants';
-import { NotificationService } from '../../../shared/services/notification.service';
 import { RoutineService } from '../../../shared/services/routine.service';
+import { getEstimatedMinutes } from '../../../shared/utils/exercise.utils';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-routine-preview',
-  imports: [AppButton, RoutineFicha],
+  imports: [AppButton, RoutineDetail],
   templateUrl: './preview.html',
 })
 export class RoutinePreview {
@@ -20,7 +27,6 @@ export class RoutinePreview {
   private readonly router = inject(Router);
   private readonly location = inject(Location);
   private readonly routines = inject(RoutineService);
-  private readonly notifications = inject(NotificationService);
 
   private readonly routineId = toSignal(
     this.route.paramMap.pipe(map((params) => params.get('routineId'))),
@@ -32,22 +38,16 @@ export class RoutinePreview {
     return id ? (this.routines.routineById(id) ?? null) : null;
   });
 
-  protected readonly isSelected = computed(() => {
+  protected readonly estimatedMinutes = computed(() => {
     const routine = this.routine();
-    return routine !== null && routine.id === this.routines.routine().id;
-  });
-
-  protected readonly badge = computed(() => {
-    if (this.isSelected()) return 'Hoy';
-    if (this.routine()?.id === this.routines.recommendedRoutine().id) return 'Recomendada';
-    return null;
+    return routine ? getEstimatedMinutes(routine.exercises) : 0;
   });
 
   constructor() {
-    const id = this.route.snapshot.paramMap.get('routineId');
-    if (!id || !this.routines.routineById(id)) {
-      void this.router.navigateByUrl(APP_ROUTES.routine);
-    }
+    effect(() => {
+      if (this.routine()) return;
+      untracked(() => void this.router.navigateByUrl(APP_ROUTES.routine));
+    });
   }
 
   protected goBack(): void {
@@ -56,13 +56,6 @@ export class RoutinePreview {
       return;
     }
     void this.router.navigateByUrl(APP_ROUTES.routine);
-  }
-
-  protected useToday(): void {
-    const routine = this.routine();
-    if (!routine) return;
-    this.routines.selectRoutine(routine.id);
-    this.notifications.success('Será tu rutina de hoy.');
   }
 
   protected start(): void {

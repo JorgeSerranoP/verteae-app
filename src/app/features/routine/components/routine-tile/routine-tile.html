@@ -3,7 +3,7 @@
   class="bg-card shadow-soft hover:bg-muted-hover flex w-full cursor-pointer items-center gap-4 rounded-xl border-2 p-5 text-left transition-all duration-150 active:opacity-60"
   [class.border-primary]="today() || recommended()"
   [class.border-transparent]="!today() && !recommended()"
-  [attr.aria-current]="today() ? 'page' : null"
+  [attr.aria-current]="today() ? 'true' : null"
 >
   <div class="flex flex-1 flex-col gap-1 text-left">
     <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
@@ -23,8 +23,10 @@
     </div>
     <p class="text-body-sm text-muted-fg">{{ routine().description }}</p>
     <p class="text-label text-muted-fg mt-2">
-      {{ routine().exercises.length }} ejercicios · {{ settingLabel() }} ·
-      ~{{ estimatedMinutes() }} min
+      {{ routine().exercises.length }} ejercicios · {{ settingLabel() }} · ~{{
+        estimatedMinutes()
+      }}
+      min
     </p>
   </div>
   <svg

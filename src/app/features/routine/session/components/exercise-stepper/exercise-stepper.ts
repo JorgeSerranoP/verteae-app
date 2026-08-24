@@ -2,12 +2,12 @@ import { Component, computed, input, output, signal, ChangeDetectionStrategy } f
 import { Exercise } from '../../../../../shared/models/exercise.model';
 import { AppButton } from '../../../../../shared/components/button/button';
 import { RoutineSessionExerciseTimer } from '../exercise-timer/exercise-timer';
-import { RoutineSessionInstructionsSheet } from '../instructions-sheet/instructions-sheet';
+import { RoutineInstructionsSheet } from '../../../../../shared/components/routine-instructions-sheet/routine-instructions-sheet';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-routine-session-exercise-stepper',
-  imports: [AppButton, RoutineSessionExerciseTimer, RoutineSessionInstructionsSheet],
+  imports: [AppButton, RoutineSessionExerciseTimer, RoutineInstructionsSheet],
   templateUrl: './exercise-stepper.html',
   host: { class: 'flex min-h-0 flex-1 flex-col' },
 })

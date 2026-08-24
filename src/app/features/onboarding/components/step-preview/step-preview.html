@@ -1,6 +1,16 @@
 <div class="flex flex-1 flex-col justify-between px-5 pt-10 pb-12">
   <div class="flex flex-col gap-8">
-    <app-routine-ficha [routine]="routine()" badge="Recomendada" [intro]="reason()" />
+    <div class="flex flex-col gap-2">
+      <h2 class="font-display text-headline-lg text-on-surface tracking-display">
+        Esta es tu rutina: {{ routine().name }}
+      </h2>
+      <p class="font-body text-body-md text-muted-fg">{{ reason() }}</p>
+      <p class="font-body text-body-sm text-muted-fg">
+        {{ routine().exercises.length }} ejercicios · ~{{ estimatedMinutes() }} min
+      </p>
+    </div>
+
+    <app-routine-detail [routine]="routine()" />
 
     @if (cloudSaveFailed()) {
       <p class="font-body text-body-sm text-muted-fg">
