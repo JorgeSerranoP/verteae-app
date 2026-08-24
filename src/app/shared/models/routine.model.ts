@@ -26,12 +26,9 @@ export const ROUTINE_SETTING_LABELS: Record<RoutineSetting, string> = {
 };
 
 export const ROUTINE_SETTING_HINTS: Record<RoutineSetting, string> = {
-  chair:
-    'Sin esterilla. Puedes hacerla en el salón o en incluso en el escritorio. Mejor con una silla sin ruedas.',
-  floor:
-    'Necesitas suelo libre o una esterilla para mayor comodidad, así como espacio a tu alrededor.',
-  mixed:
-    'Ten una silla lista cerca de ti, y asegúrate de que hay espacio libre alrededor para hacer los ejercicios.',
+  chair: 'Solo necesitas una silla estable, preferiblemente sin ruedas.',
+  floor: 'Deja algo de espacio libre; usa una esterilla si quieres más comodidad.',
+  mixed: 'Ten una silla estable cerca y deja algo de espacio libre a tu alrededor.',
 };
 
 export interface Routine {

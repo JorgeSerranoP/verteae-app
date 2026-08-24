@@ -24,7 +24,7 @@ export class OnboardingStepPreview {
 
   protected readonly reason = computed(() => {
     const period = onboardingTimeOption(this.reminderTime())?.periodLabel ?? '';
-    return `Porque elegiste ${GOAL_REASON_LABELS[this.goal()]} ${period}.`;
+    return `Elegida para ayudarte a ${GOAL_REASON_LABELS[this.goal()]} ${period}`;
   });
 
   protected readonly estimatedMinutes = computed(() =>
