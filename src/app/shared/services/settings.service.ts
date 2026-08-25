@@ -23,6 +23,7 @@ export class SettingsService {
   // Apariencia
   private readonly _darkMode = signal<boolean>(prefersDarkMode());
   private readonly _reduceAnimations = signal<boolean>(prefersReducedMotion());
+  private readonly _osPrefersReducedMotion = signal(prefersReducedMotion());
 
   readonly activeDays = this._activeDays.asReadonly();
   readonly remindersEnabled = this._remindersEnabled.asReadonly();
@@ -30,9 +31,11 @@ export class SettingsService {
   readonly darkMode = this._darkMode.asReadonly();
   readonly reduceAnimations = this._reduceAnimations.asReadonly();
   /** Effective motion reduction (user preference or OS). Drives the settings toggle display. */
-  readonly animationsReduced = computed(() => this._reduceAnimations() || prefersReducedMotion());
+  readonly animationsReduced = computed(
+    () => this._reduceAnimations() || this._osPrefersReducedMotion(),
+  );
   /** When true, the toggle is on + disabled — reduction comes from the OS (not overridable). */
-  readonly motionControlledBySystem = computed(() => prefersReducedMotion());
+  readonly motionControlledBySystem = this._osPrefersReducedMotion.asReadonly();
 
   constructor() {
     const data = parseStoredJson<SettingsStorage>(localStorage.getItem(STORAGE_KEYS.settings));
@@ -51,6 +54,11 @@ export class SettingsService {
       if (typeof data.reduceAnimations === 'boolean')
         this._reduceAnimations.set(data.reduceAnimations);
     }
+
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    motionQuery.addEventListener('change', (event) => {
+      this._osPrefersReducedMotion.set(event.matches);
+    });
 
     effect(() => {
       localStorage.setItem(

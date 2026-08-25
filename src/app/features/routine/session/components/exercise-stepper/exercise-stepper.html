@@ -145,7 +145,7 @@
           type="button"
           (click)="handlePrimaryAction()"
           class="bg-primary text-primary-fg hover:bg-primary-hover flex h-12 w-12 cursor-pointer items-center justify-center rounded-full transition-colors active:opacity-60"
-          [class.animate-invite-once]="phase() === 'preparing'"
+          [class.animate-invite-once]="invitePlay()"
           [attr.aria-label]="primaryAriaLabel()"
         >
           @if (phase() === 'active' && exercise.type === 'duration') {

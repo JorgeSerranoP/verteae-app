@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { AppButton } from '../../../../../shared/components/button/button';
 import { Exercise } from '../../../../../shared/models/exercise.model';
+import { SettingsService } from '../../../../../shared/services/settings.service';
 import { RoutineSessionExerciseTimer } from '../exercise-timer/exercise-timer';
 import { RoutineInstructionsSheet } from '../../../../../shared/components/routine-instructions-sheet/routine-instructions-sheet';
 import {
@@ -31,6 +32,7 @@ type ExercisePhase = 'preparing' | 'active' | 'paused' | 'completed';
 export class RoutineSessionExerciseStepper {
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly settings = inject(SettingsService);
 
   readonly exercises = input.required<Exercise[]>();
 
@@ -69,12 +71,20 @@ export class RoutineSessionExerciseStepper {
 
   protected readonly canGoBack = computed(() => this.activeIndex() > 0);
 
-  protected readonly exerciseEnterClass = computed(() => slideEnterClass(this.slideMotion()));
-  protected readonly exerciseLeaveClass = computed(() => slideLeaveClass(this.slideMotion()));
+  protected readonly exerciseEnterClass = computed(() =>
+    slideEnterClass(this.slideMotion(), this.settings.animationsReduced()),
+  );
+  protected readonly exerciseLeaveClass = computed(() =>
+    slideLeaveClass(this.slideMotion(), this.settings.animationsReduced()),
+  );
 
   protected exerciseOrdinal(exercise: Exercise): number {
     return this.exercises().findIndex((item) => item.id === exercise.id) + 1;
   }
+
+  protected readonly invitePlay = computed(
+    () => this.phase() === 'preparing' && !this.settings.animationsReduced(),
+  );
 
   protected readonly timerRunning = computed(
     () => this.phase() === 'active' && !this.instructionsOpen(),

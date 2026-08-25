@@ -69,8 +69,12 @@ export class Onboarding {
     };
   });
 
-  protected readonly stepEnterClass = computed(() => slideEnterClass(this.slideMotion()));
-  protected readonly stepLeaveClass = computed(() => slideLeaveClass(this.slideMotion()));
+  protected readonly stepEnterClass = computed(() =>
+    slideEnterClass(this.slideMotion(), this.settings.animationsReduced()),
+  );
+  protected readonly stepLeaveClass = computed(() =>
+    slideLeaveClass(this.slideMotion(), this.settings.animationsReduced()),
+  );
 
   protected advance(): void {
     this.slideMotion.set('forward');

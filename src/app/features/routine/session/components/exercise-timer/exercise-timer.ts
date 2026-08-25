@@ -2,6 +2,7 @@ import {
   Component,
   computed,
   effect,
+  inject,
   input,
   output,
   signal,
@@ -9,6 +10,7 @@ import {
   ChangeDetectionStrategy,
 } from '@angular/core';
 import { ExerciseType } from '../../../../../shared/models/exercise.model';
+import { SettingsService } from '../../../../../shared/services/settings.service';
 
 function formatDuration(totalSeconds: number): string {
   const minutes = Math.floor(totalSeconds / 60);
@@ -48,6 +50,8 @@ function toGlyphs(
   templateUrl: './exercise-timer.html',
 })
 export class RoutineSessionExerciseTimer {
+  private readonly settings = inject(SettingsService);
+
   readonly type = input.required<ExerciseType>();
   readonly durationSeconds = input<number>(30);
   readonly reps = input<number>(10);
@@ -91,7 +95,12 @@ export class RoutineSessionExerciseTimer {
         this.remaining.set(next);
         untracked(() => {
           this.glyphs.set(
-            toGlyphs(formatDuration(current), formatDuration(next), this.glyphSeq, true),
+            toGlyphs(
+              formatDuration(current),
+              formatDuration(next),
+              this.glyphSeq,
+              !this.settings.animationsReduced(),
+            ),
           );
         });
         if (next <= 0) this.timerComplete.emit();

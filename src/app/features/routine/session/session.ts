@@ -1,4 +1,4 @@
-import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Location } from '@angular/common';
 import { Router } from '@angular/router';
 import { APP_ROUTES } from '../../../shared/constants/app-routes.constants';
@@ -33,6 +33,9 @@ export class RoutineSession {
 
   protected readonly routine = this.routineService.routine;
   protected readonly reminderTime = this.settings.reminderTime;
+  protected readonly summaryEnterClass = computed(() =>
+    this.settings.animationsReduced() ? undefined : 'animate-fade-in',
+  );
 
   protected readonly showSummary = signal(false);
   protected readonly totalSeconds = signal(0);
