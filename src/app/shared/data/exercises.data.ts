@@ -6,6 +6,7 @@ export const EXERCISES: Exercise[] = [
     id: 'chin-tuck',
     name: 'Retracción de mentón',
     category: 'Cuello y hombros',
+    cue: 'Desliza la cabeza hacia atrás sin elevar los hombros.',
     type: 'reps',
     reps: 12,
     instructions: [
@@ -19,6 +20,7 @@ export const EXERCISES: Exercise[] = [
     id: 'wall-angel',
     name: 'Ángel de pared',
     category: 'Cuello y hombros',
+    cue: 'Desliza los brazos sin perder el contacto con la pared.',
     type: 'reps',
     reps: 8,
     instructions: [
@@ -32,6 +34,7 @@ export const EXERCISES: Exercise[] = [
     id: 'shoulder-roll',
     name: 'Rotación de hombros',
     category: 'Cuello y hombros',
+    cue: 'Dibuja círculos amplios y lentos con los hombros.',
     type: 'reps',
     reps: 10,
     instructions: [
@@ -45,6 +48,7 @@ export const EXERCISES: Exercise[] = [
     id: 'neck-tilt',
     name: 'Inclinación lateral de cuello',
     category: 'Cuello y hombros',
+    cue: 'Acerca la oreja al hombro sin forzar el cuello.',
     type: 'duration',
     durationSeconds: 30,
     instructions: [
@@ -58,6 +62,7 @@ export const EXERCISES: Exercise[] = [
     id: 'scapular-retraction',
     name: 'Retracción escapular',
     category: 'Cuello y hombros',
+    cue: 'Junta los omóplatos manteniendo los hombros bajos.',
     type: 'reps',
     reps: 12,
     instructions: [
@@ -71,6 +76,7 @@ export const EXERCISES: Exercise[] = [
     id: 'chest-opener',
     name: 'Apertura de pecho',
     category: 'Pecho y espalda',
+    cue: 'Abre el pecho sin arquear la zona lumbar.',
     type: 'duration',
     durationSeconds: 40,
     instructions: [
@@ -84,6 +90,7 @@ export const EXERCISES: Exercise[] = [
     id: 'wall-chest-stretch',
     name: 'Estiramiento de pecho en la pared',
     category: 'Pecho y espalda',
+    cue: 'Avanza despacio hasta notar tensión en el pecho.',
     type: 'duration',
     durationSeconds: 30,
     instructions: [
@@ -97,6 +104,7 @@ export const EXERCISES: Exercise[] = [
     id: 'cobra',
     name: 'Cobra',
     category: 'Columna',
+    cue: 'Eleva el pecho manteniendo la pelvis apoyada.',
     type: 'duration',
     durationSeconds: 20,
     instructions: [
@@ -110,6 +118,7 @@ export const EXERCISES: Exercise[] = [
     id: 'superman',
     name: 'Superman',
     category: 'Columna',
+    cue: 'Eleva pecho y piernas con el cuello alineado.',
     type: 'duration',
     durationSeconds: 20,
     instructions: [
@@ -123,6 +132,7 @@ export const EXERCISES: Exercise[] = [
     id: 'cat-cow',
     name: 'Gato-vaca',
     category: 'Columna',
+    cue: 'Alterna entre arquear y redondear al ritmo de tu respiración.',
     type: 'reps',
     reps: 8,
     instructions: [
@@ -136,6 +146,7 @@ export const EXERCISES: Exercise[] = [
     id: 'thoracic-rotation',
     name: 'Rotación dorsal sentado',
     category: 'Columna',
+    cue: 'Gira el torso sin mover la pelvis.',
     type: 'reps',
     reps: 6,
     instructions: [
@@ -149,6 +160,7 @@ export const EXERCISES: Exercise[] = [
     id: 'spine-hang',
     name: 'Descompresión de columna',
     category: 'Columna',
+    cue: 'Deja caer el tronco y permite que la espalda se alargue.',
     type: 'duration',
     durationSeconds: 45,
     instructions: [
@@ -162,6 +174,7 @@ export const EXERCISES: Exercise[] = [
     id: 'straight-leg-raise',
     name: 'Elevación de pierna recta',
     category: 'Core y cadera',
+    cue: 'Eleva la pierna recta sin perder el control lumbar.',
     type: 'reps',
     reps: 10,
     instructions: [
@@ -175,6 +188,7 @@ export const EXERCISES: Exercise[] = [
     id: 'seated-leg-lift',
     name: 'Elevación de pierna sentado',
     category: 'Core y cadera',
+    cue: 'Eleva la pierna sin inclinar el tronco hacia atrás.',
     type: 'reps',
     reps: 10,
     instructions: [
@@ -188,6 +202,7 @@ export const EXERCISES: Exercise[] = [
     id: 'glute-bridge',
     name: 'Puente de glúteos',
     category: 'Core y cadera',
+    cue: 'Eleva la cadera apretando abdomen y glúteos.',
     type: 'reps',
     reps: 10,
     instructions: [
@@ -201,6 +216,7 @@ export const EXERCISES: Exercise[] = [
     id: 'bird-dog',
     name: 'Bird-dog',
     category: 'Core y cadera',
+    cue: 'Alarga brazo y pierna opuestos sin rotar la cadera.',
     type: 'reps',
     reps: 8,
     instructions: [
@@ -214,6 +230,7 @@ export const EXERCISES: Exercise[] = [
     id: 'pelvic-tilt',
     name: 'Báscula pélvica',
     category: 'Core y cadera',
+    cue: 'Mueve la pelvis lentamente sin levantar la cadera.',
     type: 'reps',
     reps: 12,
     instructions: [
@@ -227,6 +244,7 @@ export const EXERCISES: Exercise[] = [
     id: 'hamstring-stretch',
     name: 'Isquiotibiales tumbado',
     category: 'Core y cadera',
+    cue: 'Acerca la pierna extendida sin despegar la espalda.',
     type: 'duration',
     durationSeconds: 40,
     instructions: [
@@ -240,6 +258,7 @@ export const EXERCISES: Exercise[] = [
     id: 'hip-flexor-stretch',
     name: 'Flexores de cadera',
     category: 'Core y cadera',
+    cue: 'Lleva la cadera hacia delante con el torso erguido.',
     type: 'duration',
     durationSeconds: 45,
     instructions: [
@@ -253,6 +272,7 @@ export const EXERCISES: Exercise[] = [
     id: 'chair-lunge',
     name: 'Desplante con apoyo de silla',
     category: 'Core y cadera',
+    cue: 'Baja en vertical manteniendo el torso erguido.',
     type: 'reps',
     reps: 8,
     instructions: [
@@ -266,6 +286,7 @@ export const EXERCISES: Exercise[] = [
     id: 'dead-bug',
     name: 'Dead bug',
     category: 'Core y cadera',
+    cue: 'Alarga brazo y pierna opuestos sin despegar la lumbar.',
     type: 'reps',
     reps: 8,
     instructions: [
@@ -279,6 +300,7 @@ export const EXERCISES: Exercise[] = [
     id: 'plank',
     name: 'Plancha',
     category: 'Core y cadera',
+    cue: 'Mantén una línea recta de la cabeza a los talones.',
     type: 'duration',
     durationSeconds: 30,
     instructions: [
@@ -292,6 +314,7 @@ export const EXERCISES: Exercise[] = [
     id: 'seated-posture-reset',
     name: 'Encogimiento y corrección',
     category: 'Columna',
+    cue: 'Alterna entre encorvarte y crecer hacia arriba.',
     type: 'reps',
     reps: 10,
     instructions: [
@@ -305,6 +328,7 @@ export const EXERCISES: Exercise[] = [
     id: 'thoracic-extension-chair',
     name: 'Extensión dorsal en silla',
     category: 'Columna',
+    cue: 'Abre la parte alta de la espalda sin forzar el cuello.',
     type: 'reps',
     reps: 8,
     instructions: [

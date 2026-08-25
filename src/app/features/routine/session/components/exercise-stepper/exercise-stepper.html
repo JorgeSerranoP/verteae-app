@@ -1,65 +1,221 @@
-<div class="flex min-h-0 flex-1 flex-col gap-8">
+<div class="flex min-h-0 flex-1 flex-col gap-5">
   @if (activeExercise(); as exercise) {
-    <div class="flex flex-col gap-2">
-      <div class="flex items-center justify-between gap-3">
-        <p class="font-body text-label text-muted-fg">{{ stepLabel() }}</p>
-        @if (canGoBack()) {
-          <button
-            type="button"
-            (click)="goToPrevious()"
-            class="font-body text-body-sm text-primary cursor-pointer rounded-md px-2 py-2 underline-offset-2 transition-colors hover:underline focus-visible:underline active:opacity-60"
+    <div
+      class="flex min-h-0 flex-1 scrollbar-none flex-col gap-5 overflow-y-auto pb-1 [&::-webkit-scrollbar]:hidden"
+    >
+      <div
+        class="bg-surface-soft relative flex h-[48svh] min-h-88 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl"
+      >
+        <button
+          type="button"
+          (click)="exitRequested.emit()"
+          class="bg-card/90 text-muted-fg hover:text-on-surface absolute top-3 left-3 z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full transition-colors active:opacity-60"
+          aria-label="Salir de la sesión"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+            class="h-6 w-6"
+            viewBox="0 0 24 24"
           >
-            Anterior
-          </button>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+
+        <span
+          class="font-body text-label bg-card/90 text-muted-fg absolute top-3 right-3 z-10 rounded-full px-3 py-2"
+          aria-hidden="true"
+        >
+          {{ activeIndex() + 1 }}/{{ totalCount() }}
+        </span>
+
+        @if (exercise.imageUrl) {
+          <img
+            [src]="exercise.imageUrl"
+            [alt]="'Demostración de ' + exercise.name"
+            class="h-full w-full object-contain p-6"
+          />
+        } @else {
+          <div
+            class="bg-secondary/70 absolute -top-10 -right-10 h-40 w-40 rounded-full"
+            aria-hidden="true"
+          ></div>
+          <div
+            class="bg-tertiary/30 absolute -bottom-14 -left-8 h-48 w-48 rounded-full"
+            aria-hidden="true"
+          ></div>
+          <img src="/icon.svg" alt="" class="h-28 w-28 rounded-full object-cover opacity-80" />
         }
       </div>
+
+      <div class="flex flex-col items-center gap-3 px-2 text-center">
+        <div class="flex flex-col gap-1">
+          <p class="font-body text-label text-primary tracking-caps uppercase">
+            {{ exercise.category }}
+          </p>
+          <h1 class="font-display text-headline-lg text-on-surface tracking-display">
+            {{ exercise.name }}
+          </h1>
+        </div>
+        <p class="font-body text-body-md text-muted-fg max-w-xs">{{ exercise.cue }}</p>
+        <app-button class="block w-fit" variant="secondary" (click)="openInstructions()">
+          Cómo hacerlo
+        </app-button>
+      </div>
+    </div>
+
+    <div class="bg-card shadow-soft flex shrink-0 flex-col gap-4 rounded-2xl p-4">
+      <div class="flex h-12 items-center justify-between gap-4">
+        <app-routine-session-exercise-timer
+          [type]="exercise.type"
+          [durationSeconds]="exercise.durationSeconds ?? 30"
+          [reps]="exercise.reps ?? 10"
+          [resetKey]="exercise.id"
+          [running]="timerRunning()"
+          (timerComplete)="onTimerComplete()"
+        />
+        @if (nextName(); as next) {
+          <div
+            class="flex h-12 w-48 flex-col justify-center gap-1 text-right"
+            [attr.aria-label]="'Siguiente ejercicio: ' + next"
+          >
+            <p class="font-body text-label text-muted-fg">Después</p>
+            <span
+              class="text-on-surface font-display text-body-sm tracking-display block truncate"
+              aria-hidden="true"
+              >{{ next }}</span
+            >
+          </div>
+        } @else {
+          <p class="font-body text-label text-muted-fg flex h-12 w-48 items-center justify-end">
+            Último ejercicio
+          </p>
+        }
+      </div>
+
       <div
-        class="bg-muted h-1.5 w-full overflow-hidden rounded-full"
+        class="bg-muted h-1 w-full overflow-hidden rounded-full"
         role="progressbar"
         aria-valuemin="1"
-        [attr.aria-valuemax]="totalCount()"
-        [attr.aria-valuenow]="activeIndex() + 1"
-        [attr.aria-label]="'Progreso de la sesión, ejercicio ' + stepLabel()"
+        [attr.aria-valuemax]="totalCount() - 1"
+        [attr.aria-valuenow]="activeIndex()"
+        [attr.aria-label]="'Progreso de la sesión: ejercicio ' + stepLabel()"
       >
         <div
           class="bg-primary h-full rounded-full transition-all duration-500"
           [style.width.%]="progressPercent()"
         ></div>
       </div>
-    </div>
 
-    <div class="flex flex-1 flex-col items-center justify-center gap-6 text-center">
-      <div class="flex flex-col gap-1">
-        <p class="font-body text-label text-primary tracking-caps uppercase">
-          {{ exercise.category }}
-        </p>
-        <h1 class="font-display text-headline-md text-on-surface tracking-display">
-          {{ exercise.name }}
-        </h1>
+      <div class="grid grid-cols-3 items-center justify-items-center gap-5">
+        <button
+          type="button"
+          (click)="goToPrevious()"
+          [disabled]="!canGoBack()"
+          class="bg-muted text-primary hover:bg-muted-hover flex h-12 w-12 cursor-pointer items-center justify-center rounded-full transition-colors active:opacity-60 disabled:cursor-default disabled:opacity-30"
+          aria-label="Volver al ejercicio anterior"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+            class="h-6 w-6"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          (click)="handlePrimaryAction()"
+          class="bg-primary text-primary-fg hover:bg-primary-hover flex h-12 w-12 cursor-pointer items-center justify-center rounded-full transition-colors active:opacity-60"
+          [attr.aria-label]="primaryAriaLabel()"
+        >
+          @if (phase() === 'active' && exercise.type === 'duration') {
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+              class="h-6 w-6"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M6.75 5.25a.75.75 0 0 1 .75-.75h1.75a.75.75 0 0 1 .75.75v13.5a.75.75 0 0 1-.75.75H7.5a.75.75 0 0 1-.75-.75zm7.25 0a.75.75 0 0 1 .75-.75h1.75a.75.75 0 0 1 .75.75v13.5a.75.75 0 0 1-.75.75h-1.75a.75.75 0 0 1-.75-.75z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          } @else if (phase() === 'active' && exercise.type === 'reps') {
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+              class="h-6 w-6"
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+            </svg>
+          } @else if (phase() === 'completed') {
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+              class="h-6 w-6"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+              />
+            </svg>
+          } @else {
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+              class="h-6 w-6"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.348c1.295.712 1.295 2.572 0 3.284L7.28 19.99C6.03 20.677 4.5 19.774 4.5 18.347z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          }
+        </button>
+
+        <button
+          type="button"
+          (click)="skipExercise()"
+          [disabled]="!nextName()"
+          class="bg-muted text-primary hover:bg-muted-hover flex h-12 w-12 cursor-pointer items-center justify-center rounded-full transition-colors active:opacity-60 disabled:cursor-default disabled:opacity-30"
+          aria-label="Saltar al siguiente ejercicio"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+            class="h-6 w-6"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5 15.75 12l-7.5 7.5" />
+          </svg>
+        </button>
       </div>
-
-      <app-routine-session-exercise-timer
-        [type]="exercise.type"
-        [durationSeconds]="exercise.durationSeconds ?? 30"
-        [reps]="exercise.reps ?? 10"
-        [resetKey]="exercise.id"
-        [paused]="instructionsOpen()"
-      />
-
-      <button
-        type="button"
-        (click)="openInstructions()"
-        class="text-primary font-body text-body-sm cursor-pointer rounded-md px-2 py-2 underline-offset-2 transition-colors hover:underline focus-visible:underline active:opacity-60"
-      >
-        Ver cómo
-      </button>
-    </div>
-
-    <div class="flex flex-col gap-3">
-      @if (nextName(); as next) {
-        <p class="font-body text-label text-muted-fg text-center">Siguiente: {{ next }}</p>
-      }
-      <app-button class="block w-full" (click)="markComplete()">Completado</app-button>
     </div>
   }
 </div>

@@ -19,37 +19,32 @@ export class RoutineSessionExerciseTimer {
   readonly type = input.required<ExerciseType>();
   readonly durationSeconds = input<number>(30);
   readonly reps = input<number>(10);
-  readonly paused = input(false);
+  readonly running = input(false);
   readonly resetKey = input<string>('');
 
   readonly timerComplete = output<void>();
 
   protected readonly remaining = signal(0);
-  protected readonly total = signal(1);
-  protected readonly progress = computed(() => this.remaining() / this.total());
-  protected readonly circumference = 2 * Math.PI * 38;
-  protected readonly dashOffset = computed(() => this.circumference * (1 - this.progress()));
-  protected readonly timerAnnouncement = computed(() => {
-    if (this.type() !== 'duration') return '';
+  protected readonly formattedTime = computed(() => {
     const remaining = this.remaining();
-    return remaining === 0 ? 'Tiempo completado' : `Quedan ${remaining} segundos`;
+    const minutes = Math.floor(remaining / 60);
+    const seconds = remaining % 60;
+    return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
   });
-  protected readonly repsLabel = computed(() => `${this.remaining()} repeticiones`);
+  protected readonly repsLabel = computed(() => `${this.reps()} repeticiones`);
 
   constructor() {
     effect(() => {
       this.resetKey();
       if (this.type() === 'duration') {
-        const t = this.durationSeconds();
-        this.total.set(t);
-        this.remaining.set(t);
+        this.remaining.set(this.durationSeconds());
       } else {
         this.remaining.set(this.reps());
       }
     });
 
     effect((onCleanup) => {
-      if (this.type() !== 'duration' || this.paused()) return;
+      if (this.type() !== 'duration' || !this.running()) return;
       this.resetKey();
 
       const id = setInterval(() => {

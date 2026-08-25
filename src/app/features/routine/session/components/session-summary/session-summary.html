@@ -1,12 +1,12 @@
-<div class="flex flex-col items-center gap-8 py-8 text-center">
-  <!-- Icon -->
-  <div class="bg-primary/10 flex h-24 w-24 items-center justify-center rounded-full">
-    <!-- Heroicons: check-circle (solid) -->
+<div
+  class="flex min-h-[calc(100svh-2.5rem)] flex-col items-center justify-center gap-8 text-center"
+>
+  <div class="bg-primary/10 flex h-20 w-20 items-center justify-center rounded-full">
     <svg
       xmlns="http://www.w3.org/2000/svg"
       fill="currentColor"
       aria-hidden="true"
-      class="text-primary h-12 w-12"
+      class="text-primary h-10 w-10"
       viewBox="0 0 24 24"
     >
       <path
@@ -17,10 +17,14 @@
     </svg>
   </div>
 
-  <!-- Message -->
-  <div class="flex flex-col gap-2">
-    <p class="font-display text-headline-lg text-on-surface tracking-display">¡Bien hecho!</p>
-    <p class="font-body text-body-md text-muted-fg">Has completado tu rutina de hoy.</p>
+  <div class="flex max-w-xs flex-col gap-3">
+    <p class="font-body text-label text-primary tracking-caps uppercase">Sesión completada</p>
+    <h1 class="font-display text-headline-lg text-on-surface tracking-display">
+      {{ routineName() }}
+    </h1>
+    <p class="font-body text-body-md text-muted-fg">
+      Buen trabajo. Tu progreso de hoy ya está guardado.
+    </p>
     @if (syncFailed()) {
       <p class="font-body text-body-sm text-muted-fg">
         Progreso guardado en este dispositivo. La sincronización con la nube falló.
@@ -28,25 +32,15 @@
     }
   </div>
 
-  <!-- Stats -->
-  <div class="grid w-full grid-cols-2 gap-3">
-    <app-stat-card class="flex-1" label="Tiempo" [value]="formattedTime()" />
-    <app-stat-card class="flex-1" label="Ejercicios" [value]="exercisesCount().toString()" />
-    <app-stat-card
-      class="flex-1"
-      label="Esta semana"
-      [value]="weekCount().toString()"
-      [previousValue]="(weekCount() - 1).toString()"
-    />
-    <app-stat-card
-      class="flex-1"
-      label="Este mes"
-      [value]="monthCount().toString()"
-      [previousValue]="(monthCount() - 1).toString()"
-    />
+  <div class="grid w-full grid-cols-2 gap-3 text-center">
+    <app-stat-card label="Tiempo" [value]="formattedTime()" />
+    <app-stat-card label="Ejercicios" [value]="exercisesCount().toString()" />
   </div>
 
-  <!-- CTA -->
-  <app-button class="block w-full" (click)="viewProgress.emit()">Ver mi progreso</app-button>
-  <app-button class="block w-full" variant="secondary" (click)="finished.emit()">Volver</app-button>
+  <div class="flex w-full flex-col gap-3">
+    <app-button class="block w-full" (click)="finished.emit()">Volver al inicio</app-button>
+    <app-button class="block w-full" variant="secondary" (click)="viewProgress.emit()">
+      Ver mi progreso
+    </app-button>
+  </div>
 </div>

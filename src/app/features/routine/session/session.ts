@@ -32,8 +32,6 @@ export class RoutineSession {
   private readonly notifications = inject(NotificationService);
 
   protected readonly routine = this.routineService.routine;
-  protected readonly weekCount = this.progress.completedThisWeek;
-  protected readonly monthCount = this.progress.completedThisMonth;
   protected readonly reminderTime = this.settings.reminderTime;
 
   protected readonly showSummary = signal(false);
