@@ -1,4 +1,4 @@
-<section class="border-border flex items-start gap-3 border-y py-4">
+<section class="border-border animate-fade-in flex items-start gap-3 border-y py-4 delay-75">
   <div class="text-primary flex h-8 w-8 shrink-0 items-center justify-center" aria-hidden="true">
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -27,8 +27,8 @@
   </h2>
 
   <ol class="flex flex-col gap-2">
-    @for (item of items(); track item.exercise.id) {
-      <li>
+    @for (item of items(); track item.exercise.id; let i = $index) {
+      <li class="animate-fade-in" [style.animation-delay]="120 + i * 40 + 'ms'">
         <button
           type="button"
           (click)="openExercise(item.exercise)"

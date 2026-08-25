@@ -7,8 +7,20 @@
     [attr.aria-valuemax]="durationSeconds()"
     aria-label="Temporizador del ejercicio"
   >
-    <span class="font-display text-headline-lg text-on-surface tracking-display tabular-nums">
-      {{ formattedTime() }}
+    <span
+      class="font-display text-headline-lg text-on-surface tracking-display flex h-[1.2em] overflow-hidden tabular-nums"
+      aria-hidden="true"
+    >
+      @for (glyph of glyphs(); track glyph.id) {
+        <span class="relative block h-full overflow-hidden" [class.w-[1ch]]="glyph.curr !== ':'">
+          @if (glyph.prev; as prev) {
+            <span class="animate-tick-out absolute inset-x-0 top-0">{{ prev }}</span>
+            <span class="animate-tick-in block">{{ glyph.curr }}</span>
+          } @else {
+            {{ glyph.curr }}
+          }
+        </span>
+      }
     </span>
     <span class="font-body text-label text-muted-fg">Tiempo</span>
     @if (remaining() === 0) {

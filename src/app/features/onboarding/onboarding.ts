@@ -20,6 +20,11 @@ import {
   previousOnboardingStep,
   type OnboardingStep,
 } from './onboarding.constants';
+import {
+  slideEnterClass,
+  slideLeaveClass,
+  type SlideMotion,
+} from '../../shared/utils/slide-motion.utils';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -41,6 +46,7 @@ export class Onboarding {
   private readonly notifications = inject(NotificationService);
 
   protected readonly currentStep = signal<OnboardingStep>('intro');
+  protected readonly slideMotion = signal<SlideMotion>('forward');
   protected readonly cloudSaveFailed = signal<boolean>(false);
   protected readonly isConfirming = signal<boolean>(false);
 
@@ -63,11 +69,16 @@ export class Onboarding {
     };
   });
 
+  protected readonly stepEnterClass = computed(() => slideEnterClass(this.slideMotion()));
+  protected readonly stepLeaveClass = computed(() => slideLeaveClass(this.slideMotion()));
+
   protected advance(): void {
+    this.slideMotion.set('forward');
     this.currentStep.update((step) => nextOnboardingStep(step));
   }
 
   protected back(): void {
+    this.slideMotion.set('back');
     this.currentStep.update((step) => previousOnboardingStep(step));
   }
 

@@ -7,18 +7,22 @@
 :active-view-transition-type(slide-right)::view-transition-group(nav-bar),
 :active-view-transition-type(slide-left)::view-transition-group(nav-bar),
 :active-view-transition-type(slide-up)::view-transition-group(nav-bar),
+:active-view-transition-type(session-open)::view-transition-group(nav-bar),
 :active-view-transition-type(slide-right)::view-transition-image-pair(nav-bar),
 :active-view-transition-type(slide-left)::view-transition-image-pair(nav-bar),
-:active-view-transition-type(slide-up)::view-transition-image-pair(nav-bar) {
+:active-view-transition-type(slide-up)::view-transition-image-pair(nav-bar),
+:active-view-transition-type(session-open)::view-transition-image-pair(nav-bar) {
   animation: none;
 }
 
 :active-view-transition-type(slide-right)::view-transition-new(nav-bar),
 :active-view-transition-type(slide-left)::view-transition-new(nav-bar),
 :active-view-transition-type(slide-up)::view-transition-new(nav-bar),
+:active-view-transition-type(session-open)::view-transition-new(nav-bar),
 :active-view-transition-type(slide-right)::view-transition-old(nav-bar),
 :active-view-transition-type(slide-left)::view-transition-old(nav-bar),
-:active-view-transition-type(slide-up)::view-transition-old(nav-bar) {
+:active-view-transition-type(slide-up)::view-transition-old(nav-bar),
+:active-view-transition-type(session-open)::view-transition-old(nav-bar) {
   animation: none;
   mix-blend-mode: normal;
 }
@@ -89,6 +93,22 @@
   from {
     opacity: 0;
     transform: scale(0.96);
+  }
+}
+
+/* ── View transition: session open (slightly slower settle) ─ */
+:active-view-transition-type(session-open)::view-transition-old(root) {
+  animation: deep-scale-out 180ms ease-in both;
+}
+
+:active-view-transition-type(session-open)::view-transition-new(root) {
+  animation: session-scale-in 320ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes session-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
   }
 }
 
@@ -238,6 +258,156 @@
 
 @utility animate-flip-in {
   animation: flip-in 0.6s cubic-bezier(0.08, 0.54, 0.96, 0.66) both;
+}
+
+/* ── Session timer tick (shorter than stat-card flip) ────── */
+@keyframes tick-out {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
+}
+
+@keyframes tick-in {
+  from {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@utility animate-tick-out {
+  animation: tick-out 320ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@utility animate-tick-in {
+  animation: tick-in 320ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* ── Enter / leave (session, preview, toasts, summary) ───── */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-up-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes fade-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+}
+
+@keyframes slide-out-left {
+  to {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+}
+
+@keyframes slide-out-right {
+  to {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes invite-once {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@utility animate-fade-in {
+  animation: fade-in 280ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@utility animate-fade-up-in {
+  animation: fade-up-in 400ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@utility animate-fade-scale-in {
+  animation: fade-scale-in 400ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@utility animate-slide-in-right {
+  animation: slide-in-right 280ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@utility animate-slide-in-left {
+  animation: slide-in-left 280ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@utility animate-slide-out-left {
+  animation: slide-out-left 280ms cubic-bezier(0.2, 0, 0, 1) both;
+  position: absolute;
+  inset: 0;
+}
+
+@utility animate-slide-out-right {
+  animation: slide-out-right 280ms cubic-bezier(0.2, 0, 0, 1) both;
+  position: absolute;
+  inset: 0;
+}
+
+@utility animate-toast-in {
+  animation: toast-in 300ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@utility animate-toast-out {
+  animation: toast-out 200ms ease-in both;
+}
+
+@utility animate-invite-once {
+  animation: invite-once 1.1s cubic-bezier(0.2, 0, 0, 1) 400ms both 1;
 }
 
 /* ── FAQ accordion (details expand) ──────────────────────── */

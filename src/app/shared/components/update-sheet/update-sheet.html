@@ -1,13 +1,11 @@
-@if (showCompact()) {
-  <app-action-banner>
-    <ng-container appActionBannerTitle>Hay una nueva versión disponible</ng-container>
-    <ng-container appActionBannerSubtitle>Actualiza para obtener las últimas mejoras.</ng-container>
-    <ng-container appActionBannerActions>
-      <app-button (click)="applyUpdate()">Actualizar</app-button>
-      <app-button variant="secondary" (click)="dismiss()">Ahora no</app-button>
-    </ng-container>
-  </app-action-banner>
-}
+<app-action-banner [open]="showCompact()">
+  <ng-container appActionBannerTitle>Hay una nueva versión disponible</ng-container>
+  <ng-container appActionBannerSubtitle>Actualiza para obtener las últimas mejoras.</ng-container>
+  <ng-container appActionBannerActions>
+    <app-button (click)="applyUpdate()">Actualizar</app-button>
+    <app-button variant="secondary" (click)="dismiss()">Ahora no</app-button>
+  </ng-container>
+</app-action-banner>
 
 @if (showModal()) {
   <app-sheet

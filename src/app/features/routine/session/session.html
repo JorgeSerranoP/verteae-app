@@ -1,20 +1,22 @@
 <div class="mx-auto flex h-svh max-w-sm flex-col overflow-hidden px-5 py-5">
   @if (showSummary()) {
-    <app-routine-session-summary
-      [routineName]="routine().name"
-      [totalSeconds]="totalSeconds()"
-      [exercisesCount]="routine().exercises.length"
-      [syncFailed]="syncFailed()"
-      (finished)="onFinish()"
-      (viewProgress)="onViewProgress()"
-    />
-    <app-routine-session-reminder-sheet
-      [open]="reminderSheetOpen()"
-      [reminderTime]="reminderTime()"
-      [busy]="reminderBusy()"
-      (accepted)="onRemindersAccepted()"
-      (declined)="onRemindersDeclined()"
-    />
+    <div class="flex min-h-0 flex-1 flex-col" animate.enter="animate-fade-in">
+      <app-routine-session-summary
+        [routineName]="routine().name"
+        [totalSeconds]="totalSeconds()"
+        [exercisesCount]="routine().exercises.length"
+        [syncFailed]="syncFailed()"
+        (finished)="onFinish()"
+        (viewProgress)="onViewProgress()"
+      />
+      <app-routine-session-reminder-sheet
+        [open]="reminderSheetOpen()"
+        [reminderTime]="reminderTime()"
+        [busy]="reminderBusy()"
+        (accepted)="onRemindersAccepted()"
+        (declined)="onRemindersDeclined()"
+      />
+    </div>
   } @else {
     <app-routine-session-exercise-stepper
       [exercises]="routine().exercises"

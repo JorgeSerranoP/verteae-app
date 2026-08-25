@@ -15,7 +15,7 @@ export class ToastHost {
 
   protected toastClasses(toast: Toast): string {
     const base =
-      'font-body text-body-sm shadow-soft flex w-full max-w-sm items-center gap-3 rounded-lg px-4 py-3 font-medium transition-all duration-300 motion-reduce:transition-none';
+      'font-body text-body-sm shadow-soft flex w-full max-w-sm items-center gap-3 rounded-lg px-4 py-3 font-medium';
 
     const typeClasses: Record<ToastType, string> = {
       error: 'bg-error text-primary-fg',

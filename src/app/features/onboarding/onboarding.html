@@ -42,33 +42,44 @@
       </div>
     }
 
-    <div class="flex flex-1 flex-col overflow-y-auto">
-      @switch (currentStep()) {
-        @case ('intro') {
-          <app-onboarding-step-intro (next)="advance()" />
-        }
-        @case ('goal') {
-          <app-onboarding-step-goal [value]="selectedGoal()" (selected)="onGoalSelected($event)" />
-        }
-        @case ('time') {
-          <app-onboarding-step-time-of-day
-            [value]="reminderTime()"
-            (selected)="onTimeOfDaySelected($event)"
-          />
-        }
-        @case ('preview') {
-          @if (preview(); as draft) {
-            <app-onboarding-step-preview
-              [routine]="draft.routine"
-              [goal]="draft.goal"
-              [reminderTime]="draft.time"
-              [cloudSaveFailed]="cloudSaveFailed()"
-              [isConfirming]="isConfirming()"
-              (confirm)="confirm()"
-              (continueLocal)="continueLocal()"
-            />
+    <div class="relative flex flex-1 flex-col overflow-hidden">
+      @for (step of [currentStep()]; track step) {
+        <div
+          class="absolute inset-0 flex min-h-0 flex-col overflow-y-auto"
+          [animate.enter]="stepEnterClass()"
+          [animate.leave]="stepLeaveClass()"
+        >
+          @switch (step) {
+            @case ('intro') {
+              <app-onboarding-step-intro (next)="advance()" />
+            }
+            @case ('goal') {
+              <app-onboarding-step-goal
+                [value]="selectedGoal()"
+                (selected)="onGoalSelected($event)"
+              />
+            }
+            @case ('time') {
+              <app-onboarding-step-time-of-day
+                [value]="reminderTime()"
+                (selected)="onTimeOfDaySelected($event)"
+              />
+            }
+            @case ('preview') {
+              @if (preview(); as draft) {
+                <app-onboarding-step-preview
+                  [routine]="draft.routine"
+                  [goal]="draft.goal"
+                  [reminderTime]="draft.time"
+                  [cloudSaveFailed]="cloudSaveFailed()"
+                  [isConfirming]="isConfirming()"
+                  (confirm)="confirm()"
+                  (continueLocal)="continueLocal()"
+                />
+              }
+            }
           }
-        }
+        </div>
       }
     </div>
   </div>

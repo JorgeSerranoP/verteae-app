@@ -91,6 +91,11 @@ export const appConfig: ApplicationConfig = {
 
           const toFull = getFullPath(to);
 
+          if (toFull === 'routine/session') {
+            transition.types.add('session-open');
+            return;
+          }
+
           if (
             toFull.startsWith('routine/') ||
             (SETTINGS_DEEP_PATHS as readonly string[]).includes(toFull)

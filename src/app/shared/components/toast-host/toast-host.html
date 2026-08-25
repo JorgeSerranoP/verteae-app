@@ -5,8 +5,10 @@
 >
   @for (toast of notifications.toasts(); track toast.id) {
     <div
-      class="pointer-events-auto w-full max-w-sm opacity-100 motion-reduce:transition-none"
+      class="pointer-events-auto w-full max-w-sm"
       [class]="toastClasses(toast)"
+      animate.enter="animate-toast-in"
+      animate.leave="animate-toast-out"
       [attr.role]="toast.type === 'error' ? 'alert' : 'status'"
     >
       <p class="min-w-0 flex-1">{{ toast.message }}</p>

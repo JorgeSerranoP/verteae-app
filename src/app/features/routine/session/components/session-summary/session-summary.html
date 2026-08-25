@@ -1,7 +1,9 @@
 <div
   class="flex min-h-[calc(100svh-2.5rem)] flex-col items-center justify-center gap-8 text-center"
 >
-  <div class="bg-primary/10 flex h-20 w-20 items-center justify-center rounded-full">
+  <div
+    class="bg-primary/10 animate-fade-scale-in flex h-20 w-20 items-center justify-center rounded-full"
+  >
     <svg
       xmlns="http://www.w3.org/2000/svg"
       fill="currentColor"
@@ -17,7 +19,7 @@
     </svg>
   </div>
 
-  <div class="flex max-w-xs flex-col gap-3">
+  <div class="animate-fade-up-in flex max-w-xs flex-col gap-3 delay-75">
     <p class="font-body text-label text-primary tracking-caps uppercase">Sesión completada</p>
     <h1 class="font-display text-headline-lg text-on-surface tracking-display">
       {{ routineName() }}
@@ -32,12 +34,12 @@
     }
   </div>
 
-  <div class="grid w-full grid-cols-2 gap-3 text-center">
-    <app-stat-card label="Tiempo" [value]="formattedTime()" />
-    <app-stat-card label="Ejercicios" [value]="exercisesCount().toString()" />
+  <div class="animate-fade-up-in grid w-full grid-cols-2 gap-3 text-center delay-150">
+    <app-stat-card label="Tiempo" previousValue="0:00" [value]="formattedTime()" />
+    <app-stat-card label="Ejercicios" previousValue="0" [value]="exercisesCount().toString()" />
   </div>
 
-  <div class="flex w-full flex-col gap-3">
+  <div class="animate-fade-up-in flex w-full flex-col gap-3 delay-200">
     <app-button class="block w-full" (click)="finished.emit()">Volver al inicio</app-button>
     <app-button class="block w-full" variant="secondary" (click)="viewProgress.emit()">
       Ver mi progreso

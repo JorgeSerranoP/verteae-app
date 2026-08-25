@@ -13,6 +13,11 @@ import { AppButton } from '../../../../../shared/components/button/button';
 import { Exercise } from '../../../../../shared/models/exercise.model';
 import { RoutineSessionExerciseTimer } from '../exercise-timer/exercise-timer';
 import { RoutineInstructionsSheet } from '../../../../../shared/components/routine-instructions-sheet/routine-instructions-sheet';
+import {
+  slideEnterClass,
+  slideLeaveClass,
+  type SlideMotion,
+} from '../../../../../shared/utils/slide-motion.utils';
 
 type ExercisePhase = 'preparing' | 'active' | 'paused' | 'completed';
 
@@ -35,6 +40,7 @@ export class RoutineSessionExerciseStepper {
   protected readonly activeIndex = signal(0);
   protected readonly instructionsOpen = signal(false);
   protected readonly phase = signal<ExercisePhase>('preparing');
+  protected readonly slideMotion = signal<SlideMotion>('forward');
 
   private wakeLock: WakeLockSentinel | null = null;
   private sessionStarted = false;
@@ -62,6 +68,13 @@ export class RoutineSessionExerciseStepper {
   });
 
   protected readonly canGoBack = computed(() => this.activeIndex() > 0);
+
+  protected readonly exerciseEnterClass = computed(() => slideEnterClass(this.slideMotion()));
+  protected readonly exerciseLeaveClass = computed(() => slideLeaveClass(this.slideMotion()));
+
+  protected exerciseOrdinal(exercise: Exercise): number {
+    return this.exercises().findIndex((item) => item.id === exercise.id) + 1;
+  }
 
   protected readonly timerRunning = computed(
     () => this.phase() === 'active' && !this.instructionsOpen(),
@@ -137,6 +150,7 @@ export class RoutineSessionExerciseStepper {
       return;
     }
     this.instructionsOpen.set(false);
+    this.slideMotion.set('forward');
     this.activeIndex.set(nextIndex);
     this.phase.set('preparing');
   }
@@ -144,6 +158,7 @@ export class RoutineSessionExerciseStepper {
   protected goToPrevious(): void {
     if (!this.canGoBack()) return;
     this.instructionsOpen.set(false);
+    this.slideMotion.set('back');
     this.activeIndex.update((index) => index - 1);
     this.phase.set('preparing');
   }

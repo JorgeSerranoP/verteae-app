@@ -1,15 +1,13 @@
-@if (install.showNudge()) {
-  <app-action-banner>
-    <ng-container appActionBannerTitle>Instala Verteae en tu dispositivo</ng-container>
-    <ng-container appActionBannerSubtitle
-      >Accede desde tu pantalla de inicio, recibe recordatorios y usa la app como si fuera
-      nativa.</ng-container
-    >
-    <ng-container appActionBannerActions>
-      <app-button (click)="installApp()">{{ install.primaryInstallLabel() }}</app-button>
-      <app-button variant="secondary" (click)="dismiss()">Ahora no</app-button>
-    </ng-container>
-  </app-action-banner>
-}
+<app-action-banner [open]="install.showNudge()">
+  <ng-container appActionBannerTitle>Instala Verteae en tu dispositivo</ng-container>
+  <ng-container appActionBannerSubtitle
+    >Accede desde tu pantalla de inicio, recibe recordatorios y usa la app como si fuera
+    nativa.</ng-container
+  >
+  <ng-container appActionBannerActions>
+    <app-button (click)="installApp()">{{ install.primaryInstallLabel() }}</app-button>
+    <app-button variant="secondary" (click)="dismiss()">Ahora no</app-button>
+  </ng-container>
+</app-action-banner>
 
 <app-install-instructions />
