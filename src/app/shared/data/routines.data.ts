@@ -97,10 +97,10 @@ export const ROUTINES: Routine[] = [
   },
   {
     id: 'correccion-retroversion',
-    name: 'Corrección de retroversión pélvica',
-    description: 'Fortalece flexores de cadera y lumbares mientras alarga isquiotibiales y abdomen',
+    name: 'Cadera y lumbar',
+    description: 'Activa cadera y lumbar y alarga la parte posterior, en el suelo',
     detail:
-      'Ocho ejercicios para la retroversión pélvica: activas flexores y lumbares, alargas isquiotibiales y abdomen, y cierras con puente, basculación y bird-dog. Conviene hacerla en el suelo, con calma.',
+      'Ocho ejercicios en el suelo: elevación de piernas, cobra y superhombre, y al final puente, báscula pélvica, isquiotibiales y bird-dog. Conviene hacerla con calma.',
     focus: 'correccion',
     goals: ['posture', 'mobility'],
     timeOfDay: 'any',

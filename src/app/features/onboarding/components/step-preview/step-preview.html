@@ -48,6 +48,14 @@
     <app-button class="block w-full" [disabled]="isConfirming()" (click)="confirm.emit()">
       {{ cloudSaveFailed() ? 'Reintentar sincronización' : 'Empezar ahora' }}
     </app-button>
+    <app-button
+      class="block w-full"
+      variant="secondary"
+      [disabled]="isConfirming()"
+      (click)="startLater.emit()"
+    >
+      Ahora no
+    </app-button>
     @if (cloudSaveFailed()) {
       <app-button
         class="block w-full"

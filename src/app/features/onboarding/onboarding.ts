@@ -49,6 +49,7 @@ export class Onboarding {
   protected readonly slideMotion = signal<SlideMotion>('forward');
   protected readonly cloudSaveFailed = signal<boolean>(false);
   protected readonly isConfirming = signal<boolean>(false);
+  private leaveTo: 'session' | 'home' = 'session';
 
   protected readonly showProgress = computed(() => isOnboardingProgressStep(this.currentStep()));
   protected readonly progressIndex = computed(() => onboardingProgressIndex(this.currentStep()));
@@ -97,9 +98,31 @@ export class Onboarding {
   }
 
   protected async confirm(): Promise<void> {
+    const destination = this.cloudSaveFailed() ? this.leaveTo : 'session';
+    await this.persistAndLeave(destination);
+  }
+
+  protected async startLater(): Promise<void> {
+    await this.persistAndLeave('home');
+  }
+
+  protected async continueLocal(): Promise<void> {
     if (this.isConfirming()) return;
 
     this.isConfirming.set(true);
+
+    try {
+      await this.finishOnboarding(this.leaveTo);
+    } finally {
+      this.isConfirming.set(false);
+    }
+  }
+
+  private async persistAndLeave(destination: 'session' | 'home'): Promise<void> {
+    if (this.isConfirming()) return;
+
+    this.isConfirming.set(true);
+    this.leaveTo = destination;
 
     try {
       this.commitLocalOnboardingState();
@@ -118,19 +141,7 @@ export class Onboarding {
       }
 
       this.cloudSaveFailed.set(false);
-      await this.finishOnboarding();
-    } finally {
-      this.isConfirming.set(false);
-    }
-  }
-
-  protected async continueLocal(): Promise<void> {
-    if (this.isConfirming()) return;
-
-    this.isConfirming.set(true);
-
-    try {
-      await this.finishOnboarding();
+      await this.finishOnboarding(destination);
     } finally {
       this.isConfirming.set(false);
     }
@@ -155,7 +166,8 @@ export class Onboarding {
     this.userService.completeOnboarding();
   }
 
-  private async finishOnboarding(): Promise<void> {
-    await this.router.navigateByUrl(APP_ROUTES.routineSession);
+  private async finishOnboarding(destination: 'session' | 'home'): Promise<void> {
+    const url = destination === 'home' ? APP_ROUTES.home : APP_ROUTES.routineSession;
+    await this.router.navigateByUrl(url);
   }
 }

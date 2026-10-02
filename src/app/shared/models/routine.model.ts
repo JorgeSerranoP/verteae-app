@@ -16,7 +16,7 @@ export const ROUTINE_FOCUS_LABELS: Record<RoutineFocus, string> = {
   activacion: 'Activación',
   movilidad: 'Movilidad',
   fortalecimiento: 'Fortalecimiento',
-  correccion: 'Corrección',
+  correccion: 'Cadera',
 };
 
 export const ROUTINE_SETTING_LABELS: Record<RoutineSetting, string> = {

@@ -20,6 +20,7 @@ export class OnboardingStepPreview {
   readonly isConfirming = input(false);
 
   readonly confirm = output<void>();
+  readonly startLater = output<void>();
   readonly continueLocal = output<void>();
 
   protected readonly reason = computed(() => {
