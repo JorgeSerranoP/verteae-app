@@ -9,7 +9,6 @@ import {
   signal,
   ChangeDetectionStrategy,
 } from '@angular/core';
-import { AppButton } from '../../../../../shared/components/button/button';
 import { Exercise } from '../../../../../shared/models/exercise.model';
 import { SettingsService } from '../../../../../shared/services/settings.service';
 import { RoutineSessionExerciseTimer } from '../exercise-timer/exercise-timer';
@@ -25,7 +24,7 @@ type ExercisePhase = 'preparing' | 'active' | 'paused' | 'completed';
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-routine-session-exercise-stepper',
-  imports: [AppButton, RoutineSessionExerciseTimer, RoutineInstructionsSheet],
+  imports: [RoutineSessionExerciseTimer, RoutineInstructionsSheet],
   templateUrl: './exercise-stepper.html',
   host: { class: 'flex min-h-0 flex-1 flex-col' },
 })
@@ -80,6 +79,16 @@ export class RoutineSessionExerciseStepper {
 
   protected exerciseOrdinal(exercise: Exercise): number {
     return this.exercises().findIndex((item) => item.id === exercise.id) + 1;
+  }
+
+  protected titleLead(name: string): string {
+    const index = name.lastIndexOf(' ');
+    return index === -1 ? '' : name.slice(0, index + 1);
+  }
+
+  protected titleTail(name: string): string {
+    const index = name.lastIndexOf(' ');
+    return index === -1 ? name : name.slice(index + 1);
   }
 
   protected readonly invitePlay = computed(

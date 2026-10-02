@@ -60,18 +60,42 @@
           </div>
 
           <div class="flex flex-col items-center gap-3 px-2 text-center">
-            <div class="flex flex-col gap-1">
+            <div class="flex w-full flex-col gap-1">
               <p class="font-body text-label text-primary tracking-caps uppercase">
                 {{ shown.category }}
               </p>
-              <h1 class="font-display text-headline-lg text-on-surface tracking-display">
-                {{ shown.name }}
+              <h1
+                class="font-display text-headline-lg text-on-surface tracking-display text-balance"
+                [attr.aria-labelledby]="'exercise-lead-' + shown.id + ' exercise-tail-' + shown.id"
+              >
+                <span [id]="'exercise-lead-' + shown.id">{{ titleLead(shown.name) }}</span
+                ><span class="whitespace-nowrap"
+                  ><span [id]="'exercise-tail-' + shown.id">{{ titleTail(shown.name) }}</span
+                  ><button
+                    type="button"
+                    (click)="openInstructions()"
+                    class="text-muted-fg hover:text-on-surface focus-visible:ring-ring relative ml-3.5 inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full align-baseline transition-colors before:absolute before:-inset-2.5 before:content-[''] focus-visible:ring-2 focus-visible:outline-none active:opacity-60"
+                    [attr.aria-label]="'Cómo hacer ' + shown.name"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      aria-hidden="true"
+                      class="h-5 w-5 translate-y-[3px]"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M12 6.042A8.97 8.97 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A9 9 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.97 8.97 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A9 9 0 0 0 18 18a8.97 8.97 0 0 0-6 2.292m0-14.25v14.25"
+                      />
+                    </svg></button
+                ></span>
               </h1>
             </div>
             <p class="font-body text-body-md text-muted-fg max-w-xs">{{ shown.cue }}</p>
-            <app-button class="block w-fit" variant="secondary" (click)="openInstructions()">
-              Cómo hacerlo
-            </app-button>
           </div>
         </div>
       }
