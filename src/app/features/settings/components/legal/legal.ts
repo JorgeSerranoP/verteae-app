@@ -1,5 +1,5 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { APP_ROUTES } from '../../../../shared/constants/app-routes.constants';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { LEGAL_URLS } from '../../../../shared/constants/legal-urls.constants';
 import { SettingsLinkRow } from '../link-row/link-row';
 
 @Component({
@@ -9,5 +9,5 @@ import { SettingsLinkRow } from '../link-row/link-row';
   templateUrl: './legal.html',
 })
 export class SettingsLegal {
-  protected readonly routes = APP_ROUTES;
+  protected readonly legalUrls = LEGAL_URLS;
 }

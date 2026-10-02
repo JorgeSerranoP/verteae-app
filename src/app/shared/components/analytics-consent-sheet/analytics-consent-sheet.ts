@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { APP_ROUTES } from '../../constants/app-routes.constants';
+import { LEGAL_URLS } from '../../constants/legal-urls.constants';
 import { InstallService } from '../../services/install.service';
 import { PosthogService } from '../../services/posthog.service';
 import { ProgressService } from '../../services/progress.service';
@@ -17,6 +18,7 @@ import { AppSheet, SheetActionsSlot, SheetSubtitleSlot, SheetTitleSlot } from '.
 })
 export class AnalyticsConsentSheet {
   protected readonly posthog = inject(PosthogService);
+  protected readonly analyticsPolicyUrl = LEGAL_URLS.analytics;
   private readonly progress = inject(ProgressService);
   private readonly install = inject(InstallService);
   private readonly router = inject(Router);

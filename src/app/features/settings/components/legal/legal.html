@@ -3,11 +3,7 @@
     Privacidad y legal
   </p>
   <div class="bg-card rounded-md px-5">
-    <app-settings-link-row label="Política de privacidad" [routerLink]="routes.settingsPrivacy" />
-    <app-settings-link-row
-      label="Términos de uso"
-      [routerLink]="routes.settingsTerms"
-      [borderTop]="true"
-    />
+    <app-settings-link-row label="Política de privacidad" [href]="legalUrls.privacy" />
+    <app-settings-link-row label="Términos de uso" [href]="legalUrls.terms" [borderTop]="true" />
   </div>
 </section>

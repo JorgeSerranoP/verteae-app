@@ -79,19 +79,4 @@ export const SEO_ROUTE_CONFIG: Record<string, RouteSeoConfig> = {
     description: 'Contacta con el equipo de Verteae para ayuda o sugerencias.',
     robots: 'noindex, nofollow',
   },
-  'settings/faq': {
-    title: 'Preguntas frecuentes | Verteae',
-    description: 'Respuestas sobre cuenta, recordatorios, progreso y uso sin conexión en Verteae.',
-    robots: 'noindex, nofollow',
-  },
-  'settings/privacy': {
-    title: 'Política de Privacidad | Verteae',
-    description: 'Información sobre cómo Verteae recopila, usa y protege tus datos personales.',
-    robots: 'noindex, nofollow',
-  },
-  'settings/terms': {
-    title: 'Términos de Uso | Verteae',
-    description: 'Condiciones de uso de la aplicación Verteae.',
-    robots: 'noindex, nofollow',
-  },
 };

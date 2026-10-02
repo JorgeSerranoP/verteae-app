@@ -1,4 +1,4 @@
-import { Component, input, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -9,6 +9,9 @@ import { RouterLink } from '@angular/router';
 })
 export class SettingsLinkRow {
   readonly label = input.required<string>();
-  readonly routerLink = input.required<string | readonly string[]>();
+  /** In-app route. Mutually exclusive with `href`. */
+  readonly routerLink = input<string | readonly string[]>();
+  /** External URL. Opens in a new tab. Mutually exclusive with `routerLink`. */
+  readonly href = input<string>();
   readonly borderTop = input<boolean>(false);
 }

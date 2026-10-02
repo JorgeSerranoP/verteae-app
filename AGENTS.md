@@ -65,10 +65,10 @@ features/
 
 Some features expose lazy sub-routes as **sibling folders** at the feature root (not inside `components/`):
 
-| Feature    | Tab route   | Deep routes (folder → class)                                                                 |
-| ---------- | ----------- | -------------------------------------------------------------------------------------------- |
-| `routine`  | `/routine`  | `session/` → `RoutineSession` (`app-routine-session`)                                        |
-| `settings` | `/settings` | `account-link/`, `faq/`, `contact/`, `feedback/`, `privacy/`, `terms/` → `Settings*` classes |
+| Feature    | Tab route   | Deep routes (folder → class)                                                                                                                                  |
+| ---------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `routine`  | `/routine`  | `session/` → `RoutineSession` (`app-routine-session`)                                                                                                         |
+| `settings` | `/settings` | `account-link/`, `contact/`, `feedback/` → `Settings*` classes. Privacy, terms, and FAQ are external links to `verteae.com` (`LEGAL_URLS`), not in-app routes |
 
 Rules for deep routes:
 
@@ -86,16 +86,16 @@ settings/
   components/                     ← sections embedded in /settings only
     profile/                      ← SettingsProfile (name, email summary)
     routine/, appearance/, analytics/, about/
-    help/                         ← hub: links to faq, contact, feedback
-    legal/                        ← hub: links to privacy, terms
+    help/                         ← hub: FAQ (external, verteae.com) + contact, feedback (in-app)
+    legal/                        ← hub: privacy and terms (external, verteae.com)
     account-danger/               ← SettingsAccountDanger (sign out + delete; local-only delete when anonymous)
-    link-row/                     ← SettingsLinkRow (chevron navigation row for help/legal hubs)
+    link-row/                     ← SettingsLinkRow (`routerLink` or external `href`; help/legal hubs)
     subpage-shell/                ← SettingsSubpageShell (back + title for deep pages)
   account-link/                   ← SettingsAccountLink (/settings/account)
-  faq/, contact/, feedback/, privacy/, terms/
+  contact/, feedback/
 ```
 
-Use `app-settings-subpage-shell` (`title`, optional `subtitle`) to wrap deep-page content — it provides the back link to `/settings` and the shared layout. Hub sections (`help`, `legal`) use `app-settings-link-row` (`label`, `routerLink`, optional `borderTop`) inside a `bg-card` container; leaf content lives in sibling deep-route folders.
+Use `app-settings-subpage-shell` (`title`, optional `subtitle`) to wrap deep-page content — it provides the back link to `/settings` and the shared layout. Hub sections (`help`, `legal`) use `app-settings-link-row` (`label`, `routerLink` or `href`, optional `borderTop`) inside a `bg-card` container; in-app leaf content lives in sibling deep-route folders. Privacy, terms, and FAQ link to `LEGAL_URLS` on `verteae.com` (`target="_blank"`). The analytics consent sheet links to `LEGAL_URLS.analytics`.
 
 ### Shared components available
 
@@ -250,6 +250,7 @@ For brand/app artwork (logo/avatar/marketing icon), using a static asset from `p
 | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | [`nav-tabs.constants.ts`](./src/app/shared/constants/nav-tabs.constants.ts)         | `NAV_TABS`, `TAB_PATHS`, `buildTabRoutes()` — edit when adding/reordering bottom tabs                        |
 | [`app-routes.constants.ts`](./src/app/shared/constants/app-routes.constants.ts)     | `APP_ROUTES` — absolute URLs for `routerLink` / `navigate` / guards                                          |
+| [`legal-urls.constants.ts`](./src/app/shared/constants/legal-urls.constants.ts)     | `LEGAL_URLS` — canonical privacy, terms, FAQ, and analytics anchor on `verteae.com`                          |
 | [`storage-keys.constants.ts`](./src/app/shared/constants/storage-keys.constants.ts) | `STORAGE_KEYS` — `verteae.user` / `.settings` / `.progress` / `.install` / `.analytics`                      |
 | [`calendar.constants.ts`](./src/app/shared/constants/calendar.constants.ts)         | `WEEKDAY_NAMES`, `WEEKDAY_LABELS` (Monday-first, es-ES)                                                      |
 | [`validation.constants.ts`](./src/app/shared/constants/validation.constants.ts)     | `EMAIL_REGEX`, `FEEDBACK_MIN_LENGTH` / `FEEDBACK_MAX_LENGTH`                                                 |
