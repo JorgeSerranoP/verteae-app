@@ -1,4 +1,11 @@
-import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import {
+  Component,
+  computed,
+  inject,
+  signal,
+  viewChild,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { Location } from '@angular/common';
 import { Router } from '@angular/router';
 import { APP_ROUTES } from '../../../shared/constants/app-routes.constants';
@@ -10,7 +17,10 @@ import { RoutineService } from '../../../shared/services/routine.service';
 import { SettingsService } from '../../../shared/services/settings.service';
 import { SupabaseService } from '../../../shared/services/supabase.service';
 import { toDateKey } from '../../../shared/utils/calendar.utils';
-import { RoutineSessionExerciseStepper } from './components/exercise-stepper/exercise-stepper';
+import {
+  RoutineSessionExerciseStepper,
+  type SessionOutcome,
+} from './components/exercise-stepper/exercise-stepper';
 import { RoutineSessionReminderSheet } from './components/reminder-sheet/reminder-sheet';
 import { RoutineSessionSummary } from './components/session-summary/session-summary';
 
@@ -30,6 +40,7 @@ export class RoutineSession {
   private readonly push = inject(PushService);
   private readonly supabase = inject(SupabaseService);
   private readonly notifications = inject(NotificationService);
+  private readonly stepper = viewChild(RoutineSessionExerciseStepper);
 
   protected readonly routine = this.routineService.routine;
   protected readonly reminderTime = this.settings.reminderTime;
@@ -38,6 +49,7 @@ export class RoutineSession {
   );
 
   protected readonly showSummary = signal(false);
+  protected readonly completedExercises = signal(0);
   protected readonly totalSeconds = signal(0);
   protected readonly syncFailed = signal(false);
   protected readonly reminderSheetOpen = signal(false);
@@ -46,21 +58,46 @@ export class RoutineSession {
   private readonly sessionStart = new Date();
   private offerReminders = false;
   private pendingNav: string | null = null;
+  private savePromise: Promise<void> | null = null;
 
-  protected async onAllCompleted(): Promise<void> {
+  canLeave(): boolean | Promise<boolean> {
+    if (this.showSummary()) return true;
+    const earned = this.stepper()?.completedExerciseCount() ?? 0;
+    if (earned < 1) return true;
+    return this.persist(earned).then(() => false);
+  }
+
+  protected onSessionEnded(result: SessionOutcome): void {
+    if (this.savePromise || this.showSummary()) return;
+    if (result.completedCount < 1) {
+      this.location.back();
+      return;
+    }
+    void this.persist(result.completedCount);
+  }
+
+  private persist(completedCount: number): Promise<void> {
+    if (completedCount < 1) return Promise.resolve();
+    this.savePromise ??= this.writeSession(completedCount);
+    return this.savePromise;
+  }
+
+  private async writeSession(completedCount: number): Promise<void> {
     const elapsed = Math.floor((new Date().getTime() - this.sessionStart.getTime()) / 1000);
     this.totalSeconds.set(elapsed);
+    this.completedExercises.set(completedCount);
 
     const today = toDateKey(new Date());
     const isFirst = this.progress.completedDates().size === 0;
     this.offerReminders = isFirst && !this.settings.remindersEnabled();
-    this.progress.markSession(today, elapsed);
+    const durationSeconds = Math.max(elapsed, this.progress.storedDuration(today));
+    this.progress.markSession(today, durationSeconds);
     if (isFirst) this.install.markFirstSessionPending();
 
     const { error } = await this.supabase.saveSession({
       date: today,
       routineId: this.routine().id,
-      durationSeconds: elapsed,
+      durationSeconds,
     });
 
     if (error) {
@@ -79,10 +116,6 @@ export class RoutineSession {
 
   protected onViewProgress(): void {
     this.leaveSummary(APP_ROUTES.history);
-  }
-
-  protected onExit(): void {
-    this.location.back();
   }
 
   protected async onRemindersAccepted(): Promise<void> {

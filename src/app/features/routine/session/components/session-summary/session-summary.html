@@ -36,7 +36,11 @@
 
   <div class="animate-fade-up-in grid w-full grid-cols-2 gap-3 text-center delay-150">
     <app-stat-card label="Tiempo" previousValue="0:00" [value]="formattedTime()" />
-    <app-stat-card label="Ejercicios" previousValue="0" [value]="exercisesCount().toString()" />
+    <app-stat-card
+      label="Ejercicios"
+      [value]="completedCount().toString()"
+      [total]="exercisesTotal()"
+    />
   </div>
 
   <div class="animate-fade-up-in flex w-full flex-col gap-3 delay-200">

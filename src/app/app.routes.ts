@@ -25,6 +25,9 @@ export const routes: Routes = [
   {
     path: 'routine/session',
     canActivate: [requiresOnboarding],
+    canDeactivate: [
+      (component: { canLeave(): boolean | Promise<boolean> }) => component.canLeave(),
+    ],
     loadComponent: () => import('./features/routine/session/session').then((m) => m.RoutineSession),
   },
   {

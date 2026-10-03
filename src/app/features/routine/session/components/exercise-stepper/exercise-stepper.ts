@@ -5,6 +5,7 @@ import {
   DestroyRef,
   inject,
   input,
+  linkedSignal,
   output,
   signal,
   ChangeDetectionStrategy,
@@ -20,6 +21,13 @@ import {
 } from '../../../../../shared/utils/slide-motion.utils';
 
 type ExercisePhase = 'preparing' | 'active' | 'paused' | 'completed';
+type ExerciseOutcome = 'pending' | 'done';
+type SegmentTone = 'done' | 'current' | 'pending';
+
+export interface SessionOutcome {
+  completedCount: number;
+  totalCount: number;
+}
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -35,13 +43,15 @@ export class RoutineSessionExerciseStepper {
 
   readonly exercises = input.required<Exercise[]>();
 
-  readonly allCompleted = output<void>();
-  readonly exitRequested = output<void>();
+  readonly sessionEnded = output<SessionOutcome>();
 
   protected readonly activeIndex = signal(0);
   protected readonly instructionsOpen = signal(false);
   protected readonly phase = signal<ExercisePhase>('preparing');
   protected readonly slideMotion = signal<SlideMotion>('forward');
+  protected readonly outcomes = linkedSignal((): ExerciseOutcome[] =>
+    this.exercises().map(() => 'pending'),
+  );
 
   private wakeLock: WakeLockSentinel | null = null;
   private sessionStarted = false;
@@ -57,18 +67,19 @@ export class RoutineSessionExerciseStepper {
     () => `${this.activeIndex() + 1} de ${this.totalCount()}`,
   );
 
-  protected readonly progressPercent = computed(() => {
-    const total = this.totalCount();
-    if (total === 0) return 0;
-    return (this.activeIndex() / (total - 1)) * 100;
+  protected readonly progressLabel = computed(() => {
+    const done = this.outcomes().filter((outcome) => outcome === 'done').length;
+    const doneText = done === 1 ? '1 hecho' : `${done} hechos`;
+    return `Ejercicio ${this.stepLabel()}. ${doneText}.`;
   });
+
+  protected readonly canCycle = computed(() => this.exercises().length > 1);
 
   protected readonly nextName = computed(() => {
-    const next = this.exercises()[this.activeIndex() + 1];
-    return next?.name ?? null;
+    const exercises = this.exercises();
+    if (exercises.length < 2) return null;
+    return exercises[(this.activeIndex() + 1) % exercises.length]?.name ?? null;
   });
-
-  protected readonly canGoBack = computed(() => this.activeIndex() > 0);
 
   protected readonly exerciseEnterClass = computed(() =>
     slideEnterClass(this.slideMotion(), this.settings.animationsReduced()),
@@ -114,6 +125,16 @@ export class RoutineSessionExerciseStepper {
     }
   });
 
+  completedExerciseCount(): number {
+    return this.outcomes().filter((outcome) => outcome === 'done').length;
+  }
+
+  protected segmentTone(index: number, outcome: ExerciseOutcome): SegmentTone {
+    if (outcome === 'done') return 'done';
+    if (index === this.activeIndex()) return 'current';
+    return 'pending';
+  }
+
   constructor() {
     const handleVisibilityChange = (): void => {
       if (this.sessionStarted && this.document.visibilityState === 'visible') {
@@ -146,6 +167,7 @@ export class RoutineSessionExerciseStepper {
           this.phase.set('paused');
           return;
         }
+        this.markCurrent('done');
         this.advance();
         return;
       case 'completed':
@@ -154,31 +176,57 @@ export class RoutineSessionExerciseStepper {
   }
 
   protected onTimerComplete(): void {
+    this.markCurrent('done');
     this.phase.set('completed');
   }
 
   protected skipExercise(): void {
-    if (!this.nextName()) return;
+    if (!this.sessionStarted) {
+      this.sessionStarted = true;
+      void this.requestWakeLock();
+    }
     this.advance();
   }
 
-  private advance(): void {
-    const nextIndex = this.activeIndex() + 1;
-    if (nextIndex >= this.exercises().length) {
-      this.allCompleted.emit();
-      return;
+  protected requestLeave(): void {
+    this.sessionEnded.emit(this.snapshot());
+  }
+
+  private markCurrent(outcome: 'done'): void {
+    const index = this.activeIndex();
+    this.outcomes.update((list) => {
+      const next = [...list];
+      next[index] = outcome;
+      return next;
+    });
+    if (!this.sessionStarted) {
+      this.sessionStarted = true;
+      void this.requestWakeLock();
     }
-    this.instructionsOpen.set(false);
-    this.slideMotion.set('forward');
-    this.activeIndex.set(nextIndex);
-    this.phase.set('preparing');
+  }
+
+  private snapshot(): SessionOutcome {
+    return {
+      completedCount: this.completedExerciseCount(),
+      totalCount: this.exercises().length,
+    };
+  }
+
+  private advance(): void {
+    this.move(1);
   }
 
   protected goToPrevious(): void {
-    if (!this.canGoBack()) return;
+    this.move(-1);
+  }
+
+  private move(direction: 1 | -1): void {
+    const total = this.exercises().length;
+    if (total < 2) return;
+    const nextIndex = (this.activeIndex() + direction + total) % total;
     this.instructionsOpen.set(false);
-    this.slideMotion.set('back');
-    this.activeIndex.update((index) => index - 1);
+    this.slideMotion.set(direction === 1 ? 'forward' : 'back');
+    this.activeIndex.set(nextIndex);
     this.phase.set('preparing');
   }
 

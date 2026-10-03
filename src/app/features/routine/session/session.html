@@ -4,7 +4,8 @@
       <app-routine-session-summary
         [routineName]="routine().name"
         [totalSeconds]="totalSeconds()"
-        [exercisesCount]="routine().exercises.length"
+        [completedCount]="completedExercises()"
+        [exercisesTotal]="routine().exercises.length"
         [syncFailed]="syncFailed()"
         (finished)="onFinish()"
         (viewProgress)="onViewProgress()"
@@ -20,8 +21,7 @@
   } @else {
     <app-routine-session-exercise-stepper
       [exercises]="routine().exercises"
-      (allCompleted)="onAllCompleted()"
-      (exitRequested)="onExit()"
+      (sessionEnded)="onSessionEnded($event)"
     />
   }
 </div>

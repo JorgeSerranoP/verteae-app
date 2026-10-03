@@ -11,7 +11,8 @@ import { StatCard } from '../../../../../shared/components/stat-card/stat-card';
 export class RoutineSessionSummary {
   readonly routineName = input.required<string>();
   readonly totalSeconds = input.required<number>();
-  readonly exercisesCount = input.required<number>();
+  readonly completedCount = input.required<number>();
+  readonly exercisesTotal = input.required<number>();
   readonly syncFailed = input<boolean>(false);
 
   readonly finished = output<void>();

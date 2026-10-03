@@ -89,6 +89,10 @@ export class ProgressService {
     return this._completedDates().has(toDateKey(date));
   }
 
+  storedDuration(date: string): number {
+    return this._sessionDurations().get(date) ?? 0;
+  }
+
   getDayState(date: Date): Exclude<DayState, 'empty'> {
     const todayKey = toDateKey(new Date());
     const dateKey = toDateKey(date);

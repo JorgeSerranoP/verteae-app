@@ -12,9 +12,9 @@
           >
             <button
               type="button"
-              (click)="exitRequested.emit()"
+              (click)="requestLeave()"
               class="bg-card/90 text-muted-fg hover:text-on-surface absolute top-3 left-3 z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full transition-colors active:opacity-60"
-              aria-label="Salir de la sesión"
+              aria-label="Salir de la rutina"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -130,25 +130,27 @@
         }
       </div>
 
-      <div
-        class="bg-muted h-1 w-full overflow-hidden rounded-full"
-        role="progressbar"
-        aria-valuemin="1"
-        [attr.aria-valuemax]="totalCount() - 1"
-        [attr.aria-valuenow]="activeIndex()"
-        [attr.aria-label]="'Progreso de la sesión: ejercicio ' + stepLabel()"
-      >
-        <div
-          class="bg-primary h-full rounded-full transition-all duration-500"
-          [style.width.%]="progressPercent()"
-        ></div>
+      <div class="flex h-1.5 w-full gap-1" role="group" [attr.aria-label]="progressLabel()">
+        @for (outcome of outcomes(); track $index) {
+          @switch (segmentTone($index, outcome)) {
+            @case ('done') {
+              <div class="bg-primary h-full min-w-0 flex-1 rounded-full" aria-hidden="true"></div>
+            }
+            @case ('current') {
+              <div class="bg-tertiary h-full min-w-0 flex-1 rounded-full" aria-hidden="true"></div>
+            }
+            @default {
+              <div class="bg-muted h-full min-w-0 flex-1 rounded-full" aria-hidden="true"></div>
+            }
+          }
+        }
       </div>
 
       <div class="grid grid-cols-3 items-center justify-items-center gap-5">
         <button
           type="button"
           (click)="goToPrevious()"
-          [disabled]="!canGoBack()"
+          [disabled]="!canCycle()"
           class="bg-muted text-primary hover:bg-muted-hover flex h-12 w-12 cursor-pointer items-center justify-center rounded-full transition-colors active:opacity-60 disabled:cursor-default disabled:opacity-30"
           aria-label="Volver al ejercicio anterior"
         >
@@ -234,9 +236,9 @@
         <button
           type="button"
           (click)="skipExercise()"
-          [disabled]="!nextName()"
+          [disabled]="!canCycle()"
           class="bg-muted text-primary hover:bg-muted-hover flex h-12 w-12 cursor-pointer items-center justify-center rounded-full transition-colors active:opacity-60 disabled:cursor-default disabled:opacity-30"
-          aria-label="Saltar al siguiente ejercicio"
+          aria-label="Saltar este ejercicio"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
