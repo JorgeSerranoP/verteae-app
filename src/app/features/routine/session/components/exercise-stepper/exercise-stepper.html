@@ -167,14 +167,12 @@
           </svg>
         </button>
 
-        <button
-          type="button"
-          (click)="handlePrimaryAction()"
-          class="bg-primary text-primary-fg hover:bg-primary-hover flex h-12 w-12 cursor-pointer items-center justify-center rounded-full transition-colors active:opacity-60"
-          [class.animate-invite-once]="invitePlay()"
-          [attr.aria-label]="primaryAriaLabel()"
-        >
-          @if (phase() === 'active' && exercise.type === 'duration') {
+        @if (phase() === 'reviewed') {
+          <div
+            class="bg-primary text-primary-fg flex h-12 w-12 items-center justify-center rounded-full"
+            role="img"
+            [attr.aria-label]="primaryAriaLabel()"
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
@@ -184,61 +182,85 @@
             >
               <path
                 fill-rule="evenodd"
-                d="M6.75 5.25a.75.75 0 0 1 .75-.75h1.75a.75.75 0 0 1 .75.75v13.5a.75.75 0 0 1-.75.75H7.5a.75.75 0 0 1-.75-.75zm7.25 0a.75.75 0 0 1 .75-.75h1.75a.75.75 0 0 1 .75.75v13.5a.75.75 0 0 1-.75.75h-1.75a.75.75 0 0 1-.75-.75z"
+                d="M19.916 4.626a.75.75 0 0 1 .208 1.04l-9 13.5a.75.75 0 0 1-1.154.114l-6-6a.75.75 0 0 1 1.06-1.06l5.353 5.353 8.493-12.74a.75.75 0 0 1 1.04-.207Z"
                 clip-rule="evenodd"
               />
             </svg>
-          } @else if (phase() === 'active' && exercise.type === 'reps') {
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              aria-hidden="true"
-              class="h-6 w-6"
-              viewBox="0 0 24 24"
-            >
-              <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
-            </svg>
-          } @else if (phase() === 'completed') {
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              aria-hidden="true"
-              class="h-6 w-6"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
-              />
-            </svg>
-          } @else {
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-              class="h-6 w-6"
-            >
-              <path
-                fill-rule="evenodd"
-                d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.348c1.295.712 1.295 2.572 0 3.284L7.28 19.99C6.03 20.677 4.5 19.774 4.5 18.347z"
-                clip-rule="evenodd"
-              />
-            </svg>
-          }
-        </button>
+          </div>
+        } @else {
+          <button
+            type="button"
+            (click)="handlePrimaryAction()"
+            class="bg-primary text-primary-fg hover:bg-primary-hover flex h-12 w-12 cursor-pointer items-center justify-center rounded-full transition-colors active:opacity-60"
+            [class.animate-invite-once]="invitePlay()"
+            [attr.aria-label]="primaryAriaLabel()"
+          >
+            @if (phase() === 'active' && exercise.type === 'duration') {
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+                class="h-6 w-6"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M6.75 5.25a.75.75 0 0 1 .75-.75h1.75a.75.75 0 0 1 .75.75v13.5a.75.75 0 0 1-.75.75H7.5a.75.75 0 0 1-.75-.75zm7.25 0a.75.75 0 0 1 .75-.75h1.75a.75.75 0 0 1 .75.75v13.5a.75.75 0 0 1-.75.75h-1.75a.75.75 0 0 1-.75-.75z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            } @else if (phase() === 'active' && exercise.type === 'reps') {
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+                class="h-6 w-6"
+                viewBox="0 0 24 24"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+              </svg>
+            } @else if (phase() === 'completed') {
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+                class="h-6 w-6"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+                />
+              </svg>
+            } @else {
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+                class="h-6 w-6"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.348c1.295.712 1.295 2.572 0 3.284L7.28 19.99C6.03 20.677 4.5 19.774 4.5 18.347z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            }
+          </button>
+        }
 
         <button
           type="button"
           (click)="skipExercise()"
           [disabled]="!canCycle()"
           class="bg-muted text-primary hover:bg-muted-hover flex h-12 w-12 cursor-pointer items-center justify-center rounded-full transition-colors active:opacity-60 disabled:cursor-default disabled:opacity-30"
-          aria-label="Saltar este ejercicio"
+          [attr.aria-label]="forwardAriaLabel()"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

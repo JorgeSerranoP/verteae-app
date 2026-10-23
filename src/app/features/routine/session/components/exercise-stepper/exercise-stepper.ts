@@ -20,7 +20,7 @@ import {
   type SlideMotion,
 } from '../../../../../shared/utils/slide-motion.utils';
 
-type ExercisePhase = 'preparing' | 'active' | 'paused' | 'completed';
+type ExercisePhase = 'preparing' | 'active' | 'paused' | 'completed' | 'reviewed';
 type ExerciseOutcome = 'pending' | 'done';
 type SegmentTone = 'done' | 'current' | 'pending';
 
@@ -124,8 +124,14 @@ export class RoutineSessionExerciseStepper {
         return 'Reanudar ejercicio';
       case 'completed':
         return 'Continuar al siguiente ejercicio';
+      case 'reviewed':
+        return 'Ejercicio completado';
     }
   });
+
+  protected readonly forwardAriaLabel = computed(() =>
+    this.phase() === 'reviewed' ? 'Siguiente ejercicio' : 'Saltar este ejercicio',
+  );
 
   completedExerciseCount(): number {
     return this.outcomes().filter((outcome) => outcome === 'done').length;
@@ -178,6 +184,9 @@ export class RoutineSessionExerciseStepper {
         return;
       case 'completed':
         this.advance();
+        return;
+      case 'reviewed':
+        return;
     }
   }
 
@@ -251,10 +260,12 @@ export class RoutineSessionExerciseStepper {
     const total = this.exercises().length;
     if (total < 2) return;
     const nextIndex = (this.activeIndex() + direction + total) % total;
+    const nextPhase: ExercisePhase =
+      this.outcomes()[nextIndex] === 'done' ? 'reviewed' : 'preparing';
     this.instructionsOpen.set(false);
     this.slideMotion.set(direction === 1 ? 'forward' : 'back');
     this.activeIndex.set(nextIndex);
-    this.phase.set('preparing');
+    this.phase.set(nextPhase);
   }
 
   protected openInstructions(): void {
