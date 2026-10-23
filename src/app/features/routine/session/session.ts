@@ -21,13 +21,19 @@ import {
   RoutineSessionExerciseStepper,
   type SessionOutcome,
 } from './components/exercise-stepper/exercise-stepper';
+import { RoutineSessionLeaveSheet } from './components/leave-sheet/leave-sheet';
 import { RoutineSessionReminderSheet } from './components/reminder-sheet/reminder-sheet';
 import { RoutineSessionSummary } from './components/session-summary/session-summary';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-routine-session',
-  imports: [RoutineSessionExerciseStepper, RoutineSessionReminderSheet, RoutineSessionSummary],
+  imports: [
+    RoutineSessionExerciseStepper,
+    RoutineSessionLeaveSheet,
+    RoutineSessionReminderSheet,
+    RoutineSessionSummary,
+  ],
   templateUrl: './session.html',
 })
 export class RoutineSession {
@@ -54,26 +60,63 @@ export class RoutineSession {
   protected readonly syncFailed = signal(false);
   protected readonly reminderSheetOpen = signal(false);
   protected readonly reminderBusy = signal(false);
+  protected readonly leaveSheetOpen = signal(false);
+  protected readonly leaveCompletedCount = signal(0);
 
   private readonly sessionStart = new Date();
   private offerReminders = false;
   private pendingNav: string | null = null;
   private savePromise: Promise<void> | null = null;
+  private discarding = false;
+  private leaveGate: Promise<boolean> | null = null;
+  private leaveResolver: ((allow: boolean) => void) | null = null;
 
   canLeave(): boolean | Promise<boolean> {
-    if (this.showSummary()) return true;
+    if (this.showSummary() || this.discarding) return true;
     const earned = this.stepper()?.completedExerciseCount() ?? 0;
     if (earned < 1) return true;
-    return this.persist(earned).then(() => false);
+    this.openLeaveSheet();
+    this.leaveGate ??= new Promise((resolve) => {
+      this.leaveResolver = resolve;
+    });
+    return this.leaveGate;
   }
 
-  protected onSessionEnded(result: SessionOutcome): void {
-    if (this.savePromise || this.showSummary()) return;
-    if (result.completedCount < 1) {
+  protected onLeaveRequested(): void {
+    if (this.showSummary() || this.discarding) return;
+    const earned = this.stepper()?.completedExerciseCount() ?? 0;
+    if (earned < 1) {
       this.location.back();
       return;
     }
+    this.openLeaveSheet();
+  }
+
+  protected onSessionEnded(result: SessionOutcome): void {
+    if (this.savePromise || this.showSummary() || this.discarding) return;
+    if (result.completedCount < 1) return;
+    this.settleLeave(false);
     void this.persist(result.completedCount);
+  }
+
+  protected onLeaveSaved(): void {
+    if (!this.leaveSheetOpen()) return;
+    const earned = this.stepper()?.completedExerciseCount() ?? this.leaveCompletedCount();
+    this.settleLeave(false);
+    void this.persist(earned);
+  }
+
+  protected onLeaveContinued(): void {
+    if (!this.leaveSheetOpen()) return;
+    this.settleLeave(false);
+  }
+
+  protected onLeaveDiscarded(): void {
+    if (!this.leaveSheetOpen() || this.discarding) return;
+    const navigationPending = this.leaveResolver !== null;
+    this.discarding = true;
+    this.settleLeave(true);
+    if (!navigationPending) this.location.back();
   }
 
   private persist(completedCount: number): Promise<void> {
@@ -94,6 +137,8 @@ export class RoutineSession {
     this.progress.markSession(today, durationSeconds);
     if (isFirst) this.install.markFirstSessionPending();
 
+    this.showSummary.set(true);
+
     const { error } = await this.supabase.saveSession({
       date: today,
       routineId: this.routine().id,
@@ -106,8 +151,20 @@ export class RoutineSession {
     } else {
       this.syncFailed.set(false);
     }
+  }
 
-    this.showSummary.set(true);
+  private openLeaveSheet(): void {
+    if (this.leaveSheetOpen()) return;
+    this.leaveCompletedCount.set(this.stepper()?.completedExerciseCount() ?? 0);
+    this.leaveSheetOpen.set(true);
+  }
+
+  private settleLeave(allow: boolean): void {
+    this.leaveSheetOpen.set(false);
+    const resolve = this.leaveResolver;
+    this.leaveResolver = null;
+    this.leaveGate = null;
+    resolve?.(allow);
   }
 
   protected onFinish(): void {

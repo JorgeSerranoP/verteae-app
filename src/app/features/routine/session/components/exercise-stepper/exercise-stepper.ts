@@ -42,8 +42,10 @@ export class RoutineSessionExerciseStepper {
   private readonly settings = inject(SettingsService);
 
   readonly exercises = input.required<Exercise[]>();
+  readonly suspended = input(false);
 
   readonly sessionEnded = output<SessionOutcome>();
+  readonly leaveRequested = output<void>();
 
   protected readonly activeIndex = signal(0);
   protected readonly instructionsOpen = signal(false);
@@ -55,6 +57,7 @@ export class RoutineSessionExerciseStepper {
 
   private wakeLock: WakeLockSentinel | null = null;
   private sessionStarted = false;
+  private sessionFinished = false;
 
   protected readonly activeExercise = computed(() => {
     const exercises = this.exercises();
@@ -107,7 +110,7 @@ export class RoutineSessionExerciseStepper {
   );
 
   protected readonly timerRunning = computed(
-    () => this.phase() === 'active' && !this.instructionsOpen(),
+    () => this.phase() === 'active' && !this.instructionsOpen() && !this.suspended(),
   );
 
   protected readonly primaryAriaLabel = computed(() => {
@@ -115,9 +118,8 @@ export class RoutineSessionExerciseStepper {
       case 'preparing':
         return `Empezar ${this.activeExercise()?.name ?? 'ejercicio'}`;
       case 'active':
-        return this.activeExercise()?.type === 'duration'
-          ? 'Pausar ejercicio'
-          : 'Marcar ejercicio como completado';
+        if (this.activeExercise()?.type === 'duration') return 'Pausar ejercicio';
+        return this.isOnlyExerciseLeft() ? 'Terminar sesión' : 'Marcar ejercicio como completado';
       case 'paused':
         return 'Reanudar ejercicio';
       case 'completed':
@@ -168,6 +170,10 @@ export class RoutineSessionExerciseStepper {
           return;
         }
         this.markCurrent('done');
+        if (this.finishesSession()) {
+          this.endSession();
+          return;
+        }
         this.advance();
         return;
       case 'completed':
@@ -177,6 +183,10 @@ export class RoutineSessionExerciseStepper {
 
   protected onTimerComplete(): void {
     this.markCurrent('done');
+    if (this.finishesSession()) {
+      this.endSession();
+      return;
+    }
     this.phase.set('completed');
   }
 
@@ -189,6 +199,23 @@ export class RoutineSessionExerciseStepper {
   }
 
   protected requestLeave(): void {
+    this.leaveRequested.emit();
+  }
+
+  private finishesSession(): boolean {
+    const total = this.exercises().length;
+    return total > 0 && this.completedExerciseCount() === total;
+  }
+
+  private isOnlyExerciseLeft(): boolean {
+    const index = this.activeIndex();
+    const outcomes = this.outcomes();
+    return outcomes.length > 0 && outcomes.every((outcome, i) => i === index || outcome === 'done');
+  }
+
+  private endSession(): void {
+    if (this.sessionFinished) return;
+    this.sessionFinished = true;
     this.sessionEnded.emit(this.snapshot());
   }
 

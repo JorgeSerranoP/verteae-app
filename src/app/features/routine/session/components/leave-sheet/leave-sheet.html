@@ -1,0 +1,22 @@
+<app-sheet
+  [open]="open()"
+  [dismissOnBackdrop]="true"
+  [closeOnEscape]="true"
+  titleId="session-leave-title"
+  subtitleId="session-leave-subtitle"
+  (closed)="continued.emit()"
+>
+  <ng-container appSheetTitle>¿Salir de la sesión?</ng-container>
+  <ng-container appSheetSubtitle>{{ progressLabel() }}</ng-container>
+  <ng-container appSheetActions>
+    <app-button (click)="saved.emit()">Terminar y guardar</app-button>
+    <app-button variant="secondary" (click)="continued.emit()">Seguir con la sesión</app-button>
+    <button
+      type="button"
+      (click)="discarded.emit()"
+      class="font-body text-body-sm bg-error hover:bg-error-hover w-full cursor-pointer rounded-md px-4 py-2.5 font-semibold text-white transition-all duration-150 active:opacity-60"
+    >
+      Descartar
+    </button>
+  </ng-container>
+</app-sheet>

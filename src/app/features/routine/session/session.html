@@ -21,7 +21,18 @@
   } @else {
     <app-routine-session-exercise-stepper
       [exercises]="routine().exercises"
+      [suspended]="leaveSheetOpen()"
       (sessionEnded)="onSessionEnded($event)"
+      (leaveRequested)="onLeaveRequested()"
     />
   }
+
+  <app-routine-session-leave-sheet
+    [open]="leaveSheetOpen()"
+    [completedCount]="leaveCompletedCount()"
+    [totalCount]="routine().exercises.length"
+    (saved)="onLeaveSaved()"
+    (continued)="onLeaveContinued()"
+    (discarded)="onLeaveDiscarded()"
+  />
 </div>
