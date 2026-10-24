@@ -115,6 +115,17 @@ export class ProgressService {
     this._completedDates.update((prev) => new Set([...prev, ...cloudDates]));
   }
 
+  /** Replaces local history with the signed-in account. Used when the user id changes. */
+  replaceFromCloud(cloudDates: string[], sessions: SessionDurationEntry[]): void {
+    this._completedDates.set(new Set(cloudDates));
+    const durations = new Map<string, number>();
+    for (const { date, durationSeconds } of sessions) {
+      if (durationSeconds <= 0) continue;
+      durations.set(date, durationSeconds);
+    }
+    this._sessionDurations.set(durations);
+  }
+
   mergeSessionDurations(sessions: SessionDurationEntry[]): void {
     if (sessions.length === 0) return;
     this._sessionDurations.update((prev) => {

@@ -60,9 +60,14 @@
           Revisa tu email
         </p>
         <p class="font-body text-body-md text-muted-fg">
-          Hemos enviado un enlace de verificación a
+          Hemos enviado un enlace a
           <span class="text-on-surface font-semibold">{{ model().email }}</span
-          >. Al hacer clic, tu cuenta quedará vinculada automáticamente.
+          >.
+          @if (pendingIntent() === 'sign-in') {
+            Al abrirlo, entrarás en tu cuenta.
+          } @else {
+            Al abrirlo, guardamos el progreso de este dispositivo.
+          }
         </p>
       </div>
       <app-button
@@ -164,3 +169,22 @@
     </div>
   }
 </app-settings-subpage-shell>
+
+<app-sheet
+  [open]="existingAccountOpen()"
+  titleId="existing-account-title"
+  subtitleId="existing-account-subtitle"
+  (closed)="dismissExistingAccount()"
+>
+  <ng-container appSheetTitle>Esta cuenta ya existe</ng-container>
+  <ng-container appSheetSubtitle>
+    Vamos a entrar y a mostrar el progreso de esa cuenta. Lo que solo esté en este dispositivo no se
+    mezcla con ella.
+  </ng-container>
+  <ng-container appSheetActions>
+    <app-button [disabled]="isLoading()" (click)="confirmExistingAccount()">Entrar</app-button>
+    <app-button variant="secondary" [disabled]="isLoading()" (click)="dismissExistingAccount()">
+      Cancelar
+    </app-button>
+  </ng-container>
+</app-sheet>

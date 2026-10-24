@@ -1,13 +1,22 @@
 import { Injectable, signal } from '@angular/core';
-import { AuthError, type AuthChangeEvent, Session, User } from '@supabase/auth-js';
+import {
+  AuthError,
+  AuthImplicitGrantRedirectError,
+  type AuthChangeEvent,
+  Session,
+  User,
+} from '@supabase/auth-js';
 import { PostgrestError } from '@supabase/postgrest-js';
 import { environment } from '../../../environments/environment';
+import { STORAGE_KEYS } from '../constants/storage-keys.constants';
 import type { Goal } from '../models/user.model';
 import {
   createSupabaseLiteClient,
   type SupabaseLiteClient,
 } from '../utils/create-supabase-lite-client';
 import { SUPABASE_ERROR_NO_SESSION, type SupabaseFailure } from '../utils/supabase-error.utils';
+
+const AUTH_REDIRECT_ERROR_KEYS = ['error', 'error_code', 'error_description'] as const;
 
 export interface ProfileData {
   name: string | null;
@@ -79,9 +88,13 @@ export class SupabaseService {
    */
   async ensureAnonymousSession(): Promise<MutationResult> {
     const { data } = await this.client.auth.getSession();
-    if (data.session) return { error: null };
+    if (data.session) {
+      this.noteAccountUserId(data.session.user.id);
+      return { error: null };
+    }
 
-    const { error } = await this.client.auth.signInAnonymously();
+    const { data: created, error } = await this.client.auth.signInAnonymously();
+    if (created.session) this.noteAccountUserId(created.session.user.id);
     return { error: mapAuthError(error) };
   }
 
@@ -101,7 +114,16 @@ export class SupabaseService {
 
     const { error } = await this.client.auth.linkIdentity({
       provider: 'google',
-      options: { redirectTo: `${window.location.origin}/settings/account` },
+      options: { redirectTo: accountRedirect() },
+    });
+    return { error: mapAuthError(error) };
+  }
+
+  /** Signs into an existing Google account. Does not attach the identity to the anonymous user. */
+  async signInWithGoogle(): Promise<MutationResult> {
+    const { error } = await this.client.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: accountRedirect() },
     });
     return { error: mapAuthError(error) };
   }
@@ -110,8 +132,52 @@ export class SupabaseService {
     const ensured = await this.ensureAnonymousSession();
     if (ensured.error) return ensured;
 
-    const { error } = await this.client.auth.updateUser({ email });
+    const { error } = await this.client.auth.updateUser(
+      { email },
+      { emailRedirectTo: accountRedirect() },
+    );
     return { error: mapAuthError(error) };
+  }
+
+  /** Sends a magic link that signs into an existing email account. */
+  async signInWithMagicLink(email: string): Promise<MutationResult> {
+    const { error } = await this.client.auth.signInWithOtp({
+      email,
+      options: {
+        shouldCreateUser: false,
+        emailRedirectTo: accountRedirect(),
+      },
+    });
+    return { error: mapAuthError(error) };
+  }
+
+  /**
+   * Reads an OAuth or magic-link error left in the redirect URL.
+   * Clears those params so a refresh does not surface the same error again.
+   */
+  async consumeAuthRedirect(): Promise<SupabaseFailure | null> {
+    const { error } = await this.client.auth.initialize();
+    const code = authErrorCode(error) ?? readAuthRedirectErrorCode();
+    if (!error && !code) return null;
+
+    stripAuthRedirectError();
+    if (!code) return error ? { message: error.message } : null;
+    return { message: error?.message ?? '', code };
+  }
+
+  /** User id from the last bootstrap that applied this account's cloud data. */
+  rememberedUserId(): string | null {
+    return localStorage.getItem(STORAGE_KEYS.authUser);
+  }
+
+  commitRememberedUserId(userId: string): void {
+    localStorage.setItem(STORAGE_KEYS.authUser, userId);
+  }
+
+  /** Records the anonymous user id once, before a later sign-in can replace the session. */
+  private noteAccountUserId(userId: string): void {
+    if (localStorage.getItem(STORAGE_KEYS.authUser)) return;
+    localStorage.setItem(STORAGE_KEYS.authUser, userId);
   }
 
   /** Signs out the linked account. Next cloud write creates a fresh anonymous session. */
@@ -338,12 +404,44 @@ function noSessionFailure(): SupabaseFailure {
   return { message: SUPABASE_ERROR_NO_SESSION, code: 'no_session' };
 }
 
+function accountRedirect(): string {
+  return `${window.location.origin}/settings/account`;
+}
+
+function authErrorCode(error: AuthError | null): string | undefined {
+  if (!error) return undefined;
+  if (error.code) return error.code;
+  if (error instanceof AuthImplicitGrantRedirectError) return error.details?.code;
+  return undefined;
+}
+
 function mapAuthError(error: AuthError | null): SupabaseFailure | null {
   if (!error) return null;
-  if (error.code) {
-    return { message: error.message, code: error.code };
-  }
+  const code = authErrorCode(error);
+  if (code) return { message: error.message, code };
   return { message: error.message };
+}
+
+function readAuthRedirectErrorCode(): string | undefined {
+  if (typeof window === 'undefined') return undefined;
+  const url = new URL(window.location.href);
+  const fromQuery = url.searchParams.get('error_code');
+  if (fromQuery) return fromQuery;
+  if (url.hash.length <= 1) return undefined;
+  return new URLSearchParams(url.hash.slice(1)).get('error_code') ?? undefined;
+}
+
+function stripAuthRedirectError(): void {
+  if (typeof window === 'undefined') return;
+  const url = new URL(window.location.href);
+  for (const key of AUTH_REDIRECT_ERROR_KEYS) url.searchParams.delete(key);
+  if (url.hash.length > 1) {
+    const hashParams = new URLSearchParams(url.hash.slice(1));
+    for (const key of AUTH_REDIRECT_ERROR_KEYS) hashParams.delete(key);
+    const next = hashParams.toString();
+    url.hash = next ? `#${next}` : '';
+  }
+  window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
 }
 
 function mapPostgrestError(error: PostgrestError | null): SupabaseFailure | null {

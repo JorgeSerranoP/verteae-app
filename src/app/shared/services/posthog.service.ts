@@ -43,10 +43,11 @@ export class PosthogService {
     this.setConsent(enabled ? 'granted' : 'denied');
   }
 
-  /** Clears the PostHog distinct id after a local/cloud data wipe. Consent is kept. */
-  resetIdentity(): void {
-    const client = this.client;
-    if (!client) return;
+  /** Clears the PostHog distinct id after a data wipe or an account switch. Consent is kept. */
+  async resetIdentity(): Promise<void> {
+    if (this._consent() !== 'granted') return;
+    const client = await this.loadClient();
+    if (!client || this._consent() !== 'granted') return;
     this.ngZone.runOutsideAngular(() => {
       client.reset();
     });

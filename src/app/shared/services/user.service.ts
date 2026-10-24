@@ -41,6 +41,23 @@ export class UserService {
     });
   }
 
+  /**
+   * Replaces local profile with the signed-in account.
+   * A missing cloud profile clears the name, goal and onboarding flag.
+   */
+  replaceFromProfile(
+    profile: {
+      name: string | null;
+      goal: Goal | null;
+      onboarding_completed: boolean;
+    } | null,
+  ): void {
+    const goal = profile?.goal;
+    this._name.set(profile?.name?.trim() ?? '');
+    this._goal.set(goal && VALID_GOALS.includes(goal) ? goal : null);
+    this._onboardingCompleted.set(profile?.onboarding_completed ?? false);
+  }
+
   /** Hydrates local state from cloud profile data. Cloud values win over local defaults. */
   hydrate(profile: {
     name: string | null;

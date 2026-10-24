@@ -43,6 +43,13 @@ const POSTGREST_ERROR_MESSAGES: Record<string, string> = {
   PGRST301: 'Sin conexión. Comprueba tu red e inténtalo de nuevo.',
 };
 
+const EXISTING_ACCOUNT_CODES = new Set(['email_exists', 'identity_already_exists']);
+
+/** True when Google or the email already belongs to another Supabase user. */
+export function isExistingAccountError(code: string | undefined): boolean {
+  return code !== undefined && EXISTING_ACCOUNT_CODES.has(code);
+}
+
 function isNetworkError(message: string): boolean {
   return /failed to fetch|network error|networkrequestfailed|fetch failed|timeout/i.test(message);
 }

@@ -21,7 +21,9 @@ import { SETTINGS_DEEP_PATHS } from './features/settings/settings.routes';
 import { GlobalErrorHandler } from './shared/error/global-error-handler';
 import { LoggerService } from './shared/services/logger.service';
 import { NotificationService } from './shared/services/notification.service';
+import { PosthogService } from './shared/services/posthog.service';
 import { ProgressService } from './shared/services/progress.service';
+import { RoutineService } from './shared/services/routine.service';
 import { SupabaseService } from './shared/services/supabase.service';
 import { UserService } from './shared/services/user.service';
 import { shouldReduceMotion } from './shared/utils/media-preference.utils';
@@ -63,18 +65,35 @@ export const appConfig: ApplicationConfig = {
           supabase.loadProfile(),
         ]);
 
-        progress.mergeCompletedDates(datesResult.data);
-        progress.mergeSessionDurations(sessionsResult.data);
-        if (profileResult.data) user.hydrate(profileResult.data);
-
         const loadErrors = [datesResult.error, sessionsResult.error, profileResult.error].filter(
           (error) => error !== null,
         );
+        const rememberedUserId = supabase.rememberedUserId();
+        const switchedAccount = rememberedUserId !== null && rememberedUserId !== session.user.id;
 
-        if (loadErrors.length > 0) {
-          logger.error('Partial bootstrap load failed', loadErrors);
-          notifications.error(PARTIAL_LOAD_ERROR);
+        if (switchedAccount) {
+          if (loadErrors.length > 0) {
+            logger.error('Account switch load failed', loadErrors);
+            notifications.error(PARTIAL_LOAD_ERROR);
+            return;
+          }
+
+          progress.replaceFromCloud(datesResult.data, sessionsResult.data);
+          user.replaceFromProfile(profileResult.data);
+          inject(RoutineService).applyRecommendation();
+          await inject(PosthogService).resetIdentity();
+        } else {
+          progress.mergeCompletedDates(datesResult.data);
+          progress.mergeSessionDurations(sessionsResult.data);
+          if (profileResult.data) user.hydrate(profileResult.data);
+
+          if (loadErrors.length > 0) {
+            logger.error('Partial bootstrap load failed', loadErrors);
+            notifications.error(PARTIAL_LOAD_ERROR);
+          }
         }
+
+        supabase.commitRememberedUserId(session.user.id);
       } catch (error) {
         logger.error('Bootstrap failed', error);
         notifications.error(CLOUD_SYNC_ERROR);
