@@ -13,14 +13,18 @@ const roundSvg = readFileSync(join(publicDir, 'icon.svg'));
  * Transparent corners (from a circular SVG) render as black on Android splash
  * screens, favicon.ico, and many browser surfaces.
  */
-const squareSvg = Buffer.from(
-  roundSvg
-    .toString()
-    .replace(
-      '<circle cx="512" cy="512" r="512" fill="#f8f5ee" />',
-      '<rect width="1024" height="1024" fill="#f8f5ee" />',
-    ),
-);
+const squareMarkup = roundSvg
+  .toString()
+  .replace(
+    /<circle\s+cx="512"\s+cy="512"\s+r="512"\s+fill="#f8f5ee"\s*\/>/,
+    '<rect width="1024" height="1024" fill="#f8f5ee" />',
+  );
+
+if (!squareMarkup.includes('<rect width="1024" height="1024" fill="#f8f5ee" />')) {
+  throw new Error('icon.svg is missing the brand circle; PNG corners would be transparent.');
+}
+
+const squareSvg = Buffer.from(squareMarkup);
 
 const pngSizes = [
   { name: 'favicon-16x16.png', size: 16 },
