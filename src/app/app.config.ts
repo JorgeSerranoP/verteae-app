@@ -23,7 +23,6 @@ import { LoggerService } from './shared/services/logger.service';
 import { NotificationService } from './shared/services/notification.service';
 import { PosthogService } from './shared/services/posthog.service';
 import { ProgressService } from './shared/services/progress.service';
-import { RoutineService } from './shared/services/routine.service';
 import { SupabaseService } from './shared/services/supabase.service';
 import { UserService } from './shared/services/user.service';
 import { shouldReduceMotion } from './shared/utils/media-preference.utils';
@@ -80,6 +79,9 @@ export const appConfig: ApplicationConfig = {
 
           progress.replaceFromCloud(datesResult.data, sessionsResult.data);
           user.replaceFromProfile(profileResult.data);
+          // Keep the routine catalog out of the initial bundle. It is only
+          // needed when a persisted session belongs to a different account.
+          const { RoutineService } = await import('./shared/services/routine.service');
           inject(RoutineService).applyRecommendation();
           await inject(PosthogService).resetIdentity();
         } else {
