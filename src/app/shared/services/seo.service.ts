@@ -74,7 +74,7 @@ export class SeoService {
     this.setMetaTag('property', 'og:image', ogImage);
     this.setMetaTag('property', 'og:image:width', String(SEO_OG_IMAGE_WIDTH));
     this.setMetaTag('property', 'og:image:height', String(SEO_OG_IMAGE_HEIGHT));
-    this.setMetaTag('property', 'og:image:alt', `${SEO_BRAND} — app de postura y movilidad`);
+    this.setMetaTag('property', 'og:image:alt', `${SEO_BRAND}: app de postura y movilidad`);
 
     this.setMetaTag('name', 'twitter:card', 'summary_large_image');
     this.setMetaTag('name', 'twitter:title', config.title);
@@ -140,7 +140,7 @@ export class SeoService {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
       name: SEO_BRAND,
-      alternateName: 'Verteae — Postura y Movilidad',
+      alternateName: 'Verteae: postura y movilidad diaria, con calma',
       url: siteUrl || undefined,
       description,
       applicationCategory: 'HealthApplication',

@@ -138,7 +138,7 @@ export class PushService {
     }
 
     this.syncErrorTimer = setTimeout(() => {
-      this.notifications.error('No se pudieron sincronizar los ajustes de recordatorios.');
+      this.notifications.error('No se han guardado los recordatorios. Inténtalo de nuevo.');
       this.syncErrorTimer = null;
     }, SYNC_ERROR_DEBOUNCE_MS);
   }

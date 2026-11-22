@@ -2,7 +2,7 @@
 export const SUPABASE_ERROR_NO_SESSION =
   'No hay sesión activa. Reinicia la app e inténtalo de nuevo.';
 
-export const GENERIC_SUPABASE_ERROR = 'No se pudo completar la operación. Inténtalo de nuevo.';
+export const GENERIC_SUPABASE_ERROR = 'No se ha completado. Inténtalo de nuevo.';
 
 const LEGACY_NO_SESSION = 'No active session';
 

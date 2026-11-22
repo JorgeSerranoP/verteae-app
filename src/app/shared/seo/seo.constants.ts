@@ -10,7 +10,7 @@ export interface RouteSeoConfig {
 export const SEO_BRAND = 'Verteae';
 
 export const SEO_DEFAULT_DESCRIPTION =
-  'Rutinas diarias de movilidad y corrección postural en pocos minutos. Mejora tu postura, alivia tensiones y crea el hábito con Verteae.';
+  'Rutinas de pocos minutos para la postura y la movilidad. En el hueco que ya tienes.';
 
 export const SEO_OG_IMAGE_PATH = '/og-image.png';
 export const SEO_OG_IMAGE_WIDTH = 1200;
@@ -19,7 +19,7 @@ export const SEO_OG_IMAGE_HEIGHT = 630;
 export const SEO_INDEXABLE_PATHS = [APP_ROUTES.onboarding] as const;
 
 export const SEO_DEFAULTS: RouteSeoConfig = {
-  title: `${SEO_BRAND} — Postura y movilidad diaria`,
+  title: `${SEO_BRAND}: postura y movilidad diaria, con calma`,
   description: SEO_DEFAULT_DESCRIPTION,
   robots: 'index, follow, max-image-preview:large, max-snippet:-1',
   ogType: 'website',
@@ -29,19 +29,18 @@ export const SEO_ROUTE_CONFIG: Record<string, RouteSeoConfig> = {
   onboarding: {
     title: 'Empieza tu rutina postural | Verteae',
     description:
-      'Rutinas de pocos minutos para la postura de oficina. Elige tu objetivo, empieza hoy y te avisamos para que no se te olvide.',
+      'Unos minutos para la espalda, en el hueco que ya tienes. Elige tu objetivo y te avisamos para que no se te olvide.',
     robots: 'index, follow, max-image-preview:large, max-snippet:-1',
     ogType: 'website',
   },
   home: {
     title: 'Inicio | Verteae',
-    description:
-      'Tu rutina de postura y movilidad de hoy. Sigue tu progreso semanal y mantén la constancia.',
+    description: 'La rutina de hoy para la postura y la movilidad. Mira qué días la has hecho.',
     robots: 'noindex, nofollow',
   },
   routine: {
     title: 'Rutinas | Verteae',
-    description: 'Explora otras sesiones de movilidad y elige la de hoy.',
+    description: 'Mira otras sesiones y elige la de hoy.',
     robots: 'noindex, nofollow',
   },
   'routine/session': {
@@ -56,7 +55,7 @@ export const SEO_ROUTE_CONFIG: Record<string, RouteSeoConfig> = {
   },
   history: {
     title: 'Tu progreso | Verteae',
-    description: 'Consulta tu historial de sesiones y constancia semanal.',
+    description: 'Mira qué días has hecho la rutina.',
     robots: 'noindex, nofollow',
   },
   settings: {
@@ -66,7 +65,7 @@ export const SEO_ROUTE_CONFIG: Record<string, RouteSeoConfig> = {
   },
   'settings/account': {
     title: 'Cuenta | Verteae',
-    description: 'Gestiona tu cuenta y sincroniza tu progreso en la nube.',
+    description: 'Tu cuenta y la sincronización del progreso en la nube.',
     robots: 'noindex, nofollow',
   },
   'settings/feedback': {
