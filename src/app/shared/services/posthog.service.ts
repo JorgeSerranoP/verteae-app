@@ -43,6 +43,16 @@ export class PosthogService {
     this.setConsent(enabled ? 'granted' : 'denied');
   }
 
+  capture(event: 'onboarding_completed' | 'session_completed'): void {
+    if (this._consent() !== 'granted') return;
+    void this.loadClient().then((client) => {
+      if (!client || this._consent() !== 'granted') return;
+      this.ngZone.runOutsideAngular(() => {
+        client.capture(event);
+      });
+    });
+  }
+
   /** Clears the PostHog distinct id after a data wipe or an account switch. Consent is kept. */
   async resetIdentity(): Promise<void> {
     if (this._consent() !== 'granted') return;
@@ -94,7 +104,13 @@ export class PosthogService {
         defaults: POSTHOG_DEFAULTS,
         persistence: 'localStorage+cookie',
         person_profiles: 'identified_only',
+        cross_subdomain_cookie: true,
         disable_session_recording: true,
+        disable_surveys: true,
+        capture_exceptions: false,
+        capture_dead_clicks: false,
+        capture_performance: false,
+        capture_heatmaps: false,
       });
       this.client = posthog;
       return posthog;

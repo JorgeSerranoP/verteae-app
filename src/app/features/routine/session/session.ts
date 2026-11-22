@@ -11,6 +11,7 @@ import { Router } from '@angular/router';
 import { APP_ROUTES } from '../../../shared/constants/app-routes.constants';
 import { InstallService } from '../../../shared/services/install.service';
 import { NotificationService } from '../../../shared/services/notification.service';
+import { PosthogService } from '../../../shared/services/posthog.service';
 import { ProgressService } from '../../../shared/services/progress.service';
 import { PushService } from '../../../shared/services/push.service';
 import { RoutineService } from '../../../shared/services/routine.service';
@@ -46,6 +47,7 @@ export class RoutineSession {
   private readonly push = inject(PushService);
   private readonly supabase = inject(SupabaseService);
   private readonly notifications = inject(NotificationService);
+  private readonly posthog = inject(PosthogService);
   private readonly stepper = viewChild(RoutineSessionExerciseStepper);
 
   protected readonly routine = this.routineService.routine;
@@ -135,6 +137,7 @@ export class RoutineSession {
     this.offerReminders = isFirst && !this.settings.remindersEnabled();
     const durationSeconds = Math.max(elapsed, this.progress.storedDuration(today));
     this.progress.markSession(today, durationSeconds);
+    this.posthog.capture('session_completed');
     if (isFirst) this.install.markFirstSessionPending();
 
     this.showSummary.set(true);

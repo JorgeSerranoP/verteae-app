@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { APP_ROUTES } from '../../shared/constants/app-routes.constants';
 import { Goal } from '../../shared/models/user.model';
 import { NotificationService } from '../../shared/services/notification.service';
+import { PosthogService } from '../../shared/services/posthog.service';
 import { RoutineService } from '../../shared/services/routine.service';
 import { SettingsService } from '../../shared/services/settings.service';
 import { SupabaseService } from '../../shared/services/supabase.service';
@@ -44,6 +45,7 @@ export class Onboarding {
   private readonly routineService = inject(RoutineService);
   private readonly supabase = inject(SupabaseService);
   private readonly notifications = inject(NotificationService);
+  private readonly posthog = inject(PosthogService);
 
   protected readonly currentStep = signal<OnboardingStep>('intro');
   protected readonly slideMotion = signal<SlideMotion>('forward');
@@ -167,6 +169,7 @@ export class Onboarding {
   }
 
   private async finishOnboarding(destination: 'session' | 'home'): Promise<void> {
+    this.posthog.capture('onboarding_completed');
     const url = destination === 'home' ? APP_ROUTES.home : APP_ROUTES.routineSession;
     await this.router.navigateByUrl(url);
   }
