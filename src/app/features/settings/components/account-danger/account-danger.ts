@@ -55,6 +55,21 @@ export class SettingsAccountDanger {
   }
 
   protected async confirmDeleteLocal(): Promise<void> {
+    try {
+      const session = await this.supabase.getSession();
+      if (session) {
+        const { error } = await this.supabase.resetAllUserData();
+        if (error) {
+          this.notifications.supabaseError(error);
+          return;
+        }
+      }
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Failed to fetch';
+      this.notifications.supabaseError({ message });
+      return;
+    }
+
     await this.push.unsubscribe({ notify: false });
     this.clearLocalState();
     await this.router.navigateByUrl(APP_ROUTES.onboarding);

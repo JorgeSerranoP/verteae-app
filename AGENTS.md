@@ -88,7 +88,7 @@ settings/
     routine/, appearance/, analytics/, about/
     help/                         ← hub: FAQ (external, verteae.com) + contact, feedback (in-app)
     legal/                        ← hub: privacy and terms (external, verteae.com)
-    account-danger/               ← SettingsAccountDanger (sign out + delete; local-only delete when anonymous)
+    account-danger/               ← SettingsAccountDanger (sign out + delete; anonymous delete also clears the cloud when a session exists)
     link-row/                     ← SettingsLinkRow (`routerLink` or external `href`; help/legal hubs)
     subpage-shell/                ← SettingsSubpageShell (back + title for deep pages)
   account-link/                   ← SettingsAccountLink (/settings/account)
@@ -143,7 +143,7 @@ Use `app-settings-subpage-shell` (`title`, optional `subtitle`) to wrap deep-pag
 
 **Supabase errors:** mutations return `{ error: SupabaseFailure \| null }` where `SupabaseFailure = { message, code? }`. Map codes in [`supabase-error.utils.ts`](./src/app/shared/utils/supabase-error.utils.ts); never show raw PostgREST/GoTrue English strings to users.
 
-**Destructive data flows:** linked-account delete calls `resetAllUserData()` first; local `resetAll()` runs only after cloud success. Anonymous users use **Eliminar datos locales** (local only; also calls `push.unsubscribe({ notify: false })`). Both delete paths call `PosthogService.resetIdentity()`. Onboarding stays on step _ready_ if `saveProfile` fails; user can retry or **Continuar sin sincronizar**.
+**Destructive data flows:** linked-account delete calls `resetAllUserData()` first; local `resetAll()` runs only after cloud success. Anonymous users use **Eliminar datos locales** (with a cloud session, `resetAllUserData()` runs first and the device is cleared only after success; if that call fails or there is no network, `NotificationService` shows the error and the device stays intact; without a session it stays local and calls `push.unsubscribe({ notify: false })`). Both delete paths call `PosthogService.resetIdentity()`. Onboarding stays on step _ready_ if `saveProfile` fails; user can retry or **Continuar sin sincronizar**.
 
 ## Services Pattern
 
