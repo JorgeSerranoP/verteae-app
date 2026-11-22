@@ -25,7 +25,7 @@ export const ROUTINES: Routine[] = [
     name: 'Activación vespertina',
     description: 'Reactiva la postura tras horas sentado sin relajación pasiva',
     detail:
-      'Después de horas en la silla: omóplatos, hombros y un reset de postura sentado, luego rotación dorsal y basculación pélvica. El cuerpo vuelve a alinearse; no es estirar a lo pasivo.',
+      'Después de horas en la silla: omóplatos, hombros y la postura sentado, luego rotación dorsal y báscula pélvica. Vuelves a alinearte, con movimiento y no solo con un estiramiento.',
     focus: 'activacion',
     goals: ['posture', 'habits', 'stress'],
     timeOfDay: 'evening',
@@ -41,9 +41,9 @@ export const ROUTINES: Routine[] = [
   {
     id: 'movilidad-silla',
     name: 'En la silla',
-    description: 'Libera cuello, hombros y espalda sin esterilla ni suelo',
+    description: 'Cuello, hombros y espalda, sentado y sin esterilla',
     detail:
-      'Toda la secuencia se hace sentado: retracción de mentón, inclinación de cuello, hombros y omóplatos, un reset de postura y dos movimientos de dorsal. Cinco minutos en el escritorio, sin levantarte ni esterilla.',
+      'Toda la secuencia se hace sentado: retracción de mentón, inclinación de cuello, hombros, omóplatos, la postura sentado y dos movimientos de la espalda alta. Cinco minutos en el escritorio, sin levantarte ni esterilla.',
     focus: 'activacion',
     goals: ['posture', 'stress', 'habits'],
     timeOfDay: 'any',
@@ -63,7 +63,7 @@ export const ROUTINES: Routine[] = [
     name: 'Movilidad de columna y cadera',
     description: 'Recupera el rango de movimiento en columna, cadera y pecho',
     detail:
-      'En el suelo: gato-vaca y rotación para la columna, una descompresión colgando, estiramiento de flexores de cadera y apertura de pecho. El objetivo es rango de movimiento, no fuerza.',
+      'En el suelo: gato-vaca y rotación para la columna, una descompresión colgando, flexores de cadera y apertura de pecho. Busca recorrido, no fuerza.',
     focus: 'movilidad',
     goals: ['mobility', 'posture', 'stress'],
     timeOfDay: 'any',
@@ -79,9 +79,9 @@ export const ROUTINES: Routine[] = [
   {
     id: 'fortalecimiento-postural',
     name: 'Fortalecimiento postural',
-    description: 'Refuerza la cadena posterior y el core para sostener una buena postura',
+    description: 'Ejercicios lentos de espalda y abdomen, para sostenerte el resto del día',
     detail:
-      'Seis ejercicios lentos de cadena posterior y core: superhombre, ángel de pared, omóplatos, puente, bird-dog y plancha. Sirven para sostener la postura el resto del día, no para fatigar.',
+      'Seis ejercicios lentos de espalda y abdomen: Superman, ángel de pared, omóplatos, puente, bird-dog y plancha. Sirven para sostenerte el resto del día, sin buscar el cansancio.',
     focus: 'fortalecimiento',
     goals: ['posture', 'habits'],
     timeOfDay: 'any',
@@ -98,9 +98,9 @@ export const ROUTINES: Routine[] = [
   {
     id: 'correccion-retroversion',
     name: 'Cadera y lumbar',
-    description: 'Activa cadera y lumbar y alarga la parte posterior, en el suelo',
+    description: 'Cadera, lumbar y la parte posterior del muslo, en el suelo',
     detail:
-      'Ocho ejercicios en el suelo: elevación de piernas, cobra y superhombre, y al final puente, báscula pélvica, isquiotibiales y bird-dog. Conviene hacerla con calma.',
+      'Ocho ejercicios en el suelo: elevación de piernas, cobra y Superman, y al final puente, báscula pélvica, isquiotibiales y bird-dog. Conviene hacerla con calma.',
     focus: 'correccion',
     goals: ['posture', 'mobility'],
     timeOfDay: 'any',
