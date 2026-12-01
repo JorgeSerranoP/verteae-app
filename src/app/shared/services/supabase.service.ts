@@ -102,9 +102,9 @@ export class SupabaseService {
     return this.client.auth.getSession().then(({ data }) => data.session);
   }
 
-  onAuthStateChange(callback: (session: Session | null) => void): void {
-    this.client.auth.onAuthStateChange((_event: AuthChangeEvent, session: Session | null) =>
-      callback(session),
+  onAuthStateChange(callback: (event: AuthChangeEvent, session: Session | null) => void): void {
+    this.client.auth.onAuthStateChange((event: AuthChangeEvent, session: Session | null) =>
+      callback(event, session),
     );
   }
 

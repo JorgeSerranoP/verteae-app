@@ -2,6 +2,7 @@ import {
   ApplicationConfig,
   ErrorHandler,
   inject,
+  Injector,
   isDevMode,
   provideAppInitializer,
   provideBrowserGlobalErrorListeners,
@@ -51,6 +52,9 @@ export const appConfig: ApplicationConfig = {
       const user = inject(UserService);
       const logger = inject(LoggerService);
       const notifications = inject(NotificationService);
+      const posthog = inject(PosthogService);
+      // inject() is invalid after the first await in this initializer.
+      const injector = inject(Injector);
 
       try {
         // Lazy anon (ARCH-07): reuse persisted session only. First cloud write
@@ -82,8 +86,8 @@ export const appConfig: ApplicationConfig = {
           // Keep the routine catalog out of the initial bundle. It is only
           // needed when a persisted session belongs to a different account.
           const { RoutineService } = await import('./shared/services/routine.service');
-          inject(RoutineService).applyRecommendation();
-          await inject(PosthogService).resetIdentity();
+          injector.get(RoutineService).applyRecommendation();
+          await posthog.resetIdentity();
         } else {
           progress.mergeCompletedDates(datesResult.data);
           progress.mergeSessionDurations(sessionsResult.data);
@@ -96,6 +100,9 @@ export const appConfig: ApplicationConfig = {
         }
 
         supabase.commitRememberedUserId(session.user.id);
+        if (session.user.is_anonymous === false) {
+          posthog.syncSession(session);
+        }
       } catch (error) {
         logger.error('Bootstrap failed', error);
         notifications.error(CLOUD_SYNC_ERROR);

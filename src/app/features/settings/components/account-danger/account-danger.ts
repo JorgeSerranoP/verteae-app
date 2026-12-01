@@ -38,6 +38,7 @@ export class SettingsAccountDanger {
       return;
     }
 
+    await this.posthog.resetIdentity();
     this.notifications.success('Sesión cerrada.');
   }
 
