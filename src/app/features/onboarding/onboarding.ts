@@ -114,7 +114,7 @@ export class Onboarding {
     this.isConfirming.set(true);
 
     try {
-      await this.finishOnboarding(this.leaveTo);
+      await this.finishOnboarding(this.leaveTo, false);
     } finally {
       this.isConfirming.set(false);
     }
@@ -143,7 +143,7 @@ export class Onboarding {
       }
 
       this.cloudSaveFailed.set(false);
-      await this.finishOnboarding(destination);
+      await this.finishOnboarding(destination, true);
     } finally {
       this.isConfirming.set(false);
     }
@@ -168,8 +168,11 @@ export class Onboarding {
     this.userService.completeOnboarding();
   }
 
-  private async finishOnboarding(destination: 'session' | 'home'): Promise<void> {
-    this.posthog.capture('onboarding_completed');
+  private async finishOnboarding(destination: 'session' | 'home', synced: boolean): Promise<void> {
+    const goal = this.userService.goal() ?? this.selectedGoal();
+    if (goal) {
+      this.posthog.capture('onboarding_completed', { goal, destination, synced });
+    }
     const url = destination === 'home' ? APP_ROUTES.home : APP_ROUTES.routineSession;
     await this.router.navigateByUrl(url);
   }

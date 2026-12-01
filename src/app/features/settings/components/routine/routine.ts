@@ -1,6 +1,7 @@
 import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ReminderPreferencesCard } from '../../../../shared/components/reminder-preferences-card/reminder-preferences-card';
 import { InstallService } from '../../../../shared/services/install.service';
+import { PosthogService } from '../../../../shared/services/posthog.service';
 import { PushService } from '../../../../shared/services/push.service';
 import { RoutineService } from '../../../../shared/services/routine.service';
 import { SettingsService } from '../../../../shared/services/settings.service';
@@ -16,6 +17,7 @@ export class SettingsRoutine {
   protected readonly push = inject(PushService);
   protected readonly install = inject(InstallService);
   private readonly routines = inject(RoutineService);
+  private readonly posthog = inject(PosthogService);
 
   protected readonly installHint = computed(() =>
     this.settings.remindersEnabled() ? this.install.reminderInstallHint() : null,
@@ -25,7 +27,9 @@ export class SettingsRoutine {
     if (enabled) {
       this.settings.setRemindersEnabled(true);
       const result = await this.push.requestAndSubscribe();
-      if (result !== 'granted') {
+      if (result === 'granted') {
+        this.posthog.capture('reminders_enabled', { source: 'settings' });
+      } else {
         this.settings.setRemindersEnabled(false);
       }
     } else {

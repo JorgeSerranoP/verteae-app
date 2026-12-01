@@ -10,6 +10,10 @@ import {
 } from '../../../shared/components/sheet/sheet';
 import { APP_ROUTES } from '../../../shared/constants/app-routes.constants';
 import { NotificationService } from '../../../shared/services/notification.service';
+import {
+  clearAccountLinkPending,
+  markAccountLinkPending,
+} from '../../../shared/services/posthog.service';
 import { SupabaseService } from '../../../shared/services/supabase.service';
 import { isExistingAccountError } from '../../../shared/utils/supabase-error.utils';
 import { SettingsSubpageShell } from '../components/subpage-shell/subpage-shell';
@@ -71,8 +75,11 @@ export class SettingsAccountLink {
 
   protected async signInWithGoogle(): Promise<void> {
     this.isLoading.set(true);
+    markAccountLinkPending();
     const { error } = await this.supabase.linkWithGoogle();
     if (!error) return;
+
+    clearAccountLinkPending();
 
     this.isLoading.set(false);
     if (isExistingAccountError(error.code)) {
@@ -86,9 +93,11 @@ export class SettingsAccountLink {
     void submit(this.magicLinkForm, async () => {
       const address = this.model().email.trim();
       this.isLoading.set(true);
+      markAccountLinkPending();
       const { error } = await this.supabase.linkWithMagicLink(address);
       this.isLoading.set(false);
       if (error) {
+        clearAccountLinkPending();
         if (isExistingAccountError(error.code)) {
           this.openExistingAccount('email');
           return;
@@ -124,8 +133,10 @@ export class SettingsAccountLink {
       return;
     }
 
+    markAccountLinkPending();
     const { error } = await this.supabase.signInWithGoogle();
     if (error) {
+      clearAccountLinkPending();
       this.notifications.supabaseError(error);
       this.isLoading.set(false);
     }
@@ -134,6 +145,7 @@ export class SettingsAccountLink {
   private async captureAuthRedirect(): Promise<void> {
     const failure = await this.supabase.consumeAuthRedirect();
     if (!failure) return;
+    clearAccountLinkPending();
     if (isExistingAccountError(failure.code)) {
       this.openExistingAccount('google');
       return;
@@ -149,9 +161,11 @@ export class SettingsAccountLink {
   private async sendSignInLink(): Promise<void> {
     const address = this.model().email.trim();
     this.isLoading.set(true);
+    markAccountLinkPending();
     const { error } = await this.supabase.signInWithMagicLink(address);
     this.isLoading.set(false);
     if (error) {
+      clearAccountLinkPending();
       this.notifications.supabaseError(error);
       return;
     }

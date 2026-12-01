@@ -137,7 +137,11 @@ export class RoutineSession {
     this.offerReminders = isFirst && !this.settings.remindersEnabled();
     const durationSeconds = Math.max(elapsed, this.progress.storedDuration(today));
     this.progress.markSession(today, durationSeconds);
-    this.posthog.capture('session_completed');
+    this.posthog.capture('session_completed', {
+      is_first: isFirst,
+      routine_id: this.routine().id,
+      completed_count: completedCount,
+    });
     if (isFirst) this.install.markFirstSessionPending();
 
     this.showSummary.set(true);
@@ -185,7 +189,9 @@ export class RoutineSession {
     try {
       this.settings.setRemindersEnabled(true);
       const result = await this.push.requestAndSubscribe();
-      if (result !== 'granted') {
+      if (result === 'granted') {
+        this.posthog.capture('reminders_enabled', { source: 'session_summary' });
+      } else {
         this.settings.setRemindersEnabled(false);
       }
       this.closeReminderSheetAndLeave();

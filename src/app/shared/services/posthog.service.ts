@@ -3,6 +3,7 @@ import type { Session, User } from '@supabase/auth-js';
 import type { PostHog } from 'posthog-js';
 import { environment } from '../../../environments/environment';
 import { STORAGE_KEYS } from '../constants/storage-keys.constants';
+import type { Goal } from '../models/user.model';
 import { parseStoredJson } from '../utils/storage.utils';
 import { SupabaseService } from './supabase.service';
 
@@ -14,7 +15,20 @@ interface AnalyticsStorage {
 
 type LinkedProvider = 'google' | 'email';
 
+type AnalyticsEvent =
+  | {
+      name: 'onboarding_completed';
+      properties: { goal: Goal; destination: 'session' | 'home'; synced: boolean };
+    }
+  | {
+      name: 'session_completed';
+      properties: { is_first: boolean; routine_id: string; completed_count: number };
+    }
+  | { name: 'account_linked'; properties: { provider: LinkedProvider } }
+  | { name: 'reminders_enabled'; properties: { source: 'session_summary' | 'settings' } };
+
 const POSTHOG_DEFAULTS = '2026-01-30' as const;
+const ACCOUNT_LINK_PENDING_KEY = 'verteae.account-link-pending';
 
 @Injectable({ providedIn: 'root' })
 export class PosthogService {
@@ -23,6 +37,8 @@ export class PosthogService {
   private client: PostHog | null = null;
   private loadPromise: Promise<PostHog | null> | null = null;
   private identifiedUserId: string | null = null;
+  private sawAnonymousSession = false;
+  private accountLinkCaptured = false;
 
   private readonly _consent = signal<AnalyticsConsent>(this.readConsent());
 
@@ -52,12 +68,15 @@ export class PosthogService {
     this.setConsent(enabled ? 'granted' : 'denied');
   }
 
-  capture(event: 'onboarding_completed' | 'session_completed'): void {
+  capture<Name extends AnalyticsEvent['name']>(
+    event: Name,
+    properties: Extract<AnalyticsEvent, { name: Name }>['properties'],
+  ): void {
     if (this._consent() !== 'granted') return;
     void this.loadClient().then((client) => {
       if (!client || this._consent() !== 'granted') return;
       this.ngZone.runOutsideAngular(() => {
-        client.capture(event);
+        client.capture(event, properties);
       });
     });
   }
@@ -65,10 +84,13 @@ export class PosthogService {
   syncSession(session: Session | null): void {
     const user = session?.user;
     if (user && user.is_anonymous === false) {
-      this.identify(user.id, linkedAuthProvider(user));
+      const provider = linkedAuthProvider(user);
+      this.identify(user.id, provider);
+      this.captureAccountLinked(provider);
       return;
     }
 
+    if (user?.is_anonymous) this.sawAnonymousSession = true;
     // An anonymous boot keeps the distinct id shared with the landing cookie.
     if (this.identifiedUserId) void this.resetIdentity();
   }
@@ -160,6 +182,19 @@ export class PosthogService {
     this.syncSession(session);
   }
 
+  // Google and the magic link come back as a new page whose first session is already linked.
+  // The flag is set before leaving, so this load is not counted again on the next visit.
+  private captureAccountLinked(provider: LinkedProvider | null): void {
+    const pending = hasAccountLinkPending();
+    const becameLinked = this.sawAnonymousSession;
+    if (this.accountLinkCaptured || !provider || (!pending && !becameLinked)) return;
+    if (this._consent() !== 'granted') return;
+
+    if (pending) clearAccountLinkPending();
+    this.accountLinkCaptured = true;
+    this.capture('account_linked', { provider });
+  }
+
   private identify(userId: string, provider: LinkedProvider | null): void {
     if (this._consent() !== 'granted') return;
     if (this.identifiedUserId === userId) return;
@@ -189,6 +224,18 @@ export class PosthogService {
     const payload: AnalyticsStorage = { consent };
     localStorage.setItem(STORAGE_KEYS.analytics, JSON.stringify(payload));
   }
+}
+
+export function markAccountLinkPending(): void {
+  localStorage.setItem(ACCOUNT_LINK_PENDING_KEY, '1');
+}
+
+export function clearAccountLinkPending(): void {
+  localStorage.removeItem(ACCOUNT_LINK_PENDING_KEY);
+}
+
+function hasAccountLinkPending(): boolean {
+  return localStorage.getItem(ACCOUNT_LINK_PENDING_KEY) === '1';
 }
 
 function linkedAuthProvider(user: User): LinkedProvider | null {
