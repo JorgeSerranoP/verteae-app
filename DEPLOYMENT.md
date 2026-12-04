@@ -28,13 +28,13 @@ Browser talks **directly** to Supabase via `@supabase/auth-js` + `@supabase/post
 
 ## Vercel project settings
 
-| Setting           | Value                                  |
-| ----------------- | -------------------------------------- |
-| Framework         | Angular                                |
-| Build Command     | `npm run build`                        |
-| Output Directory  | `dist/app-correccion-postural/browser` |
-| Install Command   | `npm ci`                               |
-| Production Branch | `main`                                 |
+| Setting           | Value                      |
+| ----------------- | -------------------------- |
+| Framework         | Angular                    |
+| Build Command     | `npm run build`            |
+| Output Directory  | `dist/verteae-app/browser` |
+| Install Command   | `npm ci`                   |
+| Production Branch | `main`                     |
 
 ## Security headers & CSP
 

@@ -1,7 +1,7 @@
 # Configuración mínima para Supabase CLI e integración GitHub.
 # Ver: https://supabase.com/docs/guides/cli/config
 
-project_id = "app-correccion-postural"
+project_id = "verteae-app"
 
 [api]
 enabled = true
