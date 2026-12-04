@@ -44,4 +44,6 @@ __screenshots__/
 Thumbs.db
 
 # Environment secrets (local dev; generated on Vercel/CI build)
+.env
+.env.*
 src/environments/environment.ts
