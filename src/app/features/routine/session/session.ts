@@ -17,6 +17,7 @@ import { PushService } from '../../../shared/services/push.service';
 import { RoutineService } from '../../../shared/services/routine.service';
 import { SettingsService } from '../../../shared/services/settings.service';
 import { SupabaseService } from '../../../shared/services/supabase.service';
+import { UserService } from '../../../shared/services/user.service';
 import { toDateKey } from '../../../shared/utils/calendar.utils';
 import {
   RoutineSessionExerciseStepper,
@@ -48,6 +49,7 @@ export class RoutineSession {
   private readonly supabase = inject(SupabaseService);
   private readonly notifications = inject(NotificationService);
   private readonly posthog = inject(PosthogService);
+  private readonly user = inject(UserService);
   private readonly stepper = viewChild(RoutineSessionExerciseStepper);
 
   protected readonly routine = this.routineService.routine;
@@ -115,6 +117,10 @@ export class RoutineSession {
 
   protected onLeaveDiscarded(): void {
     if (!this.leaveSheetOpen() || this.discarding) return;
+    const completedCount = this.stepper()?.completedExerciseCount() ?? this.leaveCompletedCount();
+    if (completedCount >= 1) {
+      this.captureSessionDiscarded(completedCount);
+    }
     const navigationPending = this.leaveResolver !== null;
     this.discarding = true;
     this.settleLeave(true);
@@ -137,11 +143,7 @@ export class RoutineSession {
     this.offerReminders = isFirst && !this.settings.remindersEnabled();
     const durationSeconds = Math.max(elapsed, this.progress.storedDuration(today));
     this.progress.markSession(today, durationSeconds);
-    this.posthog.capture('session_completed', {
-      is_first: isFirst,
-      routine_id: this.routine().id,
-      completed_count: completedCount,
-    });
+    this.captureSessionCompleted(isFirst, completedCount, elapsed);
     if (isFirst) this.install.markFirstSessionPending();
 
     this.showSummary.set(true);
@@ -158,6 +160,36 @@ export class RoutineSession {
     } else {
       this.syncFailed.set(false);
     }
+  }
+
+  private captureSessionCompleted(isFirst: boolean, completedCount: number, elapsed: number): void {
+    const measured = {
+      is_first: isFirst,
+      routine_id: this.routine().id,
+      completed_count: completedCount,
+      exercise_total: this.routine().exercises.length,
+      duration_seconds: elapsed,
+    };
+    const goal = this.user.goal();
+    if (!goal) {
+      this.posthog.capture('session_completed', measured);
+      return;
+    }
+    this.posthog.capture('session_completed', { ...measured, goal });
+  }
+
+  private captureSessionDiscarded(completedCount: number): void {
+    const measured = {
+      routine_id: this.routine().id,
+      completed_count: completedCount,
+      exercise_total: this.routine().exercises.length,
+    };
+    const goal = this.user.goal();
+    if (!goal) {
+      this.posthog.capture('session_discarded', measured);
+      return;
+    }
+    this.posthog.capture('session_discarded', { ...measured, goal });
   }
 
   private openLeaveSheet(): void {
@@ -190,9 +222,23 @@ export class RoutineSession {
       this.settings.setRemindersEnabled(true);
       const result = await this.push.requestAndSubscribe();
       if (result === 'granted') {
-        this.posthog.capture('reminders_enabled', { source: 'session_summary' });
+        this.posthog.capture('reminders_enabled', {
+          source: 'session_summary',
+          active_day_count: this.settings.activeDays().filter((day) => day).length,
+          reminder_time: this.settings.reminderTime(),
+        });
+      } else if (result === 'denied') {
+        this.settings.setRemindersEnabled(false);
+        this.posthog.capture('reminders_declined', {
+          source: 'session_summary',
+          reason: 'permission_denied',
+        });
       } else {
         this.settings.setRemindersEnabled(false);
+        this.posthog.capture('reminders_declined', {
+          source: 'session_summary',
+          reason: 'unsupported',
+        });
       }
       this.closeReminderSheetAndLeave();
     } finally {
@@ -202,6 +248,10 @@ export class RoutineSession {
 
   protected onRemindersDeclined(): void {
     if (this.reminderBusy() || !this.reminderSheetOpen()) return;
+    this.posthog.capture('reminders_declined', {
+      source: 'session_summary',
+      reason: 'dismissed',
+    });
     this.closeReminderSheetAndLeave();
   }
 

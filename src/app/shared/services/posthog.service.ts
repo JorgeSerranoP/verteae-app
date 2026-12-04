@@ -18,14 +18,53 @@ type LinkedProvider = 'google' | 'email';
 type AnalyticsEvent =
   | {
       name: 'onboarding_completed';
-      properties: { goal: Goal; destination: 'session' | 'home'; synced: boolean };
+      properties: {
+        goal: Goal;
+        destination: 'session' | 'home';
+        synced: boolean;
+        period?: 'morning' | 'evening';
+      };
+    }
+  | {
+      name: 'onboarding_step_viewed';
+      properties: { step: 'intro' | 'goal' | 'time' | 'preview' };
     }
   | {
       name: 'session_completed';
-      properties: { is_first: boolean; routine_id: string; completed_count: number };
+      properties: {
+        is_first: boolean;
+        routine_id: string;
+        completed_count: number;
+        goal?: Goal;
+        exercise_total: number;
+        duration_seconds: number;
+      };
+    }
+  | {
+      name: 'session_discarded';
+      properties: {
+        routine_id: string;
+        goal?: Goal;
+        completed_count: number;
+        exercise_total: number;
+      };
     }
   | { name: 'account_linked'; properties: { provider: LinkedProvider } }
-  | { name: 'reminders_enabled'; properties: { source: 'session_summary' | 'settings' } };
+  | {
+      name: 'reminders_enabled';
+      properties: {
+        source: 'session_summary' | 'settings';
+        active_day_count: number;
+        reminder_time: string;
+      };
+    }
+  | {
+      name: 'reminders_declined';
+      properties: {
+        source: 'session_summary' | 'settings';
+        reason: 'dismissed' | 'permission_denied' | 'unsupported' | 'turned_off';
+      };
+    };
 
 const POSTHOG_DEFAULTS = '2026-01-30' as const;
 const ACCOUNT_LINK_PENDING_KEY = 'verteae.account-link-pending';

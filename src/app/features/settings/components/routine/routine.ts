@@ -24,18 +24,34 @@ export class SettingsRoutine {
   );
 
   protected async onRemindersToggle(enabled: boolean): Promise<void> {
-    if (enabled) {
-      this.settings.setRemindersEnabled(true);
-      const result = await this.push.requestAndSubscribe();
-      if (result === 'granted') {
-        this.posthog.capture('reminders_enabled', { source: 'settings' });
-      } else {
-        this.settings.setRemindersEnabled(false);
-      }
-    } else {
+    if (!enabled) {
       this.settings.setRemindersEnabled(false);
+      this.posthog.capture('reminders_declined', { source: 'settings', reason: 'turned_off' });
       await this.push.unsubscribe();
+      return;
     }
+
+    this.settings.setRemindersEnabled(true);
+    const result = await this.push.requestAndSubscribe();
+    if (result === 'granted') {
+      this.posthog.capture('reminders_enabled', {
+        source: 'settings',
+        active_day_count: this.settings.activeDays().filter((day) => day).length,
+        reminder_time: this.settings.reminderTime(),
+      });
+      return;
+    }
+
+    this.settings.setRemindersEnabled(false);
+    if (result === 'denied') {
+      this.posthog.capture('reminders_declined', {
+        source: 'settings',
+        reason: 'permission_denied',
+      });
+      return;
+    }
+
+    this.posthog.capture('reminders_declined', { source: 'settings', reason: 'unsupported' });
   }
 
   protected onTimeChange(time: string): void {

@@ -1,4 +1,12 @@
-import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import {
+  Component,
+  computed,
+  effect,
+  inject,
+  signal,
+  untracked,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { Router } from '@angular/router';
 import { APP_ROUTES } from '../../shared/constants/app-routes.constants';
 import { Goal } from '../../shared/models/user.model';
@@ -18,6 +26,7 @@ import {
   ONBOARDING_PROGRESS_STEPS,
   ONBOARDING_PROGRESS_TOTAL,
   onboardingProgressIndex,
+  onboardingTimeOption,
   previousOnboardingStep,
   type OnboardingStep,
 } from './onboarding.constants';
@@ -78,6 +87,13 @@ export class Onboarding {
   protected readonly stepLeaveClass = computed(() =>
     slideLeaveClass(this.slideMotion(), this.settings.animationsReduced()),
   );
+
+  constructor() {
+    effect(() => {
+      const step = this.currentStep();
+      untracked(() => this.posthog.capture('onboarding_step_viewed', { step }));
+    });
+  }
 
   protected advance(): void {
     this.slideMotion.set('forward');
@@ -171,7 +187,12 @@ export class Onboarding {
   private async finishOnboarding(destination: 'session' | 'home', synced: boolean): Promise<void> {
     const goal = this.userService.goal() ?? this.selectedGoal();
     if (goal) {
-      this.posthog.capture('onboarding_completed', { goal, destination, synced });
+      const period = onboardingTimeOption(this.settings.reminderTime())?.id;
+      if (period) {
+        this.posthog.capture('onboarding_completed', { goal, destination, synced, period });
+      } else {
+        this.posthog.capture('onboarding_completed', { goal, destination, synced });
+      }
     }
     const url = destination === 'home' ? APP_ROUTES.home : APP_ROUTES.routineSession;
     await this.router.navigateByUrl(url);
