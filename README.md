@@ -20,7 +20,15 @@
   <img src="https://img.shields.io/badge/Node.js-22-3c873a?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 22" />
 </p>
 
+<p align="center">Personal project, in active development.</p>
+
 Verteae is a mobile web app for people who sit most of the day and want a calm habit, not a workout. You pick a goal, get a short routine, and keep a light record of the days you showed up. The interface is in Spanish. Nothing nags you about a streak, and you can start without creating an account.
+
+## Screenshots
+
+| Home                                                                                 | Routine session                                                                     | Progress                                                                              |
+| ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| <img src="docs/screenshots/home.png" alt="Home, with today's routine" width="220" /> | <img src="docs/screenshots/session.png" alt="Guided routine session" width="220" /> | <img src="docs/screenshots/progress.png" alt="Month of completed days" width="220" /> |
 
 ## What you can do
 
@@ -62,11 +70,15 @@ Then open [http://localhost:4200](http://localhost:4200).
 
 ## Scripts
 
-| Command          | What it does                                             |
-| ---------------- | -------------------------------------------------------- |
-| `npm start`      | Dev server at http://localhost:4200                      |
-| `npm run build`  | Production build (env, service worker, version, sitemap) |
-| `npm run verify` | Format check and lint, same gate as CI                   |
+| Command                | What it does                                             |
+| ---------------------- | -------------------------------------------------------- |
+| `npm start`            | Dev server at http://localhost:4200                      |
+| `npm run build`        | Production build (env, service worker, version, sitemap) |
+| `npm test`             | Unit tests (Vitest)                                      |
+| `npm run lint`         | Lint the project                                         |
+| `npm run format`       | Format the repo with Prettier                            |
+| `npm run format:check` | Check formatting without writing                         |
+| `npm run verify`       | Format check and lint, same gate as CI                   |
 
 ## In the repo
 
@@ -79,8 +91,10 @@ supabase/           SQL migrations and the push function
 
 The four tabs are Inicio, Rutina, Progreso, and Ajustes. Deeper notes live next to the code, not in this page:
 
-|                                  |                                          |
-| -------------------------------- | ---------------------------------------- |
-| [AGENTS.md](./AGENTS.md)         | Architecture, conventions, and data flow |
-| [DESIGN.md](./DESIGN.md)         | Visual system                            |
-| [DEPLOYMENT.md](./DEPLOYMENT.md) | Vercel, Supabase, env vars, and push     |
+|                                      |                                          |
+| ------------------------------------ | ---------------------------------------- |
+| [AGENTS.md](./AGENTS.md)             | Architecture, conventions, and data flow |
+| [DESIGN.md](./DESIGN.md)             | Visual system                            |
+| [DEPLOYMENT.md](./DEPLOYMENT.md)     | Vercel, Supabase, env vars, and push     |
+| [CONTRIBUTING.md](./CONTRIBUTING.md) | Issues and pull requests                 |
+| [LICENSE](./LICENSE)                 | MIT                                      |
