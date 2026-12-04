@@ -67,9 +67,11 @@ jobs:
 
       - name: Bump patch version
         run: |
-          npm version patch -m "chore(release): bump version to %s"
+          npm version patch --no-git-tag-version
+          VERSION=$(node -p "require('./package.json').version")
           node scripts/generate-version.mjs
           npx prettier --write package.json package-lock.json src/app/shared/constants/version.ts
           git add package.json package-lock.json src/app/shared/constants/version.ts
-          git diff --staged --quiet || git commit --amend --no-edit
-          git push
+          git commit -m "chore(release): bump version to ${VERSION}"
+          git tag -a "v${VERSION}" -m "v${VERSION}"
+          git push --atomic origin HEAD:main "v${VERSION}"

@@ -100,7 +100,18 @@ Settings → Acerca de shows `APP_VERSION` from the generated file (not hardcode
 
 **Source of truth:** `version` in [`package.json`](./package.json).
 
-**Production patch bump (automatic):** the `bump` job in [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) runs only after `verify` passes on a push to `main` (not on PRs). It bumps PATCH in `package.json`, regenerates `version.ts`, formats, and pushes `chore(release): bump version to X.Y.Z`. Vercel then builds again with the new version. Skipped for `chore(release):` commits (bot bump and manual minor/major bumps).
+**Production patch bump (automatic):** the `bump` job in [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) runs only after `verify` passes on a push to `main` (not on PRs). Current `verify` gate includes `format:check`, `lint`, and `build`.
+
+The release flow is:
+
+1. `npm version patch --no-git-tag-version`
+2. regenerate [`src/app/shared/constants/version.ts`](./src/app/shared/constants/version.ts)
+3. run Prettier on versioned files
+4. create one commit: `chore(release): bump version to X.Y.Z`
+5. create annotated tag `vX.Y.Z` on that commit
+6. push commit + tag atomically with `git push --atomic origin HEAD:main vX.Y.Z`
+
+Atomic push guarantees consistency: if `main` advanced on the remote, neither the commit nor the tag is pushed. There is no GitHub Release creation in this flow; versioning is commit + tag only. Skipped for `chore(release):` commits (bot bump and manual minor/major bumps).
 
 **Manual minor or major bump** (user-facing feature sets, breaking changes):
 
