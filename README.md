@@ -97,4 +97,4 @@ The four tabs are Inicio, Rutina, Progreso, and Ajustes. Deeper notes live next 
 | [DESIGN.md](./DESIGN.md)             | Visual system                            |
 | [DEPLOYMENT.md](./DEPLOYMENT.md)     | Vercel, Supabase, env vars, and push     |
 | [CONTRIBUTING.md](./CONTRIBUTING.md) | Issues and pull requests                 |
-| [LICENSE](./LICENSE)                 | MIT                                      |
+| [LICENSE](./LICENSE)                 | All rights reserved                      |

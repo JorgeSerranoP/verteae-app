@@ -1,7 +1,7 @@
 {
   "name": "verteae-app",
   "version": "1.2.18",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
