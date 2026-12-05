@@ -1,6 +1,6 @@
 {
   "name": "verteae-app",
-  "version": "1.2.18",
+  "version": "1.2.19",
   "license": "UNLICENSED",
   "scripts": {
     "ng": "ng",
