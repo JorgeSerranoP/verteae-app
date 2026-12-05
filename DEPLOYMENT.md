@@ -180,11 +180,13 @@ pg_cron (every minute) → send-push-notifications Edge Function → web-push �
 
 **Secrets (Supabase Dashboard → Edge Functions → send-push-notifications → Secrets):**
 
-| Secret              | Also needed in                                       |
-| ------------------- | ---------------------------------------------------- |
-| `VAPID_PUBLIC_KEY`  | Vercel env `VAPID_PUBLIC_KEY` (client subscription)  |
-| `VAPID_PRIVATE_KEY` | Edge Function only                                   |
-| `CRON_SECRET`       | Must match `x-cron-secret` header in the pg_cron job |
+| Secret                      | Also needed in                                                                               |
+| --------------------------- | -------------------------------------------------------------------------------------------- |
+| `VAPID_PUBLIC_KEY`          | Vercel env `VAPID_PUBLIC_KEY` (client subscription)                                          |
+| `VAPID_PRIVATE_KEY`         | Edge Function only                                                                           |
+| `CRON_SECRET`               | Must match `x-cron-secret` header in the pg_cron job                                         |
+| `SUPABASE_SERVICE_ROLE_KEY` | Edge Function only. Required. Supabase injects it; do not set it on Vercel or in the client. |
+| `SUPABASE_URL`              | Injected into the Edge Function as well (same project URL as the Vercel env)                 |
 
 The function is invoked **only** by pg_cron (`verify_jwt = false` in [`supabase/config.toml`](./supabase/config.toml)); it checks `x-cron-secret` manually. Sends when local `reminder_time` (user timezone) matches the current minute and `active_days[dayIndex]` is true.
 
